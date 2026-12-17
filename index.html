@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>G&J Brasil Topografia — Levantamentos, Georreferenciamento e Topografia de Obras</title>
 <meta name="description" content="Topografia com rigor técnico em todo o Brasil: levantamentos planialtimétricos, georreferenciamento SIGEF/INCRA, regularização fundiária e topografia de obras civis.">
 <meta name="theme-color" content="#121820">
@@ -463,6 +463,85 @@ a:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radiu
 .foot-brand img{height:56px;width:auto}
 .foot-title{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--emerald);margin-bottom:16px}
 footer{padding:0 0 28px}
+/* entrada direta por servico: o card inteiro e tocavel */
+.svc{display:flex;flex-direction:column}
+.svc-go{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:auto;padding-top:16px;font-family:var(--font-display);font-weight:600;font-size:.88rem;color:var(--terra-deep)}
+.svc-go::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.svc-go::before{content:"\203A";order:2;font-size:1.15rem;line-height:1;transition:transform .2s}
+.svc:hover .svc-go::before{transform:translateX(3px)}
+
+/* barra fixa de WhatsApp: so no celular, aparece depois do botao do topo */
+.wa-bar{display:none}
+@media(max-width:700px){
+  .wa-float{display:none}
+  .wa-bar{
+    display:flex;align-items:center;gap:12px;position:fixed;z-index:95;
+    left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    padding:10px 14px 10px 10px;border-radius:16px;
+    background:rgba(22,30,41,.94);border:1px solid rgba(210,178,122,.35);color:#F3EFE8;
+    -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+    box-shadow:0 18px 40px -14px rgba(0,0,0,.6);
+    transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .wa-bar.show{transform:none}
+  .wa-bar-ico{flex:0 0 42px;height:42px;border-radius:12px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center}
+  .wa-bar-ico svg{width:24px;height:24px}
+  .wa-bar-txt{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+  .wa-bar-txt b{font-family:var(--font-display);font-weight:600;font-size:.98rem}
+  .wa-bar-txt small{font-size:.76rem;color:#A3ACB7}
+  .wa-bar-go{font-size:1.6rem;color:var(--emerald);line-height:1}
+}
+
+/* ===================== MOBILE: pagina mais curta e direta ===================== */
+@media(max-width:600px){
+  .header-inner{height:64px}
+  .brand img{height:40px}
+  .hc-link{padding:9px}
+  .hero{padding:40px 0 46px}
+  .hero h1{margin:16px 0 14px}
+  .hero .sub{margin-bottom:24px;font-size:1rem}
+  .hero-strip{margin-top:26px}
+  .section-pad{padding:44px 0}
+  .section-head{margin-bottom:20px}
+  .section-head h2{font-size:1.55rem;margin:12px 0 8px}
+  .section-head p{font-size:.95rem}
+  /* servicos em linhas compactas: icone a esquerda, texto curto, card inteiro tocavel */
+  .topo-organic{display:none}
+  .svc{display:grid;grid-template-columns:42px 1fr;column-gap:14px;padding:16px 16px 15px}
+  .svc::before,.svc-idx{display:none}
+  .svc-ico{width:42px;height:42px;border-radius:12px;margin:0;grid-column:1;grid-row:1 / span 3}
+  .svc h3,.svc p{grid-column:2}
+  .svc-ico svg{width:22px;height:22px}
+  .svc h3{font-size:1rem;margin:1px 0 3px}
+  .svc p{font-size:.86rem;line-height:1.45}
+  .svc{grid-template-columns:42px 1fr 14px}
+  .svc-go{grid-column:3;grid-row:1 / span 3;align-self:center;margin:0;padding:0;font-size:0;color:var(--terra)}
+  .svc-go::before{font-size:1.5rem}
+  /* diferenciais: o titulo da secao ja diz tudo; cards enxutos */
+  .why .section-head p{display:none}
+  .why-grid3{margin-top:20px;gap:10px}
+  .why-grid3 .why-card{padding:18px 18px 19px}
+  .why-tag{margin-bottom:8px;font-size:.72rem}
+  .why-card h3{font-size:1.04rem;margin-bottom:5px}
+  .why-card p{font-size:.88rem;line-height:1.5}
+  /* atuacao: legenda tecnica e detalhe de desktop */
+  .reach-legend{display:none}
+  .reach-bg{opacity:.3}
+  .reach-tags{margin-top:20px;gap:7px}
+  .reach-tags li{padding:7px 12px;font-size:.82rem}
+  /* chamada final: passos em grade 2x2 */
+  .final-cta{padding:50px 0 58px}
+  .final-cta h2{font-size:1.6rem}
+  .cta-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:20px auto 26px;text-align:left;max-width:340px}
+  .cta-steps li{font-size:.84rem;align-items:flex-start}
+  /* rodape compacto (contatos ja estao na barra fixa e no topo) */
+  .foot-grid{padding:30px 0 0;gap:22px}
+  .foot-brand img{height:40px;margin-bottom:10px}
+  .foot-links{gap:9px}
+  .foot-links a{font-size:.9rem}
+  .foot-bottom{margin-top:22px;padding-top:16px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -570,6 +649,7 @@ footer{padding:0 0 28px}
         </div>
         <h3>Levantamentos planialtimétricos</h3>
         <p>Medição de relevo, curvas de nível e edificações para projeto, execução ou perícia.</p>
+        <a class="svc-go" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20*Levantamentos%20planialtim%C3%A9tricos*.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener" aria-label="Orçar Levantamentos planialtimétricos pelo WhatsApp">Orçar este serviço</a>
       </article>
 
       <article class="svc reveal">
@@ -580,6 +660,7 @@ footer{padding:0 0 28px}
         </div>
         <h3>Georreferenciamento rural</h3>
         <p>Demarcação de divisas e certificação de imóveis no SIGEF, junto ao INCRA.</p>
+        <a class="svc-go" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20*Georreferenciamento%20rural*.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener" aria-label="Orçar Georreferenciamento rural pelo WhatsApp">Orçar este serviço</a>
       </article>
 
       <article class="svc reveal">
@@ -590,6 +671,7 @@ footer{padding:0 0 28px}
         </div>
         <h3>Retificação e regularização</h3>
         <p>Correção de área, retificação de matrícula e regularização fundiária até o registro.</p>
+        <a class="svc-go" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20*Retifica%C3%A7%C3%A3o%20e%20regulariza%C3%A7%C3%A3o*.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener" aria-label="Orçar Retificação e regularização pelo WhatsApp">Orçar este serviço</a>
       </article>
 
       <article class="svc reveal">
@@ -600,6 +682,7 @@ footer{padding:0 0 28px}
         </div>
         <h3>Loteamento e parcelamento</h3>
         <p>Projetos de loteamento e desmembramento do solo prontos para aprovação municipal.</p>
+        <a class="svc-go" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20*Loteamento%20e%20parcelamento*.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener" aria-label="Orçar Loteamento e parcelamento pelo WhatsApp">Orçar este serviço</a>
       </article>
 
       <article class="svc reveal">
@@ -610,6 +693,7 @@ footer{padding:0 0 28px}
         </div>
         <h3>Topografia de obras civis</h3>
         <p>Locação de obra, controle de eixos e níveis, monitoramento de recalques e as-built.</p>
+        <a class="svc-go" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20*Topografia%20de%20obras%20civis*.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener" aria-label="Orçar Topografia de obras civis pelo WhatsApp">Orçar este serviço</a>
       </article>
 
       <article class="svc reveal">
@@ -620,6 +704,7 @@ footer{padding:0 0 28px}
         </div>
         <h3>Projetos em Civil 3D</h3>
         <p>Modelagem de terreno, greides e volumes de corte/aterro com pranchas técnicas.</p>
+        <a class="svc-go" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20*Projetos%20em%20Civil%203D*.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener" aria-label="Orçar Projetos em Civil 3D pelo WhatsApp">Orçar este serviço</a>
       </article>
     </div>
   </div>
@@ -902,7 +987,7 @@ footer{padding:0 0 28px}
       <li><b>03</b>Equipe em campo</li>
       <li><b>04</b>Entrega documentada</li>
     </ol>
-    <a class="btn-wa" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+    <a class="btn-wa" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A%0A(Se%20tiver%2C%20envio%20a%20matr%C3%ADcula%20ou%20a%20localiza%C3%A7%C3%A3o.)" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.1-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.5.5 0 0 0 0-.5L8.9 6.5c-.2-.5-.4-.5-.6-.5h-.6a1 1 0 0 0-.8.4A3.2 3.2 0 0 0 5.8 8.7c0 1.4 1 2.7 1.2 2.9s2 3.1 4.9 4.3c2.5 1 2.6.7 3 .7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
       Falar no WhatsApp
     </a>
@@ -933,6 +1018,12 @@ footer{padding:0 0 28px}
   </div>
 </footer>
 
+<!-- ============================ BARRA FIXA (celular) ============================ -->
+<a class="wa-bar" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp">
+  <span class="wa-bar-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5 5.8 5.8 0 0 1-1.2-3.1 3.4 3.4 0 0 1 1-2.5 1.1 1.1 0 0 1 .8-.4h.6c.2 0 .4 0 .6.5l.9 2.1a.6.6 0 0 1 0 .5 2 2 0 0 1-.3.5l-.4.5c-.1.1-.3.3-.1.6a8.8 8.8 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3a2.6 2.6 0 0 1-.2 1.5z"/></svg></span>
+  <span class="wa-bar-txt"><b>Orçamento pelo WhatsApp</b><small>Retorno rápido · sem compromisso</small></span>
+  <span class="wa-bar-go" aria-hidden="true">›</span>
+</a>
 <!-- ============================ CTA FLUTUANTE ============================ -->
 <a class="wa-float" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.1-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.5.5 0 0 0 0-.5L8.9 6.5c-.2-.5-.4-.5-.6-.5h-.6a1 1 0 0 0-.8.4A3.2 3.2 0 0 0 5.8 8.7c0 1.4 1 2.7 1.2 2.9s2 3.1 4.9 4.3c2.5 1 2.6.7 3 .7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
@@ -940,6 +1031,18 @@ footer{padding:0 0 28px}
 
 <script>
   document.getElementById('ano').textContent = new Date().getFullYear();
+  // barra fixa de WhatsApp (celular): nunca dois botoes de WhatsApp na tela ao mesmo tempo
+  (function(){
+    var bar = document.querySelector('.wa-bar'); if(!bar || !('IntersectionObserver' in window)) { if(bar) bar.classList.add('show'); return; }
+    var watch = [document.querySelector('.hero .btn-wa'), document.getElementById('contato'), document.querySelector('footer')];
+    var vis = new Map();
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis.set(e.target, e.isIntersecting); });
+      var any = false; vis.forEach(function(v){ if(v) any = true; });
+      bar.classList.toggle('show', !any);
+    }, {threshold: 0});
+    watch.forEach(function(w){ if(w){ vis.set(w, true); io.observe(w); } });
+  })();
   // trena: progresso de leitura
   (function(){
     var g = document.querySelector('.gauge i');
