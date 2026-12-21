@@ -542,6 +542,104 @@ footer{padding:0 0 28px}
   .foot-bottom{margin-top:22px;padding-top:16px}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+/* ===================== CAIXA DE ORÇAMENTO ===================== */
+html.orc-lock,html.orc-lock body{overflow:hidden}
+.orc[hidden]{display:none}
+.orc{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.orc-bg{position:absolute;inset:0;background:rgba(14,19,26,.64);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .3s ease}
+.orc.open .orc-bg{opacity:1}
+.orc-sheet{
+  position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:#F7F4EE;color:#1B2430;border-radius:24px 24px 0 0;
+  padding:10px 22px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -24px 70px -24px rgba(0,0,0,.55);
+  transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.75,.2,1);
+}
+.orc.open .orc-sheet{transform:none}
+@media(min-width:700px){
+  .orc{align-items:center;padding:24px}
+  .orc-sheet{border-radius:24px;padding:26px 32px 28px;opacity:0;transform:translateY(18px) scale(.985);transition:transform .32s cubic-bezier(.2,.75,.2,1),opacity .32s ease}
+  .orc.open .orc-sheet{opacity:1;transform:none}
+  .orc-grip{display:none}
+}
+.orc-grip{width:44px;height:5px;border-radius:3px;background:#D8D0C3;margin:2px auto 14px}
+.orc-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid #E3DCD0;background:#FFFDF9;color:#465163;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.orc-close:hover{border-color:#B5603D;color:#B5603D}
+.orc-close svg{width:18px;height:18px}
+.orc-eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#9C4F2E;display:flex;align-items:center;gap:9px}
+.orc-eyebrow::before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid currentColor;flex-shrink:0;
+  background:linear-gradient(currentColor,currentColor) center/1px 6px no-repeat,linear-gradient(currentColor,currentColor) center/6px 1px no-repeat}
+.orc h2{font-family:var(--font-display);font-size:1.5rem;line-height:1.15;letter-spacing:-.02em;margin:10px 44px 6px 0;font-weight:600}
+.orc-sub{font-size:.92rem;color:#5B6472;font-weight:300}
+/* régua de progresso: enche conforme as respostas */
+.orc-ruler{position:relative;height:10px;margin:18px 0 4px;border-radius:2px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,#D8D0C3 0 1px,transparent 1px 12px) bottom/100% 6px no-repeat,linear-gradient(#E6DFD3,#E6DFD3) bottom/100% 1px no-repeat}
+.orc-ruler i{position:absolute;left:0;bottom:0;height:6px;width:var(--p,0%);transition:width .45s cubic-bezier(.2,.75,.2,1);
+  background:repeating-linear-gradient(90deg,#C79C5A 0 1px,transparent 1px 12px),linear-gradient(90deg,rgba(181,96,61,.35),rgba(210,178,122,.55))}
+.orc-ruler i::after{content:"";position:absolute;right:-4px;bottom:-1px;width:8px;height:8px;transform:rotate(45deg);background:#B5603D;border-radius:1px}
+.orc-count{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;color:#7A8494;text-align:right}
+/* perguntas */
+.orc-q{margin-top:18px;border:0;padding:0;min-width:0}
+.orc-l{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:1rem;color:#1B2430;margin-bottom:10px;padding:0}
+.orc-l b{font-family:var(--font-mono);font-weight:400;font-size:.74rem;color:#9C4F2E;border:1px solid #E0CBB9;border-radius:6px;padding:2px 6px;letter-spacing:.06em}
+.orc-l small{font-family:var(--font-body);font-weight:300;font-size:.8rem;color:#7A8494;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips[data-f="svc"]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips[data-f="svc"] .chip{font-size:.86rem;padding:10px 12px;min-height:52px}
+.chip{font:inherit;font-size:.9rem;line-height:1.25;text-align:left;padding:11px 14px;min-height:46px;border-radius:12px;border:1px solid #DCD4C6;background:#FFFDF9;color:#1B2430;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:background .18s,border-color .18s,color .18s,transform .12s;-webkit-tap-highlight-color:transparent}
+.chip:hover{border-color:#B5603D}
+.chip:active{transform:scale(.98)}
+.chip[aria-pressed="true"]{background:#1B2430;border-color:#1B2430;color:#F3EFE8;box-shadow:inset 0 0 0 1px rgba(210,178,122,.55)}
+.chip[aria-pressed="true"]::before{content:"";width:16px;height:16px;flex-shrink:0;border-radius:50%;background:#D2B27A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3 6.8 11 12 5.5' fill='none' stroke='%231B2430' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.chip em{font-style:normal;font-size:.78rem;opacity:.7;display:block}
+.chips.big .chip{flex:1 1 0;justify-content:center;text-align:center;flex-direction:column;gap:2px;padding:12px 10px}
+.chips.big .chip[aria-pressed="true"]{flex-direction:column}
+.chips.big .chip[aria-pressed="true"]::before{display:none}
+.orc-in{width:100%;height:52px;border-radius:12px;border:1px solid #DCD4C6;background:#FFFDF9;padding:0 15px;font-size:16px;font-family:var(--font-body);color:#1B2430;-webkit-appearance:none;appearance:none}
+.orc-in::placeholder{color:#9AA3AD}
+.orc-in:focus{outline:none;border-color:#B5603D;box-shadow:0 0 0 4px rgba(181,96,61,.14)}
+.orc-area{display:flex;gap:8px}
+.orc-area .orc-in{flex:1;font-family:var(--font-mono);letter-spacing:.02em}
+.seg{display:flex;border:1px solid #DCD4C6;border-radius:12px;overflow:hidden;background:#FFFDF9;flex-shrink:0}
+.seg button{font:inherit;font-family:var(--font-mono);font-size:.9rem;min-width:56px;border:0;background:transparent;color:#465163;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#1B2430;color:#F3EFE8}
+.orc-hint{font-size:.78rem;color:#7A8494;margin-top:7px;font-weight:300}
+/* campos condicionais: abrem com transicao suave */
+.orc-rev{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease,opacity .32s ease;opacity:0}
+.orc-rev.on{grid-template-rows:1fr;opacity:1}
+.orc-rev>div{overflow:hidden;min-height:0}
+.orc-rev.on>div{padding-top:10px}
+/* envio */
+.orc-send{width:100%;margin-top:24px;height:58px;border:0;border-radius:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  font-family:var(--font-display);font-weight:600;font-size:1.05rem;letter-spacing:-.005em;
+  background:linear-gradient(180deg,#D9BC86,#C79C5A);color:#121820;
+  box-shadow:0 16px 34px -14px rgba(199,156,90,.75),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s,box-shadow .2s,opacity .2s,filter .2s}
+.orc-send svg{width:22px;height:22px}
+.orc-send:not(:disabled):hover{transform:translateY(-1px)}
+.orc-send:disabled{cursor:not-allowed;filter:grayscale(.6);opacity:.5;box-shadow:none}
+.orc-foot{margin-top:12px;font-size:.76rem;color:#7A8494;text-align:center;font-weight:300}
+.orc-miss{color:#9C4F2E}
+@media(prefers-reduced-motion:reduce){.orc-sheet,.orc-bg,.orc-rev,.orc-ruler i{transition:none}}
+
+/* --- caixa de orcamento: complementos (Outro, Nao sei, trio) --- */
+.chip-outro{border-style:dashed;grid-column:1 / -1;justify-content:center}
+.chip-outro[aria-pressed="true"]{border-style:solid}
+.chips.trio{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}
+.chips.trio .chip{justify-content:center;text-align:center;padding:11px 8px;font-size:.86rem}
+.chips.trio .chip[aria-pressed="true"]::before{display:none}
+.orc-nsei{margin-top:9px;font:inherit;font-size:.82rem;color:#465163;background:none;border:0;padding:4px 0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.orc-nsei::before{content:"";width:18px;height:18px;border-radius:5px;border:1px solid #CFC6B7;background:#FFFDF9;flex-shrink:0;transition:background .15s,border-color .15s}
+.orc-nsei[aria-pressed="true"]{color:#1B2430}
+.orc-nsei[aria-pressed="true"]::before{background:#1B2430 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3 6.8 11 12 5.5' fill='none' stroke='%23D2B27A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:#1B2430}
+.orc-area.off{opacity:.45}
+.orc-area.off .seg{pointer-events:none}
+.orc-in:disabled{background:#F1EDE5}
+/* a caixa existe so no celular */
+@media(min-width:701px){.orc{display:none!important}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -1018,10 +1116,75 @@ footer{padding:0 0 28px}
   </div>
 </footer>
 
+<!-- ============================ CAIXA DE ORÇAMENTO (somente celular) ============================ -->
+<div class="orc" id="orc" hidden>
+  <div class="orc-bg" data-close></div>
+  <div class="orc-sheet" role="dialog" aria-modal="true" aria-labelledby="orc-t" aria-describedby="orc-s">
+    <div class="orc-grip" aria-hidden="true"></div>
+    <button type="button" class="orc-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="orc-eyebrow">Orçamento</span>
+    <h2 id="orc-t">Seu orçamento em 4 respostas</h2>
+    <p class="orc-sub" id="orc-s">Leva menos de um minuto e vai direto para o nosso WhatsApp.</p>
+    <div class="orc-ruler" aria-hidden="true"><i></i></div>
+    <div class="orc-count" aria-live="polite">0 de 4</div>
+
+    <form novalidate>
+      <fieldset class="orc-q">
+        <legend class="orc-l"><b>01</b>Qual serviço você precisa?</legend>
+        <div class="chips" data-f="svc"></div>
+        <div class="orc-rev" data-show="outro"><div>
+          <input class="orc-in" id="orc-outro" type="text" placeholder="Descreva o serviço" aria-label="Descreva o serviço" maxlength="80">
+        </div></div>
+      </fieldset>
+
+      <fieldset class="orc-q">
+        <legend class="orc-l"><b>02</b>Onde será o serviço?</legend>
+        <div class="chips big" data-f="loc">
+          <button type="button" class="chip" data-v="udi">Uberlândia<em>MG</em></button>
+          <button type="button" class="chip" data-v="outra">Outra cidade<em>qualquer estado</em></button>
+        </div>
+        <div class="orc-rev" data-show="udi"><div>
+          <input class="orc-in" id="orc-bairro" type="text" autocomplete="address-level3" placeholder="Bairro" aria-label="Bairro em Uberlândia" maxlength="60">
+        </div></div>
+        <div class="orc-rev" data-show="outra"><div>
+          <input class="orc-in" id="orc-cidade" type="text" autocomplete="address-level2" placeholder="Cidade / UF" aria-label="Cidade e estado" maxlength="60">
+        </div></div>
+      </fieldset>
+
+      <fieldset class="orc-q">
+        <legend class="orc-l"><b>03</b>Tamanho aproximado da área</legend>
+        <div class="orc-area">
+          <input class="orc-in" id="orc-area" type="text" inputmode="decimal" placeholder="Ex.: 450" aria-label="Área aproximada" maxlength="14">
+          <div class="seg" data-f="un" role="group" aria-label="Unidade">
+            <button type="button" data-v="m²">m²</button>
+            <button type="button" data-v="ha">ha</button>
+          </div>
+        </div>
+        <button type="button" class="orc-nsei" aria-pressed="false">Não sei o tamanho</button>
+      </fieldset>
+
+      <fieldset class="orc-q">
+        <legend class="orc-l"><b>04</b>Como está o local?</legend>
+        <div class="chips trio" data-f="cond">
+          <button type="button" class="chip" data-v="Limpo">Limpo</button>
+          <button type="button" class="chip" data-v="Com mato ou entulho">Com mato ou entulho</button>
+          <button type="button" class="chip" data-v="Não sei">Não sei</button>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="orc-send" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5 5.8 5.8 0 0 1-1.2-3.1 3.4 3.4 0 0 1 1-2.5 1.1 1.1 0 0 1 .8-.4h.6c.2 0 .4 0 .6.5l.9 2.1a.6.6 0 0 1 0 .5 2 2 0 0 1-.3.5l-.4.5c-.1.1-.3.3-.1.6a8.8 8.8 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3a2.6 2.6 0 0 1-.2 1.5z"/></svg>
+        Solicitar orçamento
+      </button>
+      <p class="orc-foot" data-foot>Sem compromisso · você revisa a mensagem antes de enviar</p>
+    </form>
+  </div>
+</div>
+
 <!-- ============================ BARRA FIXA (celular) ============================ -->
 <a class="wa-bar" href="https://wa.me/5534997323133?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp">
   <span class="wa-bar-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5 5.8 5.8 0 0 1-1.2-3.1 3.4 3.4 0 0 1 1-2.5 1.1 1.1 0 0 1 .8-.4h.6c.2 0 .4 0 .6.5l.9 2.1a.6.6 0 0 1 0 .5 2 2 0 0 1-.3.5l-.4.5c-.1.1-.3.3-.1.6a8.8 8.8 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3a2.6 2.6 0 0 1-.2 1.5z"/></svg></span>
-  <span class="wa-bar-txt"><b>Orçamento pelo WhatsApp</b><small>Retorno rápido · sem compromisso</small></span>
+  <span class="wa-bar-txt"><b>Pedir orçamento</b><small>4 respostas rápidas · sem compromisso</small></span>
   <span class="wa-bar-go" aria-hidden="true">›</span>
 </a>
 <!-- ============================ CTA FLUTUANTE ============================ -->
@@ -1128,5 +1291,128 @@ footer{padding:0 0 28px}
                    veículo legível (privacidade).
      NÚMEROS    ✅ "+30 anos de topografia" na faixa do hero (confirmado).
      ========================================================================== -->
+<script>
+/* ===== Caixa de orçamento (somente celular): 4 perguntas gerais -> mensagem organizada no WhatsApp =====
+   No computador os botoes seguem o link direto do WhatsApp (href), sem a caixa. */
+(function(){
+  var NUM = '5534997323133';
+  var MOBILE = window.matchMedia('(max-width: 700px)');
+  var root = document.getElementById('orc'); if (!root) return;
+  var sheet = root.querySelector('.orc-sheet'), form = root.querySelector('form');
+  var send = root.querySelector('.orc-send'), foot = root.querySelector('[data-foot]'), count = root.querySelector('.orc-count');
+  var inOutro = root.querySelector('#orc-outro'), inBairro = root.querySelector('#orc-bairro'), inCidade = root.querySelector('#orc-cidade'), inArea = root.querySelector('#orc-area');
+  var nsei = root.querySelector('.orc-nsei');
+  var st = { svc:'', loc:'', cond:'', un:'m²', semArea:false }, lastFocus = null, closeT = null;
+  var FOOT = foot.textContent, OUTRO = '__outro';
+
+  // 01: sugestoes lidas dos proprios cards do site + "Outro"
+  var svcBox = root.querySelector('[data-f="svc"]');
+  function addChip(label, val){ var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('data-v', val); svcBox.appendChild(b); }
+  Array.prototype.forEach.call(document.querySelectorAll('.svc h3'), function(h){ var s = h.textContent.trim(); addChip(s, s); });
+  addChip('Outro', OUTRO);
+  svcBox.lastChild.classList.add('chip-outro');
+
+  function svcOk(){ return st.svc === OUTRO ? inOutro.value.trim().length > 2 : !!st.svc; }
+  function locOk(){ return st.loc === 'udi' ? inBairro.value.trim().length > 1 : st.loc === 'outra' ? inCidade.value.trim().length > 1 : false; }
+  function areaOk(){ return st.semArea || /\d/.test(inArea.value); }
+  function reveal(key, on){
+    var el = root.querySelector('[data-show="'+key+'"]'); if (!el) return;
+    el.classList.toggle('on', on); if ('inert' in el) el.inert = !on;
+    Array.prototype.forEach.call(el.querySelectorAll('input'), function(x){ x.tabIndex = on ? 0 : -1; });
+  }
+  function sync(){
+    Array.prototype.forEach.call(root.querySelectorAll('[data-f]'), function(g){
+      var k = g.getAttribute('data-f');
+      Array.prototype.forEach.call(g.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === st[k])); });
+    });
+    reveal('outro', st.svc === OUTRO); reveal('udi', st.loc === 'udi'); reveal('outra', st.loc === 'outra');
+    nsei.setAttribute('aria-pressed', String(st.semArea));
+    inArea.disabled = st.semArea; root.querySelector('.orc-area').classList.toggle('off', st.semArea);
+    var done = (svcOk() ? 1 : 0) + (locOk() ? 1 : 0) + (areaOk() ? 1 : 0) + (st.cond ? 1 : 0);
+    root.querySelector('.orc-ruler i').style.setProperty('--p', (done * 25) + '%');
+    count.textContent = done + ' de 4';
+    send.disabled = done < 4;
+    foot.textContent = FOOT; foot.classList.remove('orc-miss');
+    return done === 4;
+  }
+  function focusLater(el){ setTimeout(function(){ el.focus({ preventScroll:true }); el.scrollIntoView({ block:'nearest', behavior:'smooth' }); }, 80); }
+
+  root.addEventListener('click', function(e){
+    if (e.target.closest('[data-close]')) { close(); return; }
+    if (e.target.closest('.orc-nsei')) { st.semArea = !st.semArea; if (st.semArea) inArea.value = ''; sync(); return; }
+    var b = e.target.closest('[data-f] button'); if (!b) return;
+    var k = b.parentNode.getAttribute('data-f'); st[k] = b.getAttribute('data-v');
+    sync();
+    if (k === 'svc' && st.svc === OUTRO) focusLater(inOutro);
+    if (k === 'loc') focusLater(st.loc === 'udi' ? inBairro : inCidade);
+  });
+  [inOutro, inBairro, inCidade].forEach(function(i){ i.addEventListener('input', sync); });
+  inArea.addEventListener('input', function(){
+    var v = inArea.value.replace(/[^\d.,]/g, ''); if (v !== inArea.value) inArea.value = v; sync();
+  });
+  inArea.addEventListener('blur', function(){   // 12500 -> 12.500 ; decimais com virgula
+    var v = inArea.value.trim(); if (!v) return;
+    var p = v.replace(/\./g, '').split(','), n = p[0].replace(/\D/g, ''); if (!n) return;
+    inArea.value = n.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (p[1] ? ',' + p[1].replace(/\D/g, '').slice(0, 2) : '');
+  });
+  // Enter num campo de texto nao envia a caixa incompleta: so avanca
+  form.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.tagName === 'INPUT' && send.disabled) { e.preventDefault(); e.target.blur(); } });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!sync()) { foot.textContent = 'Falta responder alguma pergunta acima.'; foot.classList.add('orc-miss'); return; }
+    var servico = st.svc === OUTRO ? inOutro.value.trim() : st.svc;
+    var local = st.loc === 'udi' ? 'Uberlândia/MG, bairro ' + inBairro.value.trim() : inCidade.value.trim();
+    var area = st.semArea ? 'não sei informar' : inArea.value.trim() + ' ' + st.un;
+    var txt = ['Olá! Vim pelo site da G&J e quero um orçamento:', '',
+      '• *Serviço:* ' + servico, '• *Local:* ' + local, '• *Área aproximada:* ' + area, '• *Condição do local:* ' + st.cond].join('\n');
+    var url = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(txt);
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;   // navegador bloqueou a nova aba: abre na mesma
+    close();
+  });
+
+  function focusables(){ return Array.prototype.filter.call(sheet.querySelectorAll('button,input'), function(x){ return !x.disabled && x.tabIndex !== -1 && x.offsetParent !== null; }); }
+  function open(svc){
+    clearTimeout(closeT);
+    if (svc) st.svc = svc;
+    sync(); lastFocus = document.activeElement;
+    root.hidden = false; document.documentElement.classList.add('orc-lock');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add('open'); }); });
+    sheet.scrollTop = 0;
+    setTimeout(function(){
+      var first = st.svc ? root.querySelector('[data-f="loc"] button') : svcBox.querySelector('button');
+      if (first) first.focus({ preventScroll:true });
+    }, 80);
+  }
+  function close(){
+    root.classList.remove('open'); document.documentElement.classList.remove('orc-lock');
+    closeT = setTimeout(function(){ root.hidden = true; }, 420);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+  }
+  document.addEventListener('keydown', function(e){
+    if (root.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      var f = focusables(); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  // se a tela crescer para tamanho de computador com a caixa aberta, fecha
+  (MOBILE.addEventListener ? MOBILE.addEventListener.bind(MOBILE, 'change') : MOBILE.addListener.bind(MOBILE))(function(){ if (!MOBILE.matches && !root.hidden) close(); });
+
+  // botoes de orcamento: no celular abrem a caixa; no computador seguem o link do WhatsApp
+  Array.prototype.forEach.call(document.querySelectorAll('.hero .btn-wa, .final-cta .btn-wa, .wa-bar, .svc-go'), function(a){
+    a.addEventListener('click', function(e){
+      if (!MOBILE.matches) return;
+      e.preventDefault();
+      var card = a.closest('.svc');
+      open(card ? card.querySelector('h3').textContent.trim() : '');
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
