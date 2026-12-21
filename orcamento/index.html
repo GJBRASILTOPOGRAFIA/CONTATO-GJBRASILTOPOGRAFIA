@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1B2430">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>G&amp;J · Orçamento</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B2430; --ink-2:#3A4658; --muted:#5F6976; --faint:#8E97A3;
+  --bg:#F3EFE8; --card:#FFFDF9; --line:#E5DED2; --line-2:#CFC6B7;
+  --brass:#C79C5A; --brass-2:#D2B27A; --terra:#B5603D; --terra-d:#9C4F2E;
+  --ok:#2E7550; --warn:#B5603D;
+  --display:'Space Grotesk','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  --r:12px; --tap:48px; --sb:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--body);font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);min-height:100vh;
+  font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:calc(86px + var(--sb))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+
+/* topo */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#F3EFE8;padding:max(10px,env(safe-area-inset-top)) 16px 0}
+.bar-in{max-width:1000px;margin:0 auto}
+.bar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:42px}
+.bar-row img{height:30px;width:auto;display:block}
+.bar-num{font-size:12px;color:#A3ACB7;font-weight:500}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px}
+.tab{height:46px;border:0;background:none;color:#A3ACB7;font-family:var(--display);font-weight:600;font-size:15px;border-bottom:2.5px solid transparent}
+.tab[aria-selected="true"]{color:#fff;border-color:var(--brass-2)}
+.tab .cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:rgba(210,178,122,.22);color:var(--brass-2);font-size:11px;line-height:18px;font-family:var(--body)}
+
+.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 24px}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.cols>*{min-width:0}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:start}.sticky{position:sticky;top:116px}}
+
+/* cartões */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card+.card{margin-top:12px}
+details.card>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:60px;cursor:pointer;-webkit-user-select:none;user-select:none}
+details.card>summary::-webkit-details-marker{display:none}
+.sum-t{font-family:var(--display);font-weight:600;font-size:16px;flex:1;min-width:0;letter-spacing:-.005em}
+.sum-t small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.sum-v{font-size:14px;font-weight:600;white-space:nowrap}
+.chev{width:20px;height:20px;flex:0 0 20px;color:var(--faint);transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.body{padding:14px 16px 16px;display:grid;gap:14px;border-top:1px solid var(--line)}
+.head{padding:14px 16px;font-family:var(--display);font-weight:600;font-size:16px;border-bottom:1px solid var(--line)}
+.head+.body{border-top:0}
+
+/* campos */
+.f{display:grid;gap:6px;min-width:0;align-content:start}
+.f>label,.f>.lb{font-size:13.5px;font-weight:500;color:var(--ink-2);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.f>label i,.f>.lb i{font-style:normal;font-size:12px;font-weight:400;color:var(--faint);text-align:right}
+.in{display:flex;align-items:center;min-height:var(--tap);background:#fff;border:1px solid var(--line-2);border-radius:var(--r);transition:border-color .15s,box-shadow .15s}
+.in:focus-within{border-color:var(--terra);box-shadow:0 0 0 3px rgba(181,96,61,.14)}
+.in input,.in textarea,.in select{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;padding:11px 12px;font-size:16px;font-weight:500}
+.in textarea{resize:vertical;min-height:80px;line-height:1.45;font-weight:400}
+.in select{-webkit-appearance:none;appearance:none;padding-right:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6976' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center/18px no-repeat}
+.in .u{font-size:13px;color:var(--muted);padding-right:12px;white-space:nowrap}
+.in .p{font-size:13px;color:var(--muted);padding-left:12px}
+.in .p+input{padding-left:5px}
+.in input::placeholder,.in textarea::placeholder{color:var(--faint);font-weight:400}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.src{font-size:12.5px;color:var(--muted);line-height:1.5}
+.src a{color:var(--terra-d)}
+.src b{color:var(--ink-2);font-weight:600}
+.sep{height:1px;background:var(--line);margin:2px 0}
+
+/* segmentos, etiquetas, interruptor */
+.seg{display:flex;gap:6px}
+.seg button{flex:1 1 0;min-height:46px;min-width:0;border:1px solid var(--line-2);background:#fff;border-radius:10px;font-size:14px;font-weight:500;padding:6px 4px;line-height:1.2}
+.seg button small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg button[aria-pressed="true"] small{color:var(--brass-2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{min-height:42px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.tag[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.tag[aria-pressed="true"]::before{content:"✓";color:var(--brass-2);font-size:12px;font-weight:700}
+.sw{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;font-size:14.5px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span.t{width:46px;height:28px;border-radius:999px;background:var(--line-2);position:relative;flex:0 0 46px;transition:background .15s}
+.sw span.t::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.sw input:checked+span.t{background:var(--ink)}
+.sw input:checked+span.t::after{transform:translateX(18px)}
+.sw input:focus-visible+span.t{outline:2px solid var(--terra);outline-offset:2px}
+
+/* resultado */
+.res-top{background:var(--ink);color:#F3EFE8;padding:18px 16px 16px}
+.res-l{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-2)}
+.res-v{font-family:var(--display);font-weight:700;font-size:clamp(36px,10.5vw,48px);letter-spacing:-.025em;line-height:1.08;margin-top:4px}
+.res-k{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:#A3ACB7}
+.res-k b{color:#fff;font-weight:600}
+.res-k b.g{color:var(--brass-2)}
+.res-msg{margin-top:8px;font-size:13.5px;color:#EBA27A}
+.res-msg:empty{display:none}
+.mix{display:flex;height:6px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.1);margin-top:12px}
+.mix i{display:block;height:100%;transition:width .25s}
+.mx1{background:#8392A8}.mx2{background:var(--terra)}.mx3{background:var(--brass-2)}.mx4{background:#4A5668}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid var(--line)}
+.ln .k{font-size:14.5px;min-width:0}
+.ln .k small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-left:15px}
+.ln .v{font-size:14.5px;font-weight:500;white-space:nowrap}
+.ln.t{background:#F7F3EC}.ln.t .k,.ln.t .v{font-weight:700}
+.ln.pf .v{color:var(--ok);font-weight:600}
+.ln .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:1px}
+
+/* botões */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 16px}
+.btn{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r);border:1px solid var(--line-2);background:#fff;font-family:var(--display);font-weight:600;font-size:15px;padding:8px 12px;text-decoration:none;color:var(--ink);transition:transform .1s}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.gold{background:linear-gradient(180deg,#DCBF8B,#C79C5A);border-color:#C79C5A;color:#121820}
+.btn.wa{background:#1F8F4E;border-color:#1F8F4E;color:#fff}
+.btn.full{grid-column:1/-1}
+.btn.sm{min-height:38px;font-size:13.5px;padding:6px 10px}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.42;pointer-events:none}
+.btn:active{transform:scale(.985)}
+.paper{margin:0 16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+.paper strong{font-weight:700}
+.hint{font-size:12.5px;color:var(--muted);padding:0 16px 14px;line-height:1.45}
+
+/* histórico */
+.hist{list-style:none}
+.hist li{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist .hi{flex:1;min-width:0}
+.hist .hi b{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .hi small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .hv{font-weight:600;font-size:14.5px;white-space:nowrap}
+.hist .x{width:40px;height:40px;border:0;background:none;color:var(--faint);border-radius:10px;flex:0 0 40px;display:grid;place-items:center}
+.hist .x:hover{color:var(--warn);background:#F7F1E8}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:14px}
+
+/* barra inferior */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(27,36,48,.97);color:#F3EFE8;padding:10px 16px calc(10px + var(--sb));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dock-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.dock-v{flex:1;min-width:0;line-height:1.2}
+.dock-v b{display:block;font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.01em}
+.dock-v small{font-size:12px;color:#A3ACB7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dock .btn{flex:0 0 auto;min-width:140px}
+.toast{position:fixed;left:50%;bottom:calc(94px + var(--sb));z-index:40;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;transition:.2s;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.5}
+@media(max-width:360px){.dock .btn{min-width:0;padding:8px 12px}.dock-v b{font-size:20px}.tab{font-size:14px}}
+
+/* ======================= PROPOSTA (PDF A4) ======================= */
+#doc{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important;padding:0!important;min-height:0!important}
+  body>*:not(#doc){display:none!important}
+  #doc{display:block!important}
+}
+#doc{font-family:var(--body);color:#1B2430;font-size:10pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+#doc .pg{width:210mm;min-height:297mm;padding:16mm 17mm 14mm;display:flex;flex-direction:column}
+#doc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+#doc .top img{height:15mm;width:auto}
+#doc .top .id{text-align:right}
+#doc .top .id b{display:block;font-family:var(--display);font-size:13pt;letter-spacing:.06em;font-weight:700}
+#doc .top .id span{display:block;font-size:8.5pt;color:#5F6976}
+#doc .stripe{height:2.2mm;margin:7mm 0 8mm;background:linear-gradient(90deg,#B5603D 0 33.3%,#C79C5A 33.3% 66.6%,#1B2430 66.6%)}
+#doc .to{display:grid;grid-template-columns:1.25fr 1fr;gap:6mm}
+#doc .lab{font-size:7.5pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9C4F2E;margin-bottom:1.5mm}
+#doc .to p{font-size:10.5pt}
+#doc .to p.big{font-family:var(--display);font-size:13pt;font-weight:600;line-height:1.3}
+#doc .to p small{display:block;font-size:9pt;color:#5F6976}
+#doc .sv{margin-top:8mm;padding:6mm 0;border-top:1px solid #E5DED2;border-bottom:1px solid #E5DED2}
+#doc .sv h2{font-family:var(--display);font-size:16pt;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+#doc .sv .sub{margin-top:1.5mm;font-size:10pt;color:#3A4658}
+#doc .ent{margin-top:5mm;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 8mm;list-style:none}
+#doc .ent li{position:relative;padding-left:5.5mm;font-size:10pt}
+#doc .ent li::before{content:"";position:absolute;left:0;top:1.6mm;width:2.4mm;height:2.4mm;border-radius:50%;border:1.3px solid #C79C5A}
+#doc .inv{margin-top:8mm;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6mm;background:#1B2430;color:#F3EFE8;border-radius:3mm;padding:7mm 8mm}
+#doc .inv .lab{color:#D2B27A}
+#doc .inv .val{font-family:var(--display);font-size:26pt;font-weight:700;letter-spacing:-.02em;line-height:1}
+#doc .inv .pay{text-align:right;font-size:9.5pt;color:#C9CED6;max-width:70mm}
+#doc .inv .pay b{display:block;color:#fff;font-weight:600;font-size:10.5pt}
+#doc .facts{margin-top:6mm;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+#doc .facts>div{border-left:1.2mm solid #E5DED2;padding-left:3.5mm}
+#doc .facts p{font-size:10pt;font-weight:600}
+#doc .notes{margin-top:6mm;font-size:9pt;color:#3A4658}
+#doc .notes li{margin-left:4.5mm}
+#doc .spacer{flex:1;min-height:10mm}
+#doc .ok{display:grid;grid-template-columns:1fr 1fr;gap:14mm;font-size:8.5pt;color:#5F6976}
+#doc .ok div{border-top:1px solid #1B2430;padding-top:2mm}
+#doc .ft{margin-top:8mm;padding-top:3.5mm;border-top:1px solid #E5DED2;display:flex;justify-content:space-between;gap:8mm;font-size:8pt;color:#5F6976}
+#doc .ft b{color:#1B2430;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="bar-row"><img src="logo-negativo.svg" alt="G&amp;J Brasil Topografia" width="113" height="30"><span class="bar-num" id="top_num">Nº —</span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Custo</button>
+      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Proposta</button>
+      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Histórico<span class="cnt" id="h_cnt" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ======================= CUSTO ======================= -->
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+ <div class="cols">
+  <div>
+   <details class="card" open>
+    <summary><span class="sum-t">Campo<small id="s_campo">—</small></span><span class="sum-v" id="sv_campo">—</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="body">
+      <div class="g2">
+        <div class="f"><label for="dias">Dias de campo</label><div class="in"><input id="dias" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="1"><span class="u">dias</span></div></div>
+        <div class="f"><label for="aux">Auxiliares</label><div class="in"><input id="aux" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="1"><span class="u">pessoas</span></div></div>
+      </div>
+      <div class="f"><span class="lb" id="l_cond">Condição do local</span>
+        <div class="seg" role="group" aria-labelledby="l_cond">
+          <button type="button" data-cond="0" aria-pressed="true">Limpo<small>sem acréscimo</small></button>
+          <button type="button" data-cond="1" aria-pressed="false">Mato ou entulho<small id="cond_pct">+30% no tempo</small></button>
+        </div>
+      </div>
+      <div class="f"><span class="lb" id="l_eq">Equipamento</span>
+        <div class="seg" role="group" aria-labelledby="l_eq">
+          <button type="button" data-eq="gnss" aria-pressed="true">GNSS RTK</button>
+          <button type="button" data-eq="et" aria-pressed="false">Estação total</button>
+          <button type="button" data-eq="ambos" aria-pressed="false">Os dois</button>
+        </div>
+      </div>
+      <div class="f"><label for="viagem">Hospedagem e alimentação <i>por pessoa/dia</i></label><div class="in"><span class="p">R$</span><input id="viagem" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="0,00" data-money></div></div>
+    </div>
+   </details>
+
+   <details class="card">
+    <summary><span class="sum-t">Deslocamento<small id="s_desl">—</small></span><span class="sum-v" id="sv_desl">—</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="body">
+      <div class="g2">
+        <div class="f"><label for="km">Ida e volta</label><div class="in"><input id="km" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="40"><span class="u">km</span></div></div>
+        <div class="f"><label for="viagens">Idas a campo</label><div class="in"><input id="viagens" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="1"><span class="u">vezes</span></div></div>
+      </div>
+      <div class="f"><label for="pedagio">Pedágios <i>total</i></label><div class="in"><span class="p">R$</span><input id="pedagio" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="0,00" data-money></div></div>
+    </div>
+   </details>
+
+   <details class="card">
+    <summary><span class="sum-t">Escritório e materiais<small id="s_esc">—</small></span><span class="sum-v" id="sv_esc">—</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="body">
+      <div class="g2">
+        <div class="f"><label for="horas">Escritório <i>processar e desenhar</i></label><div class="in"><input id="horas" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="8"><span class="u">horas</span></div></div>
+        <div class="f"><label for="marcos">Marcos / piquetes</label><div class="in"><input id="marcos" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="0"><span class="u">un</span></div></div>
+      </div>
+      <div class="f"><label for="outros">Outros custos <i>cartório, cópias, plotagem</i></label><div class="in"><span class="p">R$</span><input id="outros" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="0,00" data-money></div></div>
+      <label class="sw"><span>Incluir ART <small id="art_lbl" style="color:var(--muted);font-size:13px">(R$ 68,17)</small></span><input type="checkbox" id="art_on" checked><span class="t" aria-hidden="true"></span></label>
+    </div>
+   </details>
+
+   <details class="card">
+    <summary><span class="sum-t">Lucro e impostos<small id="s_pr">—</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="body">
+      <div class="f"><span class="lb" id="l_luc">Lucro sobre o custo</span>
+        <div class="seg" role="group" aria-labelledby="l_luc">
+          <button type="button" data-luc="20">20%</button><button type="button" data-luc="30">30%</button><button type="button" data-luc="40">40%</button><button type="button" data-luc="60">60%</button>
+        </div>
+        <div class="in"><input id="lucro" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="30" aria-labelledby="l_luc"><span class="u">%</span></div>
+      </div>
+      <div class="f"><span class="lb" id="l_imp">Impostos sobre a nota</span>
+        <div class="seg" role="group" aria-labelledby="l_imp">
+          <button type="button" data-imp="6">6%</button><button type="button" data-imp="10">10%</button><button type="button" data-imp="15,5">15,5%</button><button type="button" data-imp="0">Sem nota</button>
+        </div>
+        <div class="in"><input id="imp" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="10" aria-labelledby="l_imp"><span class="u">%</span></div>
+      </div>
+      <div class="f"><label for="minimo">Preço mínimo do serviço</label><div class="in"><span class="p">R$</span><input id="minimo" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="1.500,00" data-money></div></div>
+      <label class="sw">Arredondar para cima (múltiplo de R$ 50)<input type="checkbox" id="arred" checked><span class="t" aria-hidden="true"></span></label>
+    </div>
+   </details>
+
+   <details class="card">
+    <summary><span class="sum-t">Parâmetros<small>diárias, equipamentos, veículo, ART, administrativo</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="body">
+      <div class="g2">
+        <div class="f"><label for="d_top">Diária do topógrafo</label><div class="in"><span class="p">R$</span><input id="d_top" inputmode="decimal" autocomplete="off" value="250,00" data-money></div></div>
+        <div class="f"><label for="d_aux">Diária do auxiliar</label><div class="in"><span class="p">R$</span><input id="d_aux" inputmode="decimal" autocomplete="off" value="100,00" data-money></div></div>
+      </div>
+      <div class="f"><label for="h_esc">Hora de escritório <i>diária ÷ 8 h = R$ 31,25</i></label><div class="in"><span class="p">R$</span><input id="h_esc" inputmode="decimal" autocomplete="off" value="31,25" data-money></div></div>
+      <p class="src">Diárias informadas por você para Uberlândia e região.</p>
+      <div class="sep"></div>
+      <div class="g2">
+        <div class="f"><label for="d_gnss">GNSS RTK <i>por dia</i></label><div class="in"><span class="p">R$</span><input id="d_gnss" inputmode="decimal" autocomplete="off" value="250,00" data-money></div></div>
+        <div class="f"><label for="d_et">Estação total <i>por dia</i></label><div class="in"><span class="p">R$</span><input id="d_et" inputmode="decimal" autocomplete="off" value="180,00" data-money></div></div>
+      </div>
+      <p class="src">GNSS RTK: locação de R$ 197 a R$ 300 por dia em 2026 (<a href="https://shoptopgeotecnologias.com.br/categoria/gnss" target="_blank" rel="noopener">Shoptop</a>, <a href="https://adenilsongiovanini.com.br/blog/aluguel-de-gps-rtk-preco-vantagens-e-como-funciona-no-rs/" target="_blank" rel="noopener">A. Giovanini</a>). Se o equipamento é seu, use depreciação + manutenção por dia de uso. <b>Estação total: não há tabela pública de locação no Brasil; ajuste ao seu custo.</b></p>
+      <div class="sep"></div>
+      <div class="g2">
+        <div class="f"><label for="gas">Gasolina <i>R$/L</i></label><div class="in"><span class="p">R$</span><input id="gas" inputmode="decimal" autocomplete="off" value="6,31" data-money></div></div>
+        <div class="f"><label for="cons">Consumo do carro</label><div class="in"><input id="cons" inputmode="decimal" autocomplete="off" value="9"><span class="u">km/L</span></div></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="desg">Desgaste do carro <i>R$/km</i></label><div class="in"><span class="p">R$</span><input id="desg" inputmode="decimal" autocomplete="off" value="0,40" data-money></div></div>
+        <div class="f"><label for="v_marco">Marco / piquete <i>un</i></label><div class="in"><span class="p">R$</span><input id="v_marco" inputmode="decimal" autocomplete="off" value="35,00" data-money></div></div>
+      </div>
+      <p class="src">Gasolina: média de revenda em MG, R$ 6,31/L, último levantamento da ANP publicado (6 a 12/12/2026), via <a href="https://www.vrum.com.br/bom-negocio/2026/12/7554151-preco-da-gasolina-comum-varia-em-mg-veja-onde-fica-mais-barato-abastecer.html" target="_blank" rel="noopener">Vrum</a>. <b>Consumo, desgaste e marco são estimativas: ajuste.</b></p>
+      <div class="sep"></div>
+      <div class="g2">
+        <div class="f"><label for="art">ART <i>valor fixo</i></label><div class="in"><span class="p">R$</span><input id="art" inputmode="decimal" autocomplete="off" value="68,17" data-money></div></div>
+        <div class="f"><label for="adm">Administrativo <i>sobre custo direto</i></label><div class="in"><input id="adm" inputmode="decimal" autocomplete="off" value="10"><span class="u">%</span></div></div>
+      </div>
+      <p class="src">Administrativo: contador, software, celular, internet e seguros rateados por serviço. O DNIT usa 10% sobre o custo direto em engenharia consultiva (<a href="https://www.gov.br/dnit/pt-br/assuntos/planejamento-e-pesquisa/custos-referenciais/engenharia-consultiva-2/bdi/bdi-tabela-de-precos-de-consultoria/bdi_engenharia-consultiva_selic-9-25.pdf" target="_blank" rel="noopener">tabela BDI</a>). Use 0% se já embute isso no lucro. Imposto padrão de 10%: valor definido por você.</p>
+      <div class="f"><label for="acresc">Acréscimo no tempo com mato ou entulho <i>estimativa</i></label><div class="in"><input id="acresc" inputmode="decimal" autocomplete="off" value="30"><span class="u">%</span></div></div>
+      <button type="button" class="btn" id="btn_reset">Restaurar parâmetros padrão</button>
+    </div>
+   </details>
+  </div>
+
+  <aside class="sticky">
+   <div class="card" aria-live="polite">
+    <div class="res-top">
+      <div class="res-l">Preço do serviço</div>
+      <div class="res-v" id="r_preco">R$ 0,00</div>
+      <div class="res-k"><span>Lucro <b class="g" id="r_lucro">—</b></span><span>Margem <b id="r_marg">—</b></span><span>Custo <b id="r_custo">—</b></span></div>
+      <div class="mix" aria-hidden="true"><i class="mx1" id="m1"></i><i class="mx2" id="m2"></i><i class="mx3" id="m3"></i><i class="mx4" id="m4"></i></div>
+      <div class="res-msg" id="r_msg"></div>
+    </div>
+    <div class="ln"><span class="k"><span class="dot mx1"></span>Campo<small id="d_campo">—</small></span><span class="v" id="v_campo">—</span></div>
+    <div class="ln"><span class="k"><span class="dot mx2"></span>Deslocamento<small id="d_desl">—</small></span><span class="v" id="v_desl">—</span></div>
+    <div class="ln"><span class="k"><span class="dot mx2"></span>Escritório<small id="d_esc">—</small></span><span class="v" id="v_esc">—</span></div>
+    <div class="ln"><span class="k"><span class="dot mx2"></span>Materiais e outros<small id="d_mat">—</small></span><span class="v" id="v_mat">—</span></div>
+    <div class="ln"><span class="k"><span class="dot mx2"></span>Administrativo<small id="d_adm">—</small></span><span class="v" id="v_adm">—</span></div>
+    <div class="ln"><span class="k"><span class="dot mx2"></span>ART</span><span class="v" id="v_art">—</span></div>
+    <div class="ln t"><span class="k">Custo total</span><span class="v" id="v_custo">—</span></div>
+    <div class="ln pf"><span class="k"><span class="dot mx3"></span>Lucro<small id="d_luc">—</small></span><span class="v" id="v_luc">—</span></div>
+    <div class="ln"><span class="k"><span class="dot mx4"></span>Impostos<small id="d_imp">—</small></span><span class="v" id="v_imp">—</span></div>
+    <div class="btns">
+      <button type="button" class="btn" id="btn_int">Copiar custos</button>
+      <button type="button" class="btn pri" id="btn_go">Fazer proposta</button>
+    </div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- ======================= PROPOSTA ======================= -->
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+ <div class="cols">
+  <div>
+   <div class="card">
+    <div class="head">Cliente</div>
+    <div class="body">
+      <div class="f"><label for="cliente">Nome ou empresa</label><div class="in"><input id="cliente" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Ex.: Construtora Exemplo Ltda."></div></div>
+      <div class="g2">
+        <div class="f"><label for="doc_cli">CPF / CNPJ <i>opcional</i></label><div class="in"><input id="doc_cli" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="Para empresas"></div></div>
+        <div class="f"><label for="fone">WhatsApp <i>opcional</i></label><div class="in"><input id="fone" type="tel" inputmode="tel" autocomplete="off" enterkeyhint="next" placeholder="(34) 9…"></div></div>
+      </div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="head">Serviço</div>
+    <div class="body">
+      <div class="f"><label for="servico">Serviço</label><div class="in"><select id="servico">
+        <option>Levantamento planialtimétrico cadastral</option><option>Levantamento planimétrico</option><option>Georreferenciamento de imóvel rural (SIGEF/INCRA)</option><option>Retificação de área e matrícula</option><option>Desmembramento e unificação de lotes</option><option>Projeto de loteamento</option><option>Locação de obra</option><option>Topografia de obras e as-built</option><option>Modelagem de terreno e volumes (Civil 3D)</option><option>Demarcação de divisas</option><option value="__outro">Outro…</option></select></div></div>
+      <div class="f" id="f_outro" hidden><label for="serv_outro">Descreva o serviço</label><div class="in"><input id="serv_outro" autocomplete="off" autocapitalize="sentences" enterkeyhint="next"></div></div>
+      <div class="f"><label for="local">Local</label><div class="in"><input id="local" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Ex.: Uberlândia/MG · Santa Mônica"></div></div>
+      <div class="g2">
+        <div class="f"><label for="area">Área <i>opcional</i></label><div class="in"><input id="area" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="0"><span class="u" id="un_s">m²</span></div></div>
+        <div class="f"><span class="lb" id="l_un">Unidade</span><div class="seg" role="group" aria-labelledby="l_un"><button type="button" data-un="m²" aria-pressed="true">m²</button><button type="button" data-un="ha" aria-pressed="false">ha</button></div></div>
+      </div>
+      <div class="f"><span class="lb" id="l_ent">O que o cliente recebe</span>
+        <div class="tags" role="group" aria-labelledby="l_ent">
+          <button type="button" class="tag" data-e="Planta topográfica (PDF)" aria-pressed="true">Planta PDF</button>
+          <button type="button" class="tag" data-e="Arquivo digital (DWG)" aria-pressed="true">DWG</button>
+          <button type="button" class="tag" data-e="Memorial descritivo" aria-pressed="false">Memorial</button>
+          <button type="button" class="tag" data-e="Relatório de coordenadas" aria-pressed="false">Coordenadas</button>
+          <button type="button" class="tag" data-e="Curvas de nível e modelo do terreno" aria-pressed="false">Curvas de nível</button>
+          <button type="button" class="tag" data-e="Certificação SIGEF/INCRA" aria-pressed="false">SIGEF</button>
+          <button type="button" class="tag" data-e="ART" aria-pressed="true">ART</button>
+        </div>
+      </div>
+    </div>
+   </div>
+   <details class="card">
+    <summary><span class="sum-t">Prazo e pagamento<small id="s_cond">—</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="body">
+      <div class="g2">
+        <div class="f"><label for="prazo">Entrega</label><div class="in"><input id="prazo" inputmode="numeric" autocomplete="off" enterkeyhint="next" value="10"><span class="u">dias úteis</span></div></div>
+        <div class="f"><label for="validade">Validade</label><div class="in"><input id="validade" inputmode="numeric" autocomplete="off" enterkeyhint="next" value="15"><span class="u">dias</span></div></div>
+      </div>
+      <div class="f"><label for="pag">Pagamento</label><div class="in"><select id="pag"><option>50% na contratação e 50% na entrega</option><option>À vista via Pix, na entrega</option><option>30% na contratação e 70% na entrega</option><option>Faturado em 30 dias após a entrega</option></select></div></div>
+      <div class="f"><label for="obs">Observação para o cliente <i>opcional</i></label><div class="in"><textarea id="obs" rows="2" autocapitalize="sentences" maxlength="280" placeholder="Ex.: Limpeza do terreno por conta do contratante."></textarea></div></div>
+    </div>
+   </details>
+  </div>
+
+  <aside class="sticky">
+   <div class="card">
+    <div class="res-top">
+      <div class="res-l">Investimento</div>
+      <div class="res-v" id="r2_preco">R$ 0,00</div>
+      <div class="res-k"><span id="r2_sub">—</span></div>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn gold full" id="btn_pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg>Gerar PDF da proposta</button>
+      <a class="btn wa" id="btn_wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg><span id="wa_lbl">WhatsApp</span></a>
+      <button type="button" class="btn" id="btn_copy">Copiar texto</button>
+    </div>
+    <p class="hint">No PDF, escolha <b>Salvar como PDF</b> (Android) ou <b>Compartilhar → Imprimir → Salvar</b> (iPhone).</p>
+    <div class="paper" id="paper"></div>
+    <div class="btns"><button type="button" class="btn full" id="btn_novo">Nova proposta</button></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- ======================= HISTÓRICO ======================= -->
+<section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+  <div class="card">
+    <div class="head">Propostas enviadas</div>
+    <ul class="hist" id="hist"></ul>
+    <p class="empty" id="hist_empty">As propostas aparecem aqui quando você gera o PDF, envia ou copia o texto.</p>
+  </div>
+  <p class="foot">Guardadas só neste aparelho (até 40). Toque numa proposta para abrir de novo com todos os valores.</p>
+</section>
+<p class="foot" id="foot_calc">Cálculo em centavos inteiros: preço = (custo + lucro) ÷ (1 − imposto), respeitando o preço mínimo. Dados salvos só neste aparelho.</p>
+</main>
+
+<div class="dock"><div class="dock-in">
+  <div class="dock-v"><b id="dk_v">R$ 0,00</b><small id="dk_s">—</small></div>
+  <button type="button" class="btn gold" id="dk_btn">Fazer proposta</button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- proposta para o cliente (montada ao gerar o PDF) -->
+<article id="doc"></article>
+
+<script>
+'use strict';
+const KEY='gj-orcamento-v3', HKEY='gj-historico-v1';
+const PARAMS={d_top:'250,00',d_aux:'100,00',h_esc:'31,25',d_gnss:'250,00',d_et:'180,00',gas:'6,31',cons:'9',desg:'0,40',v_marco:'35,00',art:'68,17',adm:'10',acresc:'30'};
+const JOB={dias:'1',aux:'1',viagem:'0,00',km:'40',viagens:'1',pedagio:'0,00',horas:'8',marcos:'0',outros:'0,00',lucro:'30',imp:'10',minimo:'1.500,00'};
+const PROP={cliente:'',doc_cli:'',fone:'',serv_outro:'',local:'',area:'',prazo:'10',validade:'15',obs:''};
+const SELECTS={servico:'Levantamento planialtimétrico cadastral',pag:'50% na contratação e 50% na entrega'};
+const DEF_ENT=['Planta topográfica (PDF)','Arquivo digital (DWG)','ART'];
+const IDS=[...Object.keys(PARAMS),...Object.keys(JOB),...Object.keys(PROP),...Object.keys(SELECTS)];
+const EQ={gnss:'GNSS RTK',et:'estação total',ambos:'GNSS RTK e estação total'};
+const $=id=>document.getElementById(id);
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0,maximumFractionDigits:0});
+const nf=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const T=id=>$(id).value.trim().replace(/\s+/g,' ');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// aceita 1.000 · 1.000,50 · 89,90 · 89.90 ; negativos e lixo viram 0
+function pn(s){let r=String(s).trim().replace(/\s|R\$|%/g,'');if(!r)return 0;if(r.includes(','))r=r.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(r))r=r.replace(/\./g,'');const n=parseFloat(r);return Number.isFinite(n)&&n>0?n:0;}
+const P=id=>pn($(id).value);
+const I=id=>Math.round(P(id));
+function novoNum(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;}
+
+let st={cond:0,eq:'gnss',un:'m²',ents:new Set(DEF_ENT),num:novoNum()};
+let q={},raf=0,tab=1;
+
+function calc(){
+  const fator=st.cond?1+P('acresc')/100:1;
+  const diasEf=P('dias')*fator,aux=I('aux'),pessoas=1+aux;
+  const equipeDiaC=Math.round((P('d_top')+aux*P('d_aux'))*100);
+  const equipDiaC=Math.round(((st.eq!=='et'?P('d_gnss'):0)+(st.eq!=='gnss'?P('d_et'):0))*100);
+  const viagemDiaC=Math.round(P('viagem')*pessoas*100);
+  const campoC=Math.round(diasEf*(equipeDiaC+equipDiaC+viagemDiaC));
+  const kmTot=P('km')*Math.max(1,I('viagens'));
+  const rkm=(P('cons')>0?P('gas')/P('cons'):0)+P('desg');
+  const deslC=Math.round(kmTot*rkm*100)+Math.round(P('pedagio')*100);
+  const escC=Math.round(P('horas')*P('h_esc')*100);
+  const matC=Math.round(I('marcos')*P('v_marco')*100)+Math.round(P('outros')*100);
+  const diretoC=campoC+deslC+escC+matC;
+  const admC=Math.round(diretoC*P('adm')/100);
+  const artC=$('art_on').checked&&diretoC>0?Math.round(P('art')*100):0;
+  const custoC=diretoC+admC+artC;
+  const luc=P('lucro')/100,imp=Math.min(P('imp'),60)/100,minC=Math.round(P('minimo')*100);
+  let precoC=0,piso=false;
+  if(diretoC>0){precoC=Math.round(custoC*(1+luc)/(1-imp));if(precoC<minC){precoC=minC;piso=true;}if($('arred').checked)precoC=Math.ceil(precoC/5000)*5000;}
+  const impC=Math.round(precoC*imp),lucroC=precoC-custoC-impC;
+  q={fator,diasEf,aux,pessoas,equipeDiaC,equipDiaC,viagemDiaC,campoC,kmTot,rkm,deslC,escC,matC,diretoC,admC,artC,custoC,luc,imp,impC,precoC,lucroC,minC,piso,
+     area:pn($('area').value),margem:precoC>0?lucroC/precoC*100:0,ok:diretoC>0};
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(render);save();
+}
+
+function render(){
+  $('s_campo').textContent=`${nf(q.diasEf)} ${q.diasEf===1?'dia':'dias'} · ${q.pessoas} ${q.pessoas>1?'pessoas':'pessoa'} · ${EQ[st.eq]}${q.fator>1?' · mato/entulho':''}`;
+  $('s_desl').textContent=`${nf(q.kmTot,1)} km · ${brl(Math.round(q.rkm*100))}/km`;
+  $('s_esc').textContent=`${nf(P('horas'),1)} h${I('marcos')?` · ${I('marcos')} marcos`:''} · ${$('art_on').checked?'com':'sem'} ART`;
+  $('s_pr').textContent=`lucro ${nf(q.luc*100,1)}% · imposto ${nf(q.imp*100,2)}% · mínimo ${brl0(q.minC)}`;
+  $('sv_campo').textContent=brl0(q.campoC);$('sv_desl').textContent=brl0(q.deslC);$('sv_esc').textContent=brl0(q.escC+q.matC+q.artC);
+  $('cond_pct').textContent=`+${nf(P('acresc'),1)}% no tempo`;
+  $('art_lbl').textContent=`(${brl(Math.round(P('art')*100))})`;
+
+  $('r_preco').textContent=brl(q.precoC);
+  $('r_lucro').textContent=q.ok?brl0(q.lucroC):'—';$('r_marg').textContent=q.ok?nf(q.margem,1)+'%':'—';$('r_custo').textContent=q.ok?brl0(q.custoC):'—';
+  $('v_campo').textContent=brl(q.campoC);$('d_campo').textContent=`${nf(q.diasEf)} d × (equipe ${brl0(q.equipeDiaC)} + equip. ${brl0(q.equipDiaC)}${q.viagemDiaC?` + hosp. ${brl0(q.viagemDiaC)}`:''})`;
+  $('v_desl').textContent=brl(q.deslC);$('d_desl').textContent=`${nf(q.kmTot,1)} km × ${brl(Math.round(q.rkm*100))}/km${P('pedagio')?' + pedágios':''}`;
+  $('v_esc').textContent=brl(q.escC);$('d_esc').textContent=`${nf(P('horas'),1)} h × ${brl(Math.round(P('h_esc')*100))}`;
+  $('v_mat').textContent=brl(q.matC);$('d_mat').textContent=`${I('marcos')} × ${brl(Math.round(P('v_marco')*100))}${P('outros')?' + outros':''}`;
+  $('v_adm').textContent=brl(q.admC);$('d_adm').textContent=`${nf(P('adm'),1)}% sobre ${brl0(q.diretoC)}`;
+  $('v_art').textContent=q.artC?brl(q.artC):'não incluída';
+  $('v_custo').textContent=brl(q.custoC);
+  $('v_luc').textContent=brl(q.lucroC);$('d_luc').textContent=`margem de ${nf(q.margem,1)}% sobre o preço`;
+  $('v_imp').textContent=brl(q.impC);$('d_imp').textContent=`${nf(q.imp*100,2)}% sobre o preço`;
+  const tot=q.precoC||1,w=c=>(Math.max(0,c)/tot*100).toFixed(2)+'%';
+  $('m1').style.width=w(q.campoC);$('m2').style.width=w(q.deslC+q.escC+q.matC+q.admC+q.artC);$('m3').style.width=w(q.lucroC);$('m4').style.width=w(q.impC);
+  $('r_msg').textContent=!q.ok?'Informe dias de campo, deslocamento ou horas de escritório.':q.lucroC<=0?'Sem lucro: o preço não cobre custo e impostos.':q.piso?'Preço mínimo aplicado.':'';
+
+  for(const b of document.querySelectorAll('[data-cond]'))b.setAttribute('aria-pressed',String(+b.dataset.cond===st.cond));
+  for(const b of document.querySelectorAll('[data-eq]'))b.setAttribute('aria-pressed',String(b.dataset.eq===st.eq));
+  for(const b of document.querySelectorAll('[data-luc]'))b.setAttribute('aria-pressed',String(pn(b.dataset.luc)===P('lucro')));
+  const impVazio=$('imp').value.trim()==='';
+  for(const b of document.querySelectorAll('[data-imp]'))b.setAttribute('aria-pressed',String(!impVazio&&pn(b.dataset.imp)===P('imp')));
+  for(const b of document.querySelectorAll('[data-un]'))b.setAttribute('aria-pressed',String(b.dataset.un===st.un));
+  for(const b of document.querySelectorAll('[data-e]'))b.setAttribute('aria-pressed',String(st.ents.has(b.dataset.e)));
+  $('un_s').textContent=st.un;$('f_outro').hidden=$('servico').value!=='__outro';
+
+  $('r2_preco').textContent=brl(q.precoC);
+  $('r2_sub').textContent=[servico(),T('local')].filter(Boolean).join(' · ');
+  $('s_cond').textContent=`${I('prazo')||'—'} dias úteis · validade ${I('validade')||'—'} dias · ${$('pag').value}`;
+  const txt=msgWhats();
+  $('paper').innerHTML=esc(txt).replace(/\*([^*\n]+)\*/g,'<strong>$1</strong>');
+  const fone=foneCli();
+  $('btn_wa').href=`https://wa.me/${fone}?text=`+encodeURIComponent(txt);
+  $('wa_lbl').textContent=fone?'Enviar ao cliente':'WhatsApp';
+  $('btn_wa').setAttribute('aria-disabled',String(!q.ok));
+  for(const i of ['btn_pdf','btn_copy','btn_int'])$(i).disabled=!q.ok;
+  $('top_num').textContent='Nº '+st.num;
+  $('dk_v').textContent=brl(q.precoC);
+  $('dk_s').textContent=q.ok?`lucro ${brl0(q.lucroC)} · margem ${nf(q.margem,0)}%`:'informe os custos';
+  $('dk_btn').textContent=tab===2?'Gerar PDF':'Fazer proposta';
+  $('dk_btn').disabled=tab===2&&!q.ok;
+}
+
+function servico(){return $('servico').value==='__outro'?(T('serv_outro')||'Serviço de topografia'):$('servico').value;}
+function entregaveis(){return [...document.querySelectorAll('[data-e]')].map(b=>b.dataset.e).filter(e=>st.ents.has(e));}
+function foneCli(){let d=$('fone').value.replace(/\D/g,'');if(!d)return '';if(d.length<=11)d='55'+d.replace(/^0+/,'');return d.length>=12&&d.length<=13?d:'';}
+function datas(){const h=new Date(),v=new Date(h);v.setDate(v.getDate()+I('validade'));return {hoje:h.toLocaleDateString('pt-BR'),ate:v.toLocaleDateString('pt-BR')};}
+function areaTxt(){return q.area>0?`${nf(q.area)} ${st.un}`:'';}
+function msgWhats(){
+  const L=[],d=datas(),e=entregaveis();
+  L.push('*G&J BRASIL TOPOGRAFIA*',`Proposta Nº ${st.num} · ${d.hoje}`,'');
+  if(T('cliente'))L.push('Cliente: '+T('cliente'));
+  L.push('*'+servico()+'*');
+  if(T('local'))L.push('Local: '+T('local'));
+  if(areaTxt())L.push('Área: '+areaTxt());
+  if(e.length)L.push('Inclui: '+e.join(', '));
+  L.push('','*Investimento: '+brl(q.precoC)+'*','Pagamento: '+$('pag').value);
+  const pz=I('prazo');if(pz)L.push(`Entrega: ${pz} ${pz>1?'dias úteis':'dia útil'} após o campo`);
+  if(I('validade'))L.push('Válida até '+d.ate);
+  const o=$('obs').value.trim();if(o)L.push('','Obs.: '+o);
+  L.push('','G&J Brasil Topografia · (34) 99732-3133');
+  return L.join('\n');
+}
+
+/* ---------- PROPOSTA EM PDF (modelo) ---------- */
+function montarDoc(){
+  const d=datas(),e=entregaveis(),pz=I('prazo'),o=$('obs').value.trim(),val=I('validade');
+  const sub=[T('local'),areaTxt()].filter(Boolean).join(' · ');
+  $('doc').innerHTML=`<div class="pg">
+  <div class="top"><img src="logo.svg" alt="G&amp;J Brasil Topografia"><div class="id"><b>PROPOSTA</b><span>Nº ${esc(st.num)}</span><span>${d.hoje}</span></div></div>
+  <div class="stripe"></div>
+  <div class="to">
+    <div><div class="lab">Para</div><p class="big">${esc(T('cliente')||'Cliente')}</p>${T('doc_cli')?`<p><small>CPF/CNPJ ${esc(T('doc_cli'))}</small></p>`:''}</div>
+    <div><div class="lab">De</div><p><b>G&amp;J Brasil Topografia</b><small>CNPJ 59.294.847/0001-79 · Uberlândia/MG</small></p></div>
+  </div>
+  <div class="sv">
+    <div class="lab">Serviço</div>
+    <h2>${esc(servico())}</h2>
+    ${sub?`<p class="sub">${esc(sub)}</p>`:''}
+    ${e.length?`<ul class="ent">${e.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  </div>
+  <div class="inv">
+    <div><div class="lab">Investimento</div><div class="val">${brl(q.precoC)}</div></div>
+    <div class="pay"><b>${esc($('pag').value)}</b>${q.imp>0?'Valor com nota fiscal':''}</div>
+  </div>
+  <div class="facts">
+    <div><div class="lab">Entrega</div><p>${pz?`${pz} ${pz>1?'dias úteis':'dia útil'} após o campo`:'A combinar'}</p></div>
+    <div><div class="lab">Validade</div><p>${val?`Até ${d.ate}`:'—'}</p></div>
+    <div><div class="lab">Responsável técnico</div><p>${q.artC?'Com ART (CREA-MG)':'Profissional habilitado'}</p></div>
+  </div>
+  <ul class="notes">${o?`<li>${esc(o)}</li>`:''}<li>Taxas de cartório e de órgãos públicos não estão incluídas.</li></ul>
+  <div class="spacer"></div>
+  <div class="ok"><div>Aceite do cliente · data</div><div>G&amp;J Brasil Topografia</div></div>
+  <div class="ft"><span><b>G&amp;J Brasil Topografia LTDA</b> · CNPJ 59.294.847/0001-79</span><span>(34) 99732-3133 · gjbrasiltopografia@yahoo.com</span></div>
+  </div>`;
+}
+function esperarLogo(){const img=$('doc').querySelector('img');if(!img||img.complete)return Promise.resolve();return new Promise(r=>{img.onload=img.onerror=r;setTimeout(r,2500);});}
+let imprimindo=false;
+async function gerarPDF(){
+  if(!q.ok||imprimindo)return;
+  imprimindo=true;
+  try{
+    montarDoc();
+    await esperarLogo();
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    registrar('PDF');
+    const old=document.title;
+    document.title=`Proposta ${st.num}${T('cliente')?' - '+T('cliente'):''} - G&J`;
+    window.print();
+    setTimeout(()=>{document.title=old;},1500);
+  }finally{setTimeout(()=>{imprimindo=false;},800);}
+}
+
+/* ---------- HISTÓRICO ---------- */
+function lerHist(){try{const h=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(h)?h:[];}catch(e){return [];}}
+function gravarHist(h){try{localStorage.setItem(HKEY,JSON.stringify(h.slice(0,40)));}catch(e){}}
+function snapshot(){const v={};IDS.forEach(i=>v[i]=$(i).value);return {v,cond:st.cond,eq:st.eq,un:st.un,ents:[...st.ents],num:st.num,art:$('art_on').checked,arred:$('arred').checked};}
+function registrar(via){
+  if(!q.ok)return;
+  const h=lerHist().filter(x=>x.num!==st.num);
+  h.unshift({num:st.num,data:new Date().toLocaleDateString('pt-BR'),cliente:T('cliente')||'Sem nome',servico:servico(),preco:q.precoC,via,snap:snapshot()});
+  gravarHist(h);renderHist();
+}
+function renderHist(){
+  const h=lerHist(),ul=$('hist');
+  $('hist_empty').hidden=h.length>0;$('h_cnt').hidden=!h.length;$('h_cnt').textContent=h.length;
+  ul.innerHTML=h.map((x,i)=>`<li><button type="button" class="hi" data-open="${i}" style="border:0;background:none;text-align:left;padding:0"><b>${esc(x.cliente)}</b><small>${esc(x.num)} · ${esc(x.data)} · ${esc(x.servico)}</small></button><span class="hv">${brl0(x.preco)}</span><button type="button" class="x" data-del="${i}" aria-label="Excluir proposta ${esc(x.num)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></li>`).join('');
+}
+$('hist').addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');const h=lerHist();
+  if(d){const i=+d.dataset.del;if(h[i]&&confirm(`Excluir a proposta ${h[i].num}?`)){h.splice(i,1);gravarHist(h);renderHist();toast('Proposta excluída');}return;}
+  if(o&&h[+o.dataset.open]){aplicar(h[+o.dataset.open].snap);calc();aba(2);toast('Proposta '+h[+o.dataset.open].num+' aberta');}
+});
+
+/* ---------- persistência ---------- */
+function aplicar(s){if(!s)return;
+  for(const [i,v] of Object.entries(s.v||{})){const el=$(i);if(!el||typeof v!=='string')continue;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v))continue;el.value=v;}
+  if(s.cond===0||s.cond===1)st.cond=s.cond;if(EQ[s.eq])st.eq=s.eq;if(s.un==='m²'||s.un==='ha')st.un=s.un;
+  if(Array.isArray(s.ents))st.ents=new Set(s.ents);if(typeof s.num==='string'&&s.num)st.num=s.num;
+  if(typeof s.art==='boolean')$('art_on').checked=s.art;if(typeof s.arred==='boolean')$('arred').checked=s.arred;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(snapshot()));}catch(e){}}
+function load(){try{aplicar(JSON.parse(localStorage.getItem(KEY)||'null'));}catch(e){}}
+
+let tT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),1900);}
+async function copiar(txt,ok){
+  try{await navigator.clipboard.writeText(txt);toast(ok);return true;}catch(e){}
+  const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
+  let r=false;try{r=document.execCommand('copy');}catch(_){}ta.remove();toast(r?ok:'Não foi possível copiar');return r;
+}
+
+/* ---------- abas ---------- */
+function aba(n){tab=n;[1,2,3].forEach(k=>{$('p'+k).hidden=k!==n;$('t'+k).setAttribute('aria-selected',String(k===n));});$('foot_calc').hidden=n===3;window.scrollTo(0,0);render();}
+[1,2,3].forEach(k=>$('t'+k).addEventListener('click',()=>aba(k)));
+$('btn_go').addEventListener('click',()=>aba(2));
+$('dk_btn').addEventListener('click',()=>{if(tab===2)gerarPDF();else aba(2);});
+
+/* ---------- eventos ---------- */
+for(const el of document.querySelectorAll('.wrap input,.wrap textarea,.wrap select'))el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',calc);
+for(const el of document.querySelectorAll('.in input[inputmode="decimal"],.in input[inputmode="numeric"]'))el.addEventListener('focus',()=>setTimeout(()=>{try{el.select();}catch(e){}},0));
+for(const el of document.querySelectorAll('[data-money]'))el.addEventListener('blur',()=>{el.value=pn(el.value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});calc();});
+for(const b of document.querySelectorAll('.in'))b.addEventListener('click',e=>{if(e.target===b||e.target.classList.contains('u')||e.target.classList.contains('p'))b.querySelector('input,textarea,select').focus();});
+for(const el of document.querySelectorAll('.in input'))el.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
+  const all=[...document.querySelectorAll('section:not([hidden]) .in input')].filter(x=>x.offsetParent);const i=all.indexOf(el);if(el.enterKeyHint!=='done'&&all[i+1])all[i+1].focus();else el.blur();});
+for(const b of document.querySelectorAll('[data-cond]'))b.addEventListener('click',()=>{st.cond=+b.dataset.cond;calc();});
+for(const b of document.querySelectorAll('[data-eq]'))b.addEventListener('click',()=>{st.eq=b.dataset.eq;calc();});
+for(const b of document.querySelectorAll('[data-luc]'))b.addEventListener('click',()=>{$('lucro').value=b.dataset.luc;calc();});
+for(const b of document.querySelectorAll('[data-imp]'))b.addEventListener('click',()=>{$('imp').value=b.dataset.imp;calc();});
+for(const b of document.querySelectorAll('[data-un]'))b.addEventListener('click',()=>{st.un=b.dataset.un;calc();});
+for(const b of document.querySelectorAll('[data-e]'))b.addEventListener('click',()=>{const v=b.dataset.e;st.ents.has(v)?st.ents.delete(v):st.ents.add(v);calc();});
+$('servico').addEventListener('change',()=>{if($('servico').value==='__outro')setTimeout(()=>$('serv_outro').focus(),50);});
+$('btn_reset').addEventListener('click',()=>{if(!confirm('Restaurar os parâmetros padrão?'))return;for(const [i,v] of Object.entries(PARAMS))$(i).value=v;calc();toast('Parâmetros restaurados');});
+$('btn_novo').addEventListener('click',()=>{for(const [i,v] of Object.entries(PROP))$(i).value=v;for(const [i,v] of Object.entries(SELECTS))$(i).value=v;st.ents=new Set(DEF_ENT);st.un='m²';st.num=novoNum();calc();window.scrollTo(0,0);toast('Nova proposta Nº '+st.num);});
+$('btn_copy').addEventListener('click',()=>{registrar('texto');copiar(msgWhats(),'Texto copiado');});
+$('btn_wa').addEventListener('click',()=>registrar('WhatsApp'));
+$('btn_pdf').addEventListener('click',gerarPDF);
+$('btn_int').addEventListener('click',()=>copiar([`G&J · custos internos · Nº ${st.num}`,`Campo: ${brl(q.campoC)} (${nf(q.diasEf)} d, ${q.pessoas} pessoas, ${EQ[st.eq]})`,`Deslocamento: ${brl(q.deslC)} (${nf(q.kmTot,1)} km)`,`Escritório: ${brl(q.escC)}`,`Materiais/outros: ${brl(q.matC)}`,`Administrativo: ${brl(q.admC)}`,`ART: ${brl(q.artC)}`,`Custo: ${brl(q.custoC)}`,`Lucro: ${brl(q.lucroC)} (margem ${nf(q.margem,1)}%)`,`Impostos: ${brl(q.impC)}`,`Preço: ${brl(q.precoC)}`].join('\n'),'Custos copiados'));
+
+load();calc();renderHist();
+</script>
+</body>
+</html>
