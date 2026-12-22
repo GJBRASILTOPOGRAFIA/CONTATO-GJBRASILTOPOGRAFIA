@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Topografia e georreferenciamento em Uberlândia/MG | G&amp;J Brasil Topografia</title>
 <meta name="description" content="Levantamento planialtimétrico, georreferenciamento rural no SIGEF, retificação de matrícula, loteamento e topografia de obras. Sede em Uberlândia/MG e atuação em todo o Brasil.">
 <link rel="canonical" href="https://gjbrasiltopografia.github.io/CONTATO-GJBRASILTOPOGRAFIA/">
-<meta name="theme-color" content="#121820">
+<meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,11 +23,9 @@
 <meta property="og:image:alt" content="G&amp;J Brasil Topografia">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" as="image" type="image/webp" href="hero-celular.webp" media="(max-width:700px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="hero-bg.webp" media="(min-width:700.02px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;600&amp;family=Space+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..700&amp;display=swap">
 
 <script type="application/ld+json">
 {
@@ -64,401 +62,321 @@
   }
 }
 </script>
-<script>document.documentElement.classList.add('js')</script>
 
 <style>
 /* ==========================================================================
    G&J Brasil Topografia
-   1 Base · 2 Cabeçalho · 3 Abertura · 4 Serviços · 5 Diferenciais
-   6 Atuação · 7 Contato · 8 Rodapé · 9 Botões fixos · 10 Orçamento · 11 Ajustes
+   Base · Cabeçalho · Abertura · Serviços · Trabalho · Atuação · Contato
+   Rodapé · Barra do celular · Orçamento · Telas menores
    ========================================================================== */
 
-/* 1 Base ------------------------------------------------------------------ */
-:root{
-  color-scheme:only light;
-  --latao:#D2B27A;
-  --terra:#B5603D;
-  --terra-escura:#9C4F2E;
-  --ardosia:#121820;
-  --ardosia-2:#161E29;
-  --ardosia-3:#1B2430;
-  --ardosia-linha:#28323F;
-  --papel:#F3EFE8;
-  --papel-claro:#FCFAF6;
-  --papel-linha:#E8E2D7;
-  --texto:#1B2430;
-  --texto-2:#566070;
-  --claro-2:#A9B2BD;
-  --zap:#1C9E4F;
-  --raio:18px;
-  --titulo:"Space Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
-  --corpo:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
-  --mono:"Space Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+:root {
+  color-scheme: only light;
+  --noite: #121820;
+  --ardosia: #1b2430;
+  --cinza: #55606e;
+  --cinza-claro: #b4bcc6;
+  --linha: #d5dade;
+  --gelo: #edf0f2;
+  --terra: #9c4f2e;
+  --latao: #d2b27a;
+  --agua: #4f7387;
+  --zap: #17783c;
+  --fonte: "National Park", "Segoe UI", system-ui, sans-serif;
+  --margem: clamp(20px, 4vw, 56px);
+  --largura: 1240px;
+  --borda: max(var(--margem), calc((100vw - var(--largura)) / 2 + var(--margem)));
 }
-*,*::before,*::after{box-sizing:border-box}
-*{margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font-family:var(--corpo);line-height:1.6;color:var(--texto);background:var(--papel);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img,svg{display:block}
-img{max-width:100%}
-a{color:inherit;text-decoration:none}
-ul,ol{list-style:none}
-button,input{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
-p{text-wrap:pretty}
-section{scroll-margin-top:84px}
-:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:8px}
-.escuro :focus-visible,.escuro:focus-visible{outline-color:var(--latao)}
 
-.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:24px}
-.bloco{padding-block:100px}
-.ico{width:22px;height:22px;flex:none}
-.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pular{position:fixed;left:12px;top:-60px;z-index:300;padding:12px 18px;border-radius:10px;background:var(--latao);color:var(--ardosia);font-weight:500}
-.pular:focus{top:12px}
+/* Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.55 var(--fonte); color: var(--ardosia); background: #fff; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+address { font-style: normal; }
+h1, h2, h3 { font-weight: 600; line-height: 1.12; letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+.escuro :focus-visible { outline-color: var(--latao); }
 
-.rotulo{display:inline-flex;align-items:center;gap:11px;font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra-escura)}
-.rotulo::before{ /* marco geodésico */
-  content:"";width:13px;height:13px;flex:none;border:1px solid;border-radius:50%;
-  background:linear-gradient(currentColor,currentColor) center/1px 7px no-repeat,linear-gradient(currentColor,currentColor) center/7px 1px no-repeat;
+.wrap { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--margem); }
+.ico { width: 20px; height: 20px; flex: none; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; left: 12px; top: -80px; z-index: 30; padding: 12px 18px; color: #fff; background: var(--ardosia); }
+.pular:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 54px; padding: 12px 26px; border: 1px solid transparent; border-radius: 3px; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s; }
+.btn-1 { color: var(--noite); background: var(--latao); }
+.btn-1:hover { background: #e2c795; }
+.btn-2 { border-color: #5a6675; color: #fff; }
+.btn-2:hover { border-color: #fff; }
+
+/* Cabeçalho */
+.topo { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--linha); }
+.topo .wrap { display: flex; align-items: center; gap: 34px; height: 80px; }
+.marca { margin-right: auto; }
+.marca img { width: auto; height: 52px; }
+.menu { display: flex; gap: 30px; }
+.menu a, .contatos a { padding-block: 10px; border-bottom: 2px solid transparent; }
+.menu a:hover, .contatos a:hover { border-color: var(--terra); }
+.contatos { display: flex; align-items: center; gap: 20px; padding-left: 34px; border-left: 1px solid var(--linha); }
+.contatos a { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; white-space: nowrap; }
+
+/* Abertura: texto de um lado, fotografia aérea do outro */
+.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: #fff; background: var(--noite); }
+.abertura-texto { display: flex; flex-direction: column; justify-content: center; padding: clamp(56px, 7vw, 104px) clamp(28px, 4vw, 72px) clamp(52px, 6vw, 88px) var(--borda); }
+.abertura h1 { max-width: 13.5em; font-size: clamp(2.25rem, 4vw, 3.55rem); line-height: 1.06; letter-spacing: -.018em; }
+.abertura-sub { max-width: 31em; margin: 22px 0 34px; font-size: clamp(1.08rem, 1.4vw, 1.22rem); color: #d3d8de; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.abertura-anos { max-width: 31em; margin-top: 40px; padding-top: 20px; border-top: 1px solid #374251; color: var(--cinza-claro); }
+.abertura-anos strong { font-weight: 600; color: #fff; }
+.abertura-foto { position: relative; min-height: 560px; }
+.abertura-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.abertura-foto img { object-fit: cover; object-position: 62% 50%; }
+.divisa { stroke: #fff; stroke-width: 2.5; fill: rgb(255 255 255 / .07); }
+.divisa-marcos { fill: var(--noite); stroke: #fff; stroke-width: 2.5; }
+
+/* Serviços: a planta fica atrás do título; a lista vem abaixo */
+.servicos { position: relative; padding-bottom: clamp(64px, 8vw, 112px); }
+.carta { position: absolute; inset: 0 0 auto; height: 500px; overflow: hidden; border-bottom: 1px solid var(--ardosia); }
+.carta-folha { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 2; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 46%); mask-image: linear-gradient(90deg, transparent 4%, #000 46%); }
+.carta-folha > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carta text { font: 500 17px var(--fonte); text-anchor: middle; fill: var(--terra); stroke: #fff; stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+.carta .corte { stroke: var(--ardosia); stroke-width: 2.4; stroke-dasharray: 22 6 4 6; }
+.carta .corte-letra { font-size: 26px; font-weight: 700; fill: var(--ardosia); }
+.servicos-titulo { position: relative; display: flex; flex-direction: column; justify-content: center; height: 500px; }
+.servicos-titulo h2 { max-width: 10em; }
+.servicos-titulo p { max-width: 25em; margin-top: 18px; color: var(--cinza); }
+.lista { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 88px); }
+.servico { position: relative; display: grid; grid-template-columns: 84px 1fr; column-gap: 28px; padding: 38px 0 36px; border-bottom: 1px solid var(--linha); }
+.servico > svg { width: 84px; height: 84px; }
+.servico h3 { font-size: 1.34rem; }
+.servico p { margin: 9px 0 14px; color: var(--cinza); }
+.pedir { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--terra); }
+.pedir::after { content: ""; position: absolute; inset: 0; } /* a linha toda é clicável */
+.pedir:focus-visible { outline: 0; }
+.pedir:focus-visible::after { outline: 2px solid var(--terra); outline-offset: -2px; }
+.pedir .ico { transition: transform .15s; }
+.servico:hover .pedir .ico { transform: translateX(5px); }
+.servico:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+/* Traço dos desenhos técnicos */
+.traco { fill: none; stroke: var(--ardosia); stroke-width: 1.4; stroke-linejoin: round; }
+.traco .t { stroke: var(--terra); stroke-width: 1.8; }
+.traco .c { fill: var(--terra); stroke: none; }
+.traco .f { stroke-width: .9; }
+.traco .v { fill: #fff; }
+
+/* Como trabalhamos */
+.trabalho { padding-block: clamp(64px, 8vw, 112px); background: var(--gelo); }
+.trabalho .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 0 clamp(36px, 6vw, 88px); }
+figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
+.trabalho img { width: 100%; height: auto; }
+.foto-1 { display: flex; flex-direction: column; height: 100%; }
+.foto-1 picture { flex: 1; min-height: 0; position: relative; }
+.foto-1 img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 40% 70%; }
+.foto-2 { margin-top: 24px; }
+.principios { margin-top: 34px; }
+.principios > div { padding: 24px 0; border-top: 1px solid #bcc4cb; }
+.principios dt { margin-bottom: 7px; font-size: 1.24rem; font-weight: 600; line-height: 1.25; }
+.principios dd { color: var(--cinza); }
+
+/* Onde atuamos */
+.atuacao .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 5vw, 80px); padding-block: clamp(56px, 6vw, 88px); }
+.atuacao h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.atuacao p { max-width: 29em; margin-top: 18px; color: var(--cinza); }
+.brasil { width: 100%; max-width: 660px; margin-inline: auto; overflow: visible; }
+.brasil text { font: 500 11px var(--fonte); fill: var(--ardosia); stroke: #fff; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.brasil .terra-firme { fill: var(--gelo); stroke: var(--ardosia); stroke-width: 1.1; stroke-linejoin: round; }
+.brasil .fusos { stroke: #c3cad0; stroke-width: .7; }
+.brasil .fusos-n text { font-size: 10px; text-anchor: middle; fill: var(--cinza); }
+.brasil .aneis { fill: none; stroke: var(--terra); stroke-width: .9; stroke-dasharray: 5 3; }
+.brasil .aneis-n text { font-size: 9.5px; text-anchor: middle; fill: var(--terra); }
+.brasil .capitais { stroke: var(--ardosia); stroke-width: 4; stroke-linecap: round; }
+.brasil .sede { font-size: 13px; font-weight: 700; }
+
+/* Contato: as etapas ficam estaqueadas no perfil do corte A–B */
+.contato { overflow: hidden; overflow: clip; padding-top: clamp(64px, 7vw, 100px); color: #fff; background: var(--ardosia); }
+.contato-topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px 48px; }
+.contato h2 { max-width: 13em; }
+.perfil { position: relative; margin-top: clamp(40px, 5vw, 72px); }
+.perfil > svg { width: 100%; height: clamp(120px, 15vw, 200px); overflow: visible; }
+.perfil .chao { fill: #263140; }
+.perfil .greide { fill: none; stroke: var(--latao); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.perfil .estaca { stroke: #718091; vector-effect: non-scaling-stroke; }
+.etapas { display: grid; grid-template-columns: repeat(4, 1fr); background: #263140; box-shadow: 0 0 0 100vmax #263140; clip-path: inset(0 -100vmax); }
+.etapas li { padding: 22px 22px 64px; border-left: 1px solid #718091; }
+.etapas strong { display: block; margin-bottom: 4px; font-weight: 600; font-size: 1.12rem; line-height: 1.3; }
+.etapas span { display: block; color: var(--cinza-claro); }
+
+/* Rodapé em forma de carimbo de prancha */
+.rodape { padding-block: 56px 48px; color: #fff; background: var(--noite); }
+.carimbo { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; border: 1px solid #465160; }
+.carimbo > * { padding: 18px 22px; border: 0 solid #465160; }
+.carimbo-marca { grid-row: span 2; display: flex; align-items: center; border-right-width: 1px !important; }
+.carimbo-marca img { width: 250px; height: auto; }
+.carimbo > div:nth-child(2), .carimbo > div:nth-child(4) { border-right-width: 1px; }
+.carimbo > div:nth-child(2), .carimbo > div:nth-child(3) { border-bottom-width: 1px; }
+.carimbo small { display: block; font-size: .88rem; color: var(--cinza-claro); }
+.carimbo a { display: inline-block; padding-block: 3px; overflow-wrap: anywhere; }
+.carimbo a:hover { color: var(--latao); }
+.rodape-fim { margin-top: 18px; font-size: .94rem; color: var(--cinza-claro); }
+
+.barra { display: none; }
+
+/* Orçamento: abre só no celular; no computador os botões vão direto ao WhatsApp */
+.orc { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; overflow: hidden; overflow: clip; color: var(--ardosia); background: rgb(18 24 32 / 0); transition: background-color .25s; }
+.orc::backdrop { background: none; }
+.orc.aberta { background: rgb(18 24 32 / .66); }
+.orc-folha { position: absolute; inset: auto 0 0; max-width: 560px; max-height: 94vh; max-height: 94dvh; margin-inline: auto; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; background: #fff; transform: translateY(102%); transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.orc.aberta .orc-folha { transform: none; }
+.orc h2 { margin: 0 52px 4px 0; font-size: 1.55rem; }
+.orc h2:focus { outline: 0; }
+.orc-sub, .orc-pe, .orc-conta { color: var(--cinza); }
+.orc-fechar { position: absolute; right: 10px; top: 12px; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; cursor: pointer; }
+.orc-zap { display: flex; align-items: center; gap: 14px; min-height: 66px; margin-top: 18px; padding: 10px 16px; border: 1.5px solid var(--zap); border-radius: 3px; }
+.orc-zap:active { background: #eaf4ed; }
+.orc-zap > .ico:first-child { width: 28px; height: 28px; color: var(--zap); }
+.orc-zap span { flex: 1; line-height: 1.3; }
+.orc-zap b { display: block; font-weight: 600; }
+.orc-zap small { font-size: .94rem; color: var(--cinza); }
+.orc-ou { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--linha); font-weight: 600; }
+.orc-regua { height: 3px; margin-top: 12px; background: var(--linha); }
+.orc-regua i { display: block; width: var(--p, 0%); height: 100%; background: var(--terra); transition: width .3s; }
+.orc-conta { margin-top: 6px; font-size: .94rem; }
+.orc fieldset { min-width: 0; margin-top: 24px; border: 0; }
+.orc legend { margin-bottom: 10px; font-weight: 600; font-size: 1.08rem; }
+.op-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.op-grade.tres { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); }
+.op { position: relative; display: flex; }
+.op input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.op span { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 54px; padding: 8px 10px; border: 1px solid #98a2ad; border-radius: 3px; font-size: .95rem; line-height: 1.22; }
+.op small { font-size: .9rem; color: var(--cinza); }
+.op input:checked + span { border-color: var(--ardosia); color: #fff; background: var(--ardosia); }
+.op input:checked + span small { color: var(--cinza-claro); }
+.op input:focus-visible + span { outline: 2px solid var(--terra); outline-offset: 2px; }
+.op.meio span { align-items: center; text-align: center; }
+.op.larga { grid-column: 1 / -1; }
+.campo { width: 100%; height: 54px; padding: 0 14px; border: 1px solid #98a2ad; border-radius: 3px; background: #fff; -webkit-appearance: none; appearance: none; }
+.campo::placeholder { color: #68727e; opacity: 1; }
+.campo:focus { outline: 2px solid var(--terra); outline-offset: -1px; border-color: var(--terra); }
+.campo:disabled { opacity: .5; }
+.campo[aria-invalid=true] { border-color: var(--terra); }
+.orc-abre { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .24s, opacity .24s; }
+.orc-abre.sim { grid-template-rows: 1fr; opacity: 1; }
+.orc-abre > div { min-height: 0; overflow: hidden; }
+.orc-abre.sim > div { padding-top: 8px; }
+.area { display: flex; gap: 8px; }
+.op-un { display: flex; flex: none; gap: 8px; }
+.op-un .op span { align-items: center; min-width: 56px; }
+.marcar { display: inline-flex; align-items: center; gap: 11px; min-height: 46px; margin-top: 2px; cursor: pointer; }
+.marcar input { width: 21px; height: 21px; accent-color: var(--ardosia); }
+.orc-erro { margin-top: 8px; font-weight: 600; color: var(--terra); }
+.orc-erro:empty { display: none; }
+.orc-enviar { display: flex; align-items: center; justify-content: center; gap: 11px; width: 100%; min-height: 58px; margin-top: 26px; border: 0; border-radius: 3px; font-weight: 600; font-size: 1.08rem; color: #fff; background: var(--zap); cursor: pointer; }
+.orc-pe { margin-top: 12px; text-align: center; font-size: .94rem; }
+
+/* Telas menores */
+@media (min-width: 1600px) {
+  .carta, .servicos-titulo { height: 580px; }
 }
-.escuro .rotulo{color:var(--latao)}
-.cabeca{max-width:660px;margin-bottom:52px}
-.cabeca h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:16px 0 14px}
-.cabeca p:not(.rotulo){font-size:1.08rem;color:var(--texto-2)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:15px 30px;border:1px solid transparent;border-radius:999px;font-family:var(--titulo);font-weight:600;font-size:1.02rem;line-height:1.2;transition:background .18s,color .18s,border-color .18s,transform .18s}
-.btn:hover{transform:translateY(-2px)}
-.btn-1{background:var(--latao);color:var(--ardosia);box-shadow:0 16px 38px -12px rgba(210,178,122,.22)}
-.btn-1:hover{background:var(--papel)}
-.btn-2{border-color:#4A586B;color:var(--papel)}
-.btn-2:hover{border-color:var(--latao);color:var(--latao)}
-
-.js .surge{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .surge.visto{opacity:1;transform:none}
-
-/* trena: progresso de leitura */
-.gauge{position:fixed;inset:0 0 auto;height:3px;z-index:120;pointer-events:none}
-.gauge i{display:block;position:relative;width:0;height:100%;background:linear-gradient(90deg,var(--terra-escura),var(--latao))}
-.gauge i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(18,24,32,.6) 17px 18px)}
-.gauge i::before{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;transform:translate(50%,-50%) rotate(45deg);background:var(--latao);box-shadow:0 0 12px rgba(210,178,122,.85)}
-.gauge .reel{position:absolute;top:0;left:3px;z-index:2;width:41px;height:36px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
-.gauge .reel svg{width:100%;height:100%}
-.gauge .spool{transform-box:view-box;transform-origin:12.4px 17.6px}
-
-/* 2 Cabeçalho -------------------------------------------------------------- */
-.topo{position:sticky;top:0;z-index:60;color:var(--papel);background:rgba(18,24,32,.95);border-bottom:1px solid var(--ardosia-linha);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.topo-linha{display:flex;align-items:center;gap:28px;height:90px}
-.marca{margin-right:auto}
-.marca img{width:auto;height:60px}
-.menu{display:flex;gap:26px}
-.menu a{padding-block:12px;font-size:.93rem;color:var(--claro-2);transition:color .18s}
-.menu a:hover{color:var(--latao)}
-.contatos{display:flex;gap:8px}
-.contatos a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:46px;min-height:46px;padding:10px;border:1px solid #344050;border-radius:999px;font-family:var(--titulo);font-weight:500;font-size:.9rem;white-space:nowrap;transition:border-color .18s,color .18s}
-.contatos a:first-child{padding-inline:17px}
-.contatos a:hover{border-color:var(--latao);color:var(--latao)}
-
-/* 3 Abertura --------------------------------------------------------------- */
-.hero{position:relative;overflow:hidden;padding:96px 0 104px;color:var(--papel);background:var(--ardosia)}
-.hero-foto,.hero-foto img{position:absolute;inset:0;width:100%;height:100%}
-.hero-foto img{object-fit:cover;filter:contrast(1.22) saturate(1.08) brightness(.88) sepia(.08)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,24,32,.97) 0%,rgba(18,24,32,.9) 45%,rgba(18,24,32,.72) 100%),linear-gradient(to top,var(--ardosia),transparent 34%)}
-.hero::before,.hero-scan{-webkit-mask-image:linear-gradient(108deg,rgba(0,0,0,.04),rgba(0,0,0,.6) 32%,#000);mask-image:linear-gradient(108deg,rgba(0,0,0,.04),rgba(0,0,0,.6) 32%,#000)}
-.hero::before{ /* malha de coordenadas */
-  content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(rgba(210,178,122,.13) 1px,transparent 1px) 0 0/58px 58px,linear-gradient(90deg,rgba(210,178,122,.13) 1px,transparent 1px) 0 0/58px 58px;
+@media (max-width: 1080px) {
+  .menu { display: none; }
+  .servico { grid-template-columns: 64px 1fr; column-gap: 20px; }
+  .servico > svg { width: 64px; height: 64px; }
 }
-.hero-scan{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.pulso{position:absolute;border-radius:3px;opacity:0;filter:drop-shadow(0 0 4px rgba(210,178,122,.55)) drop-shadow(0 0 12px rgba(210,178,122,.32));animation:7s cubic-bezier(.45,0,.55,1) infinite}
-.pulso.h{left:0;width:240px;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,rgba(210,178,122,.1) 38%,rgba(210,178,122,.4) 72%,rgba(234,211,162,.85) 92%,#FFF7E8);animation-name:pulso-h}
-.pulso.v{top:0;width:3px;height:220px;margin-left:-1.5px;background:linear-gradient(180deg,transparent,rgba(210,178,122,.1) 38%,rgba(210,178,122,.4) 72%,rgba(234,211,162,.85) 92%,#FFF7E8);animation-name:pulso-v}
-@keyframes pulso-h{0%{transform:translateX(-260px);opacity:0}9%,84%{opacity:1}100%{transform:translateX(var(--fim));opacity:0}}
-@keyframes pulso-v{0%{transform:translateY(-240px);opacity:0}9%,84%{opacity:1}100%{transform:translateY(var(--fim));opacity:0}}
-
-.hero .wrap{position:relative;z-index:2}
-.hero-texto{max-width:740px}
-.hero h1{margin:24px 0 20px;font-size:clamp(2.3rem,6.2vw,3.9rem);line-height:1.08;color:#fff}
-.hero h1 em{font-style:normal;color:var(--latao)}
-.hero .sub{max-width:590px;margin-bottom:38px;font-size:clamp(1.05rem,2.3vw,1.25rem);color:#BAC2CB}
-.hero-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
-.hero-nota{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--claro-2)}
-.hero-nota .ico{width:15px;height:15px;color:var(--latao)}
-.hero-anos{display:inline-flex;align-items:center;gap:22px;margin-top:48px;padding:16px 26px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(27,36,48,.72)}
-.hero-anos b{font-family:var(--titulo);font-weight:600;font-size:clamp(2.4rem,6vw,3.3rem);line-height:.9;letter-spacing:-.035em;color:var(--latao)}
-.hero-anos span{padding-left:22px;border-left:1px solid rgba(210,178,122,.4);font-size:1.05rem;line-height:1.38;color:#BAC2CB}
-.hero-anos strong{display:block;font-weight:500;color:var(--papel)}
-.hero-coord{position:absolute;right:max(24px,calc(50% - 556px));top:22px;z-index:3;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--claro-2)}
-
-/* 4 Serviços --------------------------------------------------------------- */
-.servicos{position:relative;overflow:hidden}
-.servicos::before{ /* curvas de nível */
-  content:"";position:absolute;right:0;top:0;width:min(720px,96%);height:540px;opacity:.5;pointer-events:none;
-  background:url(curvas-nivel.svg) top right/720px auto no-repeat;
-  -webkit-mask-image:linear-gradient(212deg,#000 4%,rgba(0,0,0,.5) 32%,transparent 64%);mask-image:linear-gradient(212deg,#000 4%,rgba(0,0,0,.5) 32%,transparent 64%);
+@media (max-width: 820px) {
+  .abertura, .trabalho .wrap, .atuacao .wrap { grid-template-columns: minmax(0, 1fr); }
+  .abertura-texto { padding: 44px var(--margem) 40px; }
+  .abertura-foto { min-height: 0; aspect-ratio: 11 / 8.1; }
+  .abertura-anos { margin-top: 30px; padding-top: 18px; }
+  .lista { grid-template-columns: minmax(0, 1fr); }
+  .trabalho .wrap { row-gap: 44px; }
+  .trabalho-texto { order: -1; }
+  .foto-1 img { position: static; height: auto; }
+  .etapas { grid-template-columns: 1fr 1fr; }
+  .etapas li { padding-bottom: 26px; }
+  .etapas li:last-child, .etapas li:nth-child(3) { padding-bottom: 48px; }
+  .perfil .estaca:nth-of-type(even) { display: none; }
+  .carimbo { grid-template-columns: 1fr 1fr; }
+  .carimbo .carimbo-marca { grid-row: auto; grid-column: 1 / -1; border-width: 0 0 1px !important; }
 }
-.servicos .wrap{position:relative}
-.svc-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;overflow:hidden;border:1px solid var(--papel-linha);border-radius:var(--raio);background:var(--papel-linha)}
-.svc{position:relative;display:flex;flex-direction:column;padding:36px 32px 32px;background:var(--papel-claro);transition:background .22s}
-.svc:hover{background:#FBF4EA}
-.svc-ico{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-bottom:20px;border-radius:14px;color:var(--latao);background:linear-gradient(155deg,#243042,#121820);box-shadow:0 0 0 1px rgba(210,178,122,.2)}
-.svc-ico svg{width:26px;height:26px}
-.svc h3{margin-bottom:9px;font-size:1.14rem;line-height:1.25;letter-spacing:-.015em}
-.svc p{font-size:.95rem;color:var(--texto-2)}
-.svc-ir{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;font-family:var(--titulo);font-weight:600;font-size:.9rem;color:var(--terra-escura)}
-.svc-ir::after{content:"";position:absolute;inset:0} /* o cartão inteiro é clicável */
-.svc-ir:focus-visible{outline:0}
-.svc-ir:focus-visible::after{outline:2px solid var(--terra);outline-offset:-4px;border-radius:14px}
-.svc-ir .ico{width:14px;height:14px;transition:transform .2s}
-.svc:hover .svc-ir .ico{transform:translateX(3px)}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 72px; }
+  .topo .wrap { gap: 16px; height: 64px; }
+  .marca img { height: 42px; }
+  .contatos { gap: 4px; padding: 0; border: 0; }
+  .contatos a { justify-content: center; width: 46px; height: 46px; border: 0; }
+  .contatos .ico { width: 24px; height: 24px; }
+  .contatos span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .abertura h1 { font-size: min(2.7rem, 9vw); }
+  .abertura .btn { width: 100%; }
+  .carta { position: relative; height: 210px; }
+  .carta-folha { -webkit-mask-image: none; mask-image: none; }
+  .carta text { font-size: 27px; stroke-width: 9; }
+  .carta .corte-letra { font-size: 38px; }
+  .carta .corte { stroke-width: 4; }
+  .servicos-titulo { height: auto; padding-block: 34px 10px; }
+  .servicos-titulo h2 { max-width: none; }
+  .servicos-titulo p { margin-top: 12px; }
+  .servico { padding: 24px 0 22px; }
+  .servico h3 { font-size: 1.22rem; }
+  .servico p { margin: 6px 0 9px; }
+  .principios { margin-top: 22px; }
+  .principios > div { padding: 18px 0; }
+  .brasil text { font-size: 15px; stroke-width: 4; }
+  .brasil .fusos-n text, .brasil .aneis-n text { font-size: 14px; }
+  .brasil .aneis-n text:nth-child(odd) { display: none; }
+  .brasil .sede { font-size: 18px; }
+  .divisa, .divisa-marcos { stroke-width: 5; }
+  .contato .btn { width: 100%; }
+  .contato .acoes { width: 100%; }
+  .etapas { grid-template-columns: minmax(0, 1fr); }
+  .etapas li, .etapas li:nth-child(3) { padding: 14px 0 14px 18px; }
+  .etapas li:last-child { padding-bottom: 40px; }
+  .perfil .estaca { display: none; }
+  .carimbo { grid-template-columns: minmax(0, 1fr); }
+  .carimbo > div:not(.carimbo-marca) { padding: 13px 18px; border-width: 0 0 1px; }
+  .carimbo > div:last-child { border-bottom: 0 !important; }
+  .rodape { padding-block: 32px; }
 
-/* 5 Diferenciais ----------------------------------------------------------- */
-.dif{position:relative;overflow:hidden;color:var(--papel);background:var(--ardosia)}
-.dif-foto,.dif-foto img{position:absolute;inset:0;width:100%;height:100%}
-.dif-foto img{object-fit:cover;object-position:30% 60%}
-.dif::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(14,19,26,.95),rgba(14,19,26,.74) 26%,rgba(14,19,26,.72) 50%,rgba(14,19,26,.97)),linear-gradient(105deg,rgba(14,19,26,.5),transparent 55%)}
-.dif .wrap{position:relative;z-index:2}
-.dif .cabeca{margin-bottom:clamp(44px,8vh,80px)}
-.dif .cabeca p:not(.rotulo){color:#D5D9DF}
-.dif-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.dif-grade li{padding:28px 28px 30px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(22,30,41,.78)}
-.dif-grade .tag{display:block;margin-bottom:12px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--latao)}
-.dif-grade h3{margin-bottom:10px;font-size:1.24rem;color:#fff}
-.dif-grade p{font-size:.96rem;color:#C9CFD6}
-
-/* 6 Atuação ---------------------------------------------------------------- */
-.reach{position:relative;overflow:hidden}
-.reach-texto{position:relative;z-index:2;max-width:560px}
-.reach .cabeca{margin-bottom:28px}
-.reach .cabeca p:not(.rotulo){max-width:470px}
-.publicos{display:flex;flex-wrap:wrap;gap:9px;max-width:520px}
-.publicos li{padding:9px 16px;border:1px solid var(--papel-linha);border-radius:999px;font-size:.88rem;background:var(--papel-claro)}
-.reach-legenda{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:38px;padding-top:18px;border-top:1px solid #DDD5C7;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-2)}
-.reach-legenda span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
-.reach-legenda svg{color:var(--terra-escura)}
-.reach-bg{position:absolute;right:clamp(-40px,3vw,110px);top:50%;z-index:1;width:auto;height:calc(100% + 70px);transform:translateY(-50%);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
-
-/* 7 Contato ---------------------------------------------------------------- */
-.fecho{position:relative;overflow:hidden;padding-block:96px;text-align:center;color:var(--papel);background:var(--ardosia-2)}
-.fecho .wrap{position:relative;z-index:2}
-.fecho h2{font-size:clamp(1.9rem,4.5vw,2.8rem);color:#fff}
-.passos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;margin:26px auto 38px}
-.passos li{display:inline-flex;align-items:baseline;gap:9px;font-size:.95rem;color:#BAC2CB}
-.passos b{font-family:var(--mono);font-weight:400;color:var(--latao)}
-.fecho-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.cta-profile{position:absolute;left:0;bottom:0;width:100%;height:200px;opacity:.3;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 42%,transparent);mask-image:linear-gradient(to top,#000 42%,transparent)}
-.fecho-marca{position:absolute;right:max(-140px,calc(50% - 760px));top:50%;z-index:1;width:min(560px,62vw);transform:translateY(-50%);opacity:.065;pointer-events:none}
-
-/* 8 Rodapé ----------------------------------------------------------------- */
-.rodape{padding:56px 0 28px;color:var(--claro-2);background:var(--ardosia)}
-.rodape-linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:34px}
-.rodape img{width:auto;height:56px;margin-bottom:18px}
-.rodape p{font-size:.95rem}
-.rodape h2{margin-bottom:10px;font-family:var(--mono);font-weight:400;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--latao)}
-.rodape address{display:flex;flex-direction:column;font-style:normal}
-.rodape address a{display:inline-flex;align-items:center;gap:10px;min-height:40px;font-size:.95rem;color:var(--papel);transition:color .15s}
-.rodape address a:hover{color:var(--latao)}
-.rodape address .ico{width:18px;height:18px;color:var(--latao)}
-.rodape-fim{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--ardosia-linha);font-size:.85rem}
-.rodape-fim span{white-space:nowrap}
-
-/* 9 Botões fixos ------------------------------------------------------------ */
-.zap{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;color:#fff;background:var(--zap);box-shadow:0 16px 38px -10px rgba(0,0,0,.42);transition:transform .18s}
-.zap:hover{transform:translateY(-2px) scale(1.04)}
-.zap .ico{width:28px;height:28px}
-.barra{display:none}
-
-/* 10 Orçamento: abre só no celular; no computador os botões vão direto ao WhatsApp */
-.orc{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow:hidden;color:var(--texto);background:rgba(14,19,26,0);transition:background .3s}
-.orc::backdrop{background:none}
-.orc.aberta{background:rgba(14,19,26,.7)}
-.orc-folha{position:absolute;inset:auto 0 0;max-width:560px;max-height:92vh;max-height:92dvh;margin-inline:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;background:#F7F4EE;transform:translateY(105%);transition:transform .36s cubic-bezier(.2,.75,.2,1)}
-.orc.aberta .orc-folha{transform:none}
-.orc h2{margin:4px 56px 6px 0;font-size:1.5rem;line-height:1.15}
-.orc h2:focus{outline:0}
-.orc-sub{font-size:.95rem;color:var(--texto-2)}
-.orc-fechar{position:absolute;right:14px;top:14px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E3DCD0;border-radius:50%;color:#465163;background:#FFFDF9;cursor:pointer}
-.orc-fechar .ico{width:18px;height:18px}
-
-.orc-zap{display:flex;align-items:center;gap:12px;min-height:64px;margin-top:16px;padding:10px 16px 10px 12px;border:1px solid #A9D3B8;border-radius:15px;background:#EAF6EE}
-.orc-zap:active{background:#DDF0E4}
-.orc-zap-ico{display:flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:12px;color:#fff;background:var(--zap)}
-.orc-zap-ico .ico{width:24px;height:24px}
-.orc-zap span+span{flex:1;line-height:1.3}
-.orc-zap b{display:block;font-family:var(--titulo);font-weight:600;font-size:1rem}
-.orc-zap small{font-size:.82rem;color:#40594A}
-.orc-zap>.ico{width:16px;height:16px;color:#17693A}
-.orc-ou{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:.88rem;color:var(--texto-2)}
-.orc-ou::before,.orc-ou::after{content:"";flex:1;height:1px;background:#DCD4C6}
-
-.orc-regua{position:relative;height:10px;margin-top:14px;overflow:hidden;background:repeating-linear-gradient(90deg,#D8D0C3 0 1px,transparent 1px 12px) bottom/100% 6px no-repeat,linear-gradient(#E6DFD3,#E6DFD3) bottom/100% 1px no-repeat}
-.orc-regua i{position:absolute;left:0;bottom:0;width:var(--p,0%);height:6px;background:repeating-linear-gradient(90deg,#C79C5A 0 1px,transparent 1px 12px),linear-gradient(90deg,rgba(181,96,61,.35),rgba(210,178,122,.55));transition:width .4s}
-.orc-conta{margin-top:4px;text-align:right;font-family:var(--mono);font-size:.74rem;color:var(--texto-2)}
-
-.orc fieldset{min-width:0;margin-top:20px;border:0}
-.orc legend{margin-bottom:10px;font-family:var(--titulo);font-weight:600;font-size:1rem}
-.orc legend b{margin-right:10px;padding:2px 6px;border:1px solid #E0CBB9;border-radius:6px;font-family:var(--mono);font-weight:400;font-size:.76rem;color:var(--terra-escura)}
-.op-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.op-grade.tres{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}
-.op{position:relative;display:flex}
-.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.op span{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:52px;padding:9px 13px;border:1px solid #DCD4C6;border-radius:12px;font-size:.9rem;line-height:1.25;background:#FFFDF9;transition:background .16s,border-color .16s,color .16s}
-[data-q=servico] .op span{padding-inline:11px;font-size:.84rem}
-.op small{font-size:.8rem;color:var(--texto-2)}
-.op input:checked+span{border-color:var(--ardosia-3);color:var(--papel);background:var(--ardosia-3);box-shadow:inset 0 0 0 1px rgba(210,178,122,.6)}
-.op input:checked+span small{color:var(--claro-2)}
-.op input:focus-visible+span,.op-un input:focus-visible+span{outline:2px solid var(--terra);outline-offset:2px}
-.op.meio span{align-items:center;text-align:center}
-.op.larga{grid-column:1/-1}
-.op.larga span{border-style:dashed}
-.op.larga input:checked+span{border-style:solid}
-
-.campo{width:100%;height:52px;padding:0 15px;border:1px solid #CFC6B7;border-radius:12px;font-size:16px;background:#FFFDF9;-webkit-appearance:none;appearance:none}
-.campo::placeholder{color:#667080;opacity:1}
-.campo:focus{outline:0;border-color:var(--terra);box-shadow:0 0 0 4px rgba(181,96,61,.16)}
-.campo:disabled{opacity:.5}
-.campo[aria-invalid=true]{border-color:var(--terra)}
-.orc-abre{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .28s,opacity .28s}
-.orc-abre.sim{grid-template-rows:1fr;opacity:1}
-.orc-abre>div{min-height:0;overflow:hidden}
-.orc-abre.sim>div{margin:0 -5px -5px;padding:10px 5px 5px}
-.area{display:flex;gap:8px}
-.op-un{display:flex;flex:none;overflow:hidden;border:1px solid #CFC6B7;border-radius:12px;background:#FFFDF9}
-.op-un .op span{align-items:center;min-width:54px;min-height:50px;border:0;border-radius:11px;font-family:var(--mono);box-shadow:none}
-.marcar{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:2px;font-size:.92rem;cursor:pointer}
-.marcar input{width:20px;height:20px;accent-color:var(--ardosia-3)}
-.orc-erro{margin-top:8px;font-size:.88rem;font-weight:500;color:var(--terra-escura)}
-.orc-erro:empty{display:none}
-.orc-enviar{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:58px;margin-top:22px;border:0;border-radius:15px;font-family:var(--titulo);font-weight:600;font-size:1.05rem;color:var(--ardosia);background:var(--latao);cursor:pointer}
-.orc-enviar:active{background:#C79C5A}
-.orc-pe{margin-top:12px;text-align:center;font-size:.82rem;color:var(--texto-2)}
-
-/* 11 Ajustes por tamanho de tela -------------------------------------------- */
-@media(min-width:1180px){.hero-texto{max-width:800px}}
-@media(max-width:980px){.menu{display:none}}
-@media(max-width:900px){
-  .reach-bg{left:50%;right:auto;top:47%;width:min(106%,480px);height:auto;transform:translate(-50%,-50%);opacity:.4;-webkit-mask-image:none;mask-image:none}
-  .svc-grade{grid-template-columns:1fr 1fr}
-  .dif-grade{grid-template-columns:1fr}
-  .hero-coord{display:none}
+  .barra { position: fixed; inset: auto 0 0; z-index: 15; display: grid; grid-template-columns: 1fr 68px; padding-bottom: env(safe-area-inset-bottom); background: var(--noite); }
+  .barra a { display: grid; place-items: center; min-height: 58px; font-weight: 600; color: var(--noite); background: var(--latao); }
+  .barra a + a { color: #fff; background: var(--zap); }
+  .barra .ico { width: 27px; height: 27px; }
+  .barra { transition: transform .25s, visibility .25s; }
+  .barra:not(.visivel) { transform: translateY(100%); visibility: hidden; }
 }
-@media(max-width:700px){
-  .zap,.gauge .reel{display:none}
-  .barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border:1px solid rgba(210,178,122,.35);border-radius:16px;color:var(--papel);background:rgba(22,30,41,.97);box-shadow:0 18px 40px -14px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s}
-  .js .barra:not(.visivel){transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)));visibility:hidden}
-  .barra-ico{display:flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:12px;color:var(--ardosia);background:var(--latao)}
-  .barra span+span{flex:1;line-height:1.3}
-  .barra b{display:block;font-family:var(--titulo);font-weight:600;font-size:.98rem}
-  .barra small{font-size:.8rem;color:var(--claro-2)}
-  .barra>.ico{width:16px;height:16px;color:var(--latao)}
+@media (max-width: 350px) {
+  [data-q=servico] .op-grade { grid-template-columns: minmax(0, 1fr); }
 }
-@media(max-width:600px){
-  .wrap{padding-inline:20px}
-  .bloco{padding-block:46px}
-  section{scroll-margin-top:64px}
-  .topo-linha{height:64px;gap:12px}
-  .marca img{height:40px}
-  .contatos a,.contatos a:first-child{min-width:44px;min-height:44px;padding:10px}
-  .contatos span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .hero{padding:40px 0 46px}
-  .hero .rotulo{gap:9px;align-items:flex-start;font-size:.72rem;letter-spacing:.11em;line-height:1.5}
-  .hero .rotulo::before{margin-top:2px}
-  .hero h1{margin:16px 0 14px}
-  .hero .sub{margin-bottom:24px;font-size:1.02rem}
-  .hero-anos{gap:18px;margin-top:26px;padding:15px 20px}
-  .hero-anos span{padding-left:18px;font-size:.98rem}
-  .cabeca,.reach .cabeca{margin-bottom:20px}
-  .cabeca h2{margin:12px 0 8px;font-size:1.55rem}
-  .cabeca p:not(.rotulo){font-size:.98rem}
-  /* serviços em linhas: ícone, texto e seta */
-  .servicos::before{display:none}
-  .svc-grade{grid-template-columns:1fr}
-  .svc{display:grid;grid-template-columns:42px 1fr 16px;column-gap:14px;padding:16px}
-  .svc-ico{grid-row:1/span 2;width:42px;height:42px;margin:0;border-radius:12px}
-  .svc-ico svg{width:22px;height:22px}
-  .svc h3,.svc p{grid-column:2}
-  .svc h3{margin-bottom:3px;font-size:1.02rem}
-  .svc p{font-size:.9rem;line-height:1.45}
-  .svc-ir{grid-column:3;grid-row:1/span 2;align-self:center;margin:0;padding:0}
-  .svc-ir>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .svc-ir .ico{width:16px;height:16px}
-  .dif .cabeca{margin-bottom:20px}
-  .dif-grade{gap:10px}
-  .dif-grade li{padding:18px}
-  .dif-grade .tag{margin-bottom:6px;font-size:.74rem}
-  .dif-grade h3{margin-bottom:5px;font-size:1.08rem}
-  .dif-grade p{font-size:.92rem;line-height:1.5}
-  .reach-legenda{display:none}
-  .publicos{gap:7px}
-  .publicos li{padding:7px 13px;font-size:.86rem}
-  .fecho{padding-block:50px 54px}
-  .fecho h2{font-size:1.6rem}
-  .fecho-marca{right:-38%}
-  .passos{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;max-width:340px;margin:20px auto 26px;text-align:left}
-  .passos li{font-size:.88rem;line-height:1.4}
-  .fecho-acoes{flex-direction:column;max-width:340px;margin-inline:auto}
-  .rodape{padding-top:32px}
-  .rodape-linha{gap:22px}
-  .rodape img{height:40px;margin-bottom:10px}
-  .rodape-fim{margin-top:20px;padding-top:16px}
-}
-@media(max-width:350px){[data-q=servico] .op-grade{grid-template-columns:1fr}[data-q=servico] .op span{min-height:46px;font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .surge{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
 <body>
 
-<!-- Ícones usados mais de uma vez -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.1-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.5.5 0 0 0 0-.5L8.9 6.5c-.2-.5-.4-.5-.6-.5h-.6a1 1 0 0 0-.8.4A3.2 3.2 0 0 0 5.8 8.7c0 1.4 1 2.7 1.2 2.9s2 3.1 4.9 4.3c2.5 1 2.6.7 3 .7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
-  <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
-  <symbol id="i-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></symbol>
-  <symbol id="i-certo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-lista" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 10h17M12 4l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 3 14 14M17 3 3 17"/></symbol>
 </svg>
 
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-<div class="gauge" aria-hidden="true">
-  <i></i>
-  <span class="reel">
-    <svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- fita (dupla linha) subindo do carretel até a barra de progresso -->
-      <path d="M21.6 8.8C25 6.7 27 4 27.7 1.4" stroke="#D2B27A" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M23.9 10.4C27.2 8.3 29.2 5.6 29.9 3" stroke="#D2B27A" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".5"/>
-      <!-- carcaça da trena -->
-      <rect x="2" y="7" width="21" height="21" rx="7.5" fill="#121820" stroke="#D2B27A" stroke-width="1.6"/>
-      <!-- botão de trava (assinatura da trena) -->
-      <path d="M9.8 7V5.3A1.3 1.3 0 0 1 11.1 4h2.3A1.3 1.3 0 0 1 14.7 5.3V7" fill="#121820" stroke="#D2B27A" stroke-width="1.4"/>
-      <!-- clipe de cinto -->
-      <path d="M2.3 15v6.4" stroke="#D2B27A" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".6"/>
-      <!-- rolo + manivela (gira no scroll) -->
-      <g class="spool" fill="none">
-        <circle cx="12.4" cy="17.6" r="6.2" stroke="#D2B27A" stroke-width="1.4"/>
-        <circle cx="12.4" cy="17.6" r="3.2" stroke="#D2B27A" stroke-width="1.1" stroke-opacity=".5"/>
-        <!-- manivela: braço + punho que orbita o eixo -->
-        <line x1="12.4" y1="17.6" x2="17.6" y2="17.6" stroke="#D2B27A" stroke-width="1.7" stroke-linecap="round"/>
-        <circle cx="17.6" cy="17.6" r="2" fill="#121820" stroke="#D2B27A" stroke-width="1.4"/>
-        <circle cx="17.6" cy="17.6" r=".7" fill="#D2B27A" stroke="none"/>
-      </g>
-      <!-- eixo central fixo -->
-      <circle cx="12.4" cy="17.6" r="1.4" fill="#D2B27A"/>
-    </svg>
-  </span>
-</div>
-
-<header class="topo escuro">
-  <div class="wrap topo-linha">
-    <a class="marca" href="#inicio"><img src="logo-negativo.svg" alt="G&amp;J Brasil Topografia, início" width="212" height="56"></a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#conteudo"><img src="logo.svg" alt="G&amp;J Brasil Topografia, início" width="212" height="56"></a>
     <nav class="menu" aria-label="Seções da página">
       <a href="#servicos">Serviços</a>
-      <a href="#diferenciais">Como trabalhamos</a>
+      <a href="#trabalho">Como trabalhamos</a>
       <a href="#atuacao">Onde atuamos</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -471,358 +389,185 @@ section{scroll-margin-top:84px}
 
 <main id="conteudo">
 
-<section class="hero escuro" id="inicio">
-  <picture class="hero-foto">
-    <source media="(max-width:700px)" srcset="hero-celular.webp" type="image/webp">
-    <img src="hero-bg.webp" alt="" width="1800" height="810" fetchpriority="high">
-  </picture>
-  <div class="hero-scan" aria-hidden="true"></div>
-  <p class="hero-coord">Lat 18°55′07″ S · Lon 48°16′38″ O · Alt 863 m</p>
-  <div class="wrap">
-    <div class="hero-texto">
-      <p class="rotulo">Topografia&nbsp;· Georreferenciamento&nbsp;· Obras&nbsp;civis</p>
-      <h1><em>Regularize</em> e <em>valorize</em> o seu patrimônio com precisão técnica.</h1>
-      <p class="sub">Levantamento, documentação e acompanhamento em um só lugar, do campo ao cartório.</p>
-      <div class="hero-acoes">
-        <a class="btn btn-1" id="btn-inicio" data-orcamento href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>Solicitar orçamento</a>
-        <span class="hero-nota"><svg class="ico" aria-hidden="true"><use href="#i-certo"/></svg>Retorno rápido, sem compromisso</span>
-      </div>
-      <p class="hero-anos"><b>+30</b><span><strong>anos de experiência</strong> em campo e em escritório</span></p>
+<section class="abertura escuro" aria-labelledby="t-inicio">
+  <div class="abertura-texto">
+    <h1 id="t-inicio">Topografia e georreferenciamento para regularizar, projetar e construir</h1>
+    <p class="abertura-sub">Medimos o terreno, preparamos a documentação técnica e acompanhamos o processo no INCRA, no cartório e na prefeitura.</p>
+    <div class="acoes">
+      <a class="btn btn-1" id="btn-inicio" data-orcamento href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Solicitar orçamento</a>
+      <a class="btn btn-2" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>Conversar no WhatsApp</a>
     </div>
+    <p class="abertura-anos"><strong>Mais de 30 anos de experiência</strong> em campo e em escritório, com sede em Uberlândia/MG.</p>
   </div>
-</section>
-
-<section class="servicos bloco" id="servicos" aria-labelledby="t-servicos">
-  <div class="wrap">
-    <div class="cabeca surge">
-      <p class="rotulo">Serviços</p>
-      <h2 id="t-servicos">Topografia para cada etapa do seu projeto</h2>
-      <p>Todos os serviços com responsável técnico e TRT (Termo de Responsabilidade Técnica).</p>
-    </div>
-    <ul class="svc-grade">
-      <li class="svc surge">
-        <div class="svc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.8" y="2.6" width="8.4" height="5.4" rx="1.4" fill="#D2B27A" fill-opacity=".18"/><rect x="7.8" y="2.6" width="8.4" height="5.4" rx="1.4"/><path d="M16.2 5.3h2.4"/><path d="M12 8v2.7"/><path d="M12 10.7 5.2 21M12 10.7 18.8 21M12 10.7V21"/><circle cx="12" cy="5.3" r="1" fill="currentColor" stroke="none"/></svg>
-        </div>
-        <h3>Levantamentos planialtimétricos</h3>
-        <p>Medição de relevo, curvas de nível e edificações para projeto, execução ou perícia.</p>
-        <a class="svc-ir" data-orcamento="Levantamentos planialtimétricos" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALevantamentos%20planialtim%C3%A9tricos%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener"><span>Orçar este serviço<span class="vh">: Levantamentos planialtimétricos</span></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
-      <li class="svc surge">
-        <div class="svc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 7.5 12 4l7 3.2v8.6L11.5 20 5 16.6z" fill="#D2B27A" fill-opacity=".16"/><path d="M5 7.5 12 4l7 3.2v8.6L11.5 20 5 16.6z"/><circle cx="5" cy="7.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="4" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="7.7" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="16.3" r="1.6" fill="currentColor" stroke="none"/><circle cx="11.5" cy="20" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="16.6" r="1.6" fill="currentColor" stroke="none"/></svg>
-        </div>
-        <h3>Georreferenciamento rural</h3>
-        <p>Demarcação de divisas e certificação de imóveis no SIGEF, junto ao INCRA.</p>
-        <a class="svc-ir" data-orcamento="Georreferenciamento rural" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AGeorreferenciamento%20rural%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener"><span>Orçar este serviço<span class="vh">: Georreferenciamento rural</span></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
-      <li class="svc surge">
-        <div class="svc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7l5 5v13H6z" fill="#D2B27A" fill-opacity=".16"/><path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5"/><path d="M9 12h5.5M9 15.2h3.5"/><circle cx="15" cy="16.4" r="3" fill="#D2B27A" fill-opacity=".22"/><path d="M13.6 16.4 14.6 17.4 16.5 15.3"/></svg>
-        </div>
-        <h3>Retificação e regularização</h3>
-        <p>Correção de área, retificação de matrícula e regularização fundiária até o registro.</p>
-        <a class="svc-ir" data-orcamento="Retificação e regularização" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ARetifica%C3%A7%C3%A3o%20e%20regulariza%C3%A7%C3%A3o%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener"><span>Orçar este serviço<span class="vh">: Retificação e regularização</span></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
-      <li class="svc surge">
-        <div class="svc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><rect x="3" y="4" width="8" height="8" fill="#D2B27A" fill-opacity=".2" stroke="none"/><path d="M3 12h18M11 4v16M16 4v8M8 12v8M16 12v8"/></svg>
-        </div>
-        <h3>Loteamento e parcelamento</h3>
-        <p>Projetos de loteamento e desmembramento do solo prontos para aprovação municipal.</p>
-        <a class="svc-ir" data-orcamento="Loteamento e parcelamento" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALoteamento%20e%20parcelamento%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener"><span>Orçar este serviço<span class="vh">: Loteamento e parcelamento</span></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
-      <li class="svc surge">
-        <div class="svc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V9.6l7-4.2 7 4.2V21z" fill="#D2B27A" fill-opacity=".16"/><path d="M3 21h18"/><path d="M5 21V9.6l7-4.2 7 4.2V21"/><path d="M9.5 21v-4.4h5V21"/><path d="M9.5 11.2h5M9.5 14h5"/></svg>
-        </div>
-        <h3>Topografia de obras civis</h3>
-        <p>Locação de obra, controle de eixos e níveis, monitoramento de recalques e as-built.</p>
-        <a class="svc-ir" data-orcamento="Topografia de obras civis" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ATopografia%20de%20obras%20civis%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener"><span>Orçar este serviço<span class="vh">: Topografia de obras civis</span></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
-      <li class="svc surge">
-        <div class="svc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.8 9 5l5.5 2.6L21 4v6.2L14.5 14 9 11.4 3 15z" fill="#D2B27A" fill-opacity=".16"/><path d="M3 8.8 9 5l5.5 2.6L21 4"/><path d="M3 13.4 9 9.6l5.5 2.6L21 8.6"/><path d="M3 18 9 14.2l5.5 2.6L21 13.2"/><path d="M9 5v9.2M14.5 7.6v9.2"/></svg>
-        </div>
-        <h3>Projetos em Civil 3D</h3>
-        <p>Modelagem de terreno, greides e volumes de corte/aterro com pranchas técnicas.</p>
-        <a class="svc-ir" data-orcamento="Projetos em Civil 3D" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AProjetos%20em%20Civil%203D%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener"><span>Orçar este serviço<span class="vh">: Projetos em Civil 3D</span></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="dif escuro bloco" id="diferenciais" aria-labelledby="t-dif">
-  <picture class="dif-foto">
-    <source media="(max-width:700px)" srcset="foto-campo-celular.webp" type="image/webp">
-    <img src="foto-campo.webp" alt="Profissional da G&amp;J Brasil operando a estação total em um levantamento de campo" width="1200" height="1600" loading="lazy" decoding="async">
-  </picture>
-  <div class="wrap">
-    <div class="cabeca surge">
-      <p class="rotulo">Como trabalhamos</p>
-      <h2 id="t-dif">O padrão técnico que a sua documentação exige</h2>
-      <p>Uma equipe que domina a medição e a burocracia, e entrega as duas resolvidas.</p>
-    </div>
-    <ul class="dif-grade">
-      <li class="surge">
-        <span class="tag">Precisão</span>
-        <h3>Medição conferida</h3>
-        <p>GNSS RTK e estação total, com processamento e conferência antes de cada entrega.</p>
-      </li>
-      <li class="surge">
-        <span class="tag">Prazo</span>
-        <h3>Cronograma que se cumpre</h3>
-        <p>Etapas e datas definidas na proposta e cumpridas até a entrega, sem surpresas.</p>
-      </li>
-      <li class="surge">
-        <span class="tag">Acompanhamento</span>
-        <h3>Do protocolo à aprovação</h3>
-        <p>Respondemos às exigências do INCRA, do cartório e da prefeitura até o documento sair aprovado.</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="reach bloco" id="atuacao" aria-labelledby="t-atuacao">
-  <div class="wrap">
-    <div class="reach-texto surge">
-      <div class="cabeca">
-        <p class="rotulo">Onde atuamos</p>
-        <h2 id="t-atuacao">Atuação em todo o Brasil</h2>
-        <p>Sede em Uberlândia (MG) e equipes que se deslocam para qualquer estado, da fazenda ao grande empreendimento.</p>
-      </div>
-      <ul class="publicos" aria-label="Quem atendemos">
-        <li>Proprietários rurais</li>
-        <li>Incorporadoras</li>
-        <li>Construtoras</li>
-        <li>Advogados e cartórios</li>
-        <li>Prefeituras e órgãos públicos</li>
-      </ul>
-      <div class="reach-legenda" aria-hidden="true">
-        <span>Datum SIRGAS 2000 · Fuso UTM 22K</span>
-        <span><svg width="74" height="11" viewBox="0 0 74 11" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 9V2M37 9V5M73 9V2M1 8h72"/></svg>0 a 500 km</span>
-      </div>
-    </div>
-    <svg class="reach-bg" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="'Space Mono',ui-monospace,monospace" aria-hidden="true">
-        <defs>
-          <radialGradient id="node" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#D9906B"/>
-            <stop offset="100%" stop-color="#B5603D"/>
-          </radialGradient>
-          <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#B5603D" stop-opacity=".20"/>
-            <stop offset="100%" stop-color="#B5603D" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-
-        <!-- graticule real: meridianos 70°–40°O e paralelos 0°–30°S -->
-        <g stroke="#B5603D" stroke-opacity=".14" stroke-width=".8">
-          <line x1="78.4" y1="24" x2="78.4" y2="446"/>
-          <line x1="175.5" y1="24" x2="175.5" y2="446"/>
-          <line x1="272.6" y1="24" x2="272.6" y2="446"/>
-          <line x1="369.7" y1="24" x2="369.7" y2="446"/>
-          <line x1="14" y1="86.9" x2="440" y2="86.9"/>
-          <line x1="14" y1="187.4" x2="440" y2="187.4"/>
-          <line x1="14" y1="287.9" x2="440" y2="287.9"/>
-          <line x1="14" y1="388.4" x2="440" y2="388.4"/>
-        </g>
-        <g fill="#7A8494" fill-opacity=".85" font-size="8.5" letter-spacing=".08em">
-          <text x="175.5" y="16" text-anchor="middle">60°O</text>
-          <text x="272.6" y="16" text-anchor="middle">50°O</text>
-          <text x="369.7" y="16" text-anchor="middle">40°O</text>
-          <text x="452" y="89.5" text-anchor="end">0°</text>
-          <text x="452" y="190" text-anchor="end">10°S</text>
-          <text x="452" y="290.5" text-anchor="end">20°S</text>
-          <text x="452" y="391" text-anchor="end">30°S</text>
-        </g>
-
-        <!-- glow sob a sede -->
-        <circle cx="289" cy="276.8" r="72" fill="url(#hubGlow)"/>
-
-        <!-- matriz de pontos do território (690 pontos, point-in-polygon) -->
-        <path d="M138 48h.01M148 48h.01M158 48h.01M168 48h.01M178 48h.01M258 48h.01M138 58h.01M148 58h.01M158 58h.01M168 58h.01M258 58h.01M138 68h.01M148 68h.01M158 68h.01M168 68h.01M178 68h.01M208 68h.01M218 68h.01M228 68h.01M238 68h.01M248 68h.01M258 68h.01M268 68h.01M88 78h.01M98 78h.01M108 78h.01M128 78h.01M138 78h.01M148 78h.01M158 78h.01M168 78h.01M178 78h.01M188 78h.01M198 78h.01M208 78h.01M218 78h.01M228 78h.01M238 78h.01M248 78h.01M258 78h.01M268 78h.01M78 88h.01M88 88h.01M98 88h.01M108 88h.01M118 88h.01M128 88h.01M138 88h.01M148 88h.01M158 88h.01M168 88h.01M178 88h.01M188 88h.01M198 88h.01M208 88h.01M218 88h.01M228 88h.01M238 88h.01M248 88h.01M258 88h.01M268 88h.01M88 98h.01M98 98h.01M108 98h.01M118 98h.01M128 98h.01M138 98h.01M148 98h.01M158 98h.01M168 98h.01M178 98h.01M188 98h.01M198 98h.01M208 98h.01M218 98h.01M228 98h.01M238 98h.01M248 98h.01M258 98h.01M268 98h.01M278 98h.01M288 98h.01M298 98h.01M308 98h.01M88 108h.01M98 108h.01M108 108h.01M118 108h.01M128 108h.01M138 108h.01M148 108h.01M158 108h.01M168 108h.01M178 108h.01M188 108h.01M198 108h.01M208 108h.01M218 108h.01M228 108h.01M238 108h.01M248 108h.01M258 108h.01M268 108h.01M278 108h.01M288 108h.01M298 108h.01M308 108h.01M318 108h.01M88 118h.01M98 118h.01M108 118h.01M118 118h.01M128 118h.01M138 118h.01M148 118h.01M158 118h.01M168 118h.01M178 118h.01M188 118h.01M198 118h.01M208 118h.01M218 118h.01M228 118h.01M238 118h.01M248 118h.01M258 118h.01M268 118h.01M278 118h.01M288 118h.01M298 118h.01M308 118h.01M318 118h.01M328 118h.01M338 118h.01M348 118h.01M358 118h.01M368 118h.01M88 128h.01M98 128h.01M108 128h.01M118 128h.01M128 128h.01M138 128h.01M148 128h.01M158 128h.01M168 128h.01M178 128h.01M188 128h.01M198 128h.01M208 128h.01M218 128h.01M228 128h.01M238 128h.01M248 128h.01M258 128h.01M268 128h.01M278 128h.01M288 128h.01M298 128h.01M308 128h.01M318 128h.01M328 128h.01M338 128h.01M348 128h.01M358 128h.01M368 128h.01M378 128h.01M388 128h.01M58 138h.01M68 138h.01M78 138h.01M88 138h.01M98 138h.01M108 138h.01M118 138h.01M128 138h.01M138 138h.01M148 138h.01M158 138h.01M168 138h.01M178 138h.01M188 138h.01M198 138h.01M208 138h.01M218 138h.01M228 138h.01M238 138h.01M248 138h.01M258 138h.01M268 138h.01M278 138h.01M288 138h.01M298 138h.01M308 138h.01M318 138h.01M328 138h.01M338 138h.01M348 138h.01M358 138h.01M368 138h.01M378 138h.01M388 138h.01M398 138h.01M48 148h.01M58 148h.01M68 148h.01M78 148h.01M88 148h.01M98 148h.01M108 148h.01M118 148h.01M128 148h.01M138 148h.01M148 148h.01M158 148h.01M168 148h.01M178 148h.01M188 148h.01M198 148h.01M208 148h.01M218 148h.01M228 148h.01M238 148h.01M248 148h.01M258 148h.01M268 148h.01M278 148h.01M288 148h.01M298 148h.01M308 148h.01M318 148h.01M328 148h.01M338 148h.01M348 148h.01M358 148h.01M368 148h.01M378 148h.01M388 148h.01M398 148h.01M408 148h.01M48 158h.01M58 158h.01M68 158h.01M78 158h.01M88 158h.01M98 158h.01M108 158h.01M118 158h.01M128 158h.01M138 158h.01M148 158h.01M158 158h.01M168 158h.01M178 158h.01M188 158h.01M198 158h.01M208 158h.01M218 158h.01M228 158h.01M238 158h.01M248 158h.01M258 158h.01M268 158h.01M278 158h.01M288 158h.01M298 158h.01M308 158h.01M318 158h.01M328 158h.01M338 158h.01M348 158h.01M358 158h.01M368 158h.01M378 158h.01M388 158h.01M398 158h.01M408 158h.01M418 158h.01M48 168h.01M58 168h.01M68 168h.01M78 168h.01M88 168h.01M98 168h.01M108 168h.01M118 168h.01M128 168h.01M138 168h.01M148 168h.01M158 168h.01M168 168h.01M178 168h.01M188 168h.01M198 168h.01M208 168h.01M218 168h.01M228 168h.01M238 168h.01M248 168h.01M258 168h.01M268 168h.01M278 168h.01M288 168h.01M298 168h.01M308 168h.01M318 168h.01M328 168h.01M338 168h.01M348 168h.01M358 168h.01M368 168h.01M378 168h.01M388 168h.01M398 168h.01M408 168h.01M418 168h.01M58 178h.01M68 178h.01M78 178h.01M88 178h.01M98 178h.01M108 178h.01M118 178h.01M128 178h.01M138 178h.01M148 178h.01M158 178h.01M168 178h.01M178 178h.01M188 178h.01M198 178h.01M208 178h.01M218 178h.01M228 178h.01M238 178h.01M248 178h.01M258 178h.01M268 178h.01M278 178h.01M288 178h.01M298 178h.01M308 178h.01M318 178h.01M328 178h.01M338 178h.01M348 178h.01M358 178h.01M368 178h.01M378 178h.01M388 178h.01M398 178h.01M408 178h.01M78 188h.01M88 188h.01M98 188h.01M108 188h.01M128 188h.01M138 188h.01M148 188h.01M158 188h.01M168 188h.01M178 188h.01M188 188h.01M198 188h.01M208 188h.01M218 188h.01M228 188h.01M238 188h.01M248 188h.01M258 188h.01M268 188h.01M278 188h.01M288 188h.01M298 188h.01M308 188h.01M318 188h.01M328 188h.01M338 188h.01M348 188h.01M358 188h.01M368 188h.01M378 188h.01M388 188h.01M398 188h.01M78 198h.01M128 198h.01M138 198h.01M148 198h.01M158 198h.01M168 198h.01M178 198h.01M188 198h.01M198 198h.01M208 198h.01M218 198h.01M228 198h.01M238 198h.01M248 198h.01M258 198h.01M268 198h.01M278 198h.01M288 198h.01M298 198h.01M308 198h.01M318 198h.01M328 198h.01M338 198h.01M348 198h.01M358 198h.01M368 198h.01M378 198h.01M388 198h.01M138 208h.01M148 208h.01M158 208h.01M168 208h.01M178 208h.01M188 208h.01M198 208h.01M208 208h.01M218 208h.01M228 208h.01M238 208h.01M248 208h.01M258 208h.01M268 208h.01M278 208h.01M288 208h.01M298 208h.01M308 208h.01M318 208h.01M328 208h.01M338 208h.01M348 208h.01M358 208h.01M368 208h.01M378 208h.01M388 208h.01M158 218h.01M168 218h.01M178 218h.01M188 218h.01M198 218h.01M208 218h.01M218 218h.01M228 218h.01M238 218h.01M248 218h.01M258 218h.01M268 218h.01M278 218h.01M288 218h.01M298 218h.01M308 218h.01M318 218h.01M328 218h.01M338 218h.01M348 218h.01M358 218h.01M368 218h.01M378 218h.01M178 228h.01M188 228h.01M198 228h.01M208 228h.01M218 228h.01M228 228h.01M238 228h.01M248 228h.01M258 228h.01M268 228h.01M278 228h.01M288 228h.01M298 228h.01M308 228h.01M318 228h.01M328 228h.01M338 228h.01M348 228h.01M358 228h.01M368 228h.01M378 228h.01M178 238h.01M188 238h.01M198 238h.01M208 238h.01M218 238h.01M228 238h.01M238 238h.01M248 238h.01M258 238h.01M268 238h.01M278 238h.01M288 238h.01M298 238h.01M308 238h.01M318 238h.01M328 238h.01M338 238h.01M348 238h.01M358 238h.01M368 238h.01M378 238h.01M178 248h.01M188 248h.01M198 248h.01M208 248h.01M218 248h.01M228 248h.01M238 248h.01M248 248h.01M258 248h.01M268 248h.01M278 248h.01M288 248h.01M298 248h.01M308 248h.01M318 248h.01M328 248h.01M338 248h.01M348 248h.01M358 248h.01M368 248h.01M378 248h.01M198 258h.01M208 258h.01M218 258h.01M228 258h.01M238 258h.01M248 258h.01M258 258h.01M268 258h.01M278 258h.01M288 258h.01M298 258h.01M308 258h.01M318 258h.01M328 258h.01M338 258h.01M348 258h.01M358 258h.01M368 258h.01M208 268h.01M218 268h.01M228 268h.01M238 268h.01M248 268h.01M258 268h.01M268 268h.01M278 268h.01M288 268h.01M298 268h.01M308 268h.01M318 268h.01M328 268h.01M338 268h.01M348 268h.01M358 268h.01M368 268h.01M198 278h.01M208 278h.01M218 278h.01M228 278h.01M238 278h.01M248 278h.01M258 278h.01M268 278h.01M278 278h.01M288 278h.01M298 278h.01M308 278h.01M318 278h.01M328 278h.01M338 278h.01M348 278h.01M358 278h.01M368 278h.01M198 288h.01M208 288h.01M218 288h.01M228 288h.01M238 288h.01M248 288h.01M258 288h.01M268 288h.01M278 288h.01M288 288h.01M298 288h.01M308 288h.01M318 288h.01M328 288h.01M338 288h.01M348 288h.01M358 288h.01M368 288h.01M198 298h.01M208 298h.01M218 298h.01M228 298h.01M238 298h.01M248 298h.01M258 298h.01M268 298h.01M278 298h.01M288 298h.01M298 298h.01M308 298h.01M318 298h.01M328 298h.01M338 298h.01M348 298h.01M358 298h.01M198 308h.01M208 308h.01M218 308h.01M228 308h.01M238 308h.01M248 308h.01M258 308h.01M268 308h.01M278 308h.01M288 308h.01M298 308h.01M308 308h.01M318 308h.01M328 308h.01M338 308h.01M348 308h.01M358 308h.01M228 318h.01M238 318h.01M248 318h.01M258 318h.01M268 318h.01M278 318h.01M288 318h.01M298 318h.01M308 318h.01M318 318h.01M328 318h.01M238 328h.01M248 328h.01M258 328h.01M268 328h.01M278 328h.01M288 328h.01M298 328h.01M308 328h.01M238 338h.01M248 338h.01M258 338h.01M268 338h.01M278 338h.01M288 338h.01M238 348h.01M248 348h.01M258 348h.01M268 348h.01M278 348h.01M238 358h.01M248 358h.01M258 358h.01M268 358h.01M278 358h.01M228 368h.01M238 368h.01M248 368h.01M258 368h.01M268 368h.01M278 368h.01M218 378h.01M228 378h.01M238 378h.01M248 378h.01M258 378h.01M268 378h.01M278 378h.01M208 388h.01M218 388h.01M228 388h.01M238 388h.01M248 388h.01M258 388h.01M268 388h.01M228 398h.01M238 398h.01M248 398h.01M258 398h.01M238 408h.01M248 408h.01"
-              stroke="#B5603D" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/>
-
-        <!-- contorno geográfico real (203 vértices) -->
-        <path d="M198.3 390.3L211.2 376.6L222.2 366.9L228.7 362.8L236.9 357.2L237.1 349.2L232.2 343.4L227.4 345.3L229.3 339.5L230.6 333.6L230.6 328.1L227.1 326.2L223.5 327.9L219.9 327.4L218.8 323.5L217.8 314.3L216 311.3L209.5 308.6L205.5 310.6L195.3 308.7L195.9 295L193 289.4L196.1 287.4L195.1 281.6L197.8 277.2L199.5 269.3L197.2 263.1L191.9 260.2L190.9 256.3L192.3 250.5L173.7 250.1L170 238.4L172.8 238.2L172.7 233.9L170.8 230.9L170.4 225.1L164.7 222.1L158.6 222.2L154.6 219.3L148 217.3L144.2 213.6L133.4 211.9L122.8 202.9L123.6 196.2L122.4 192.3L123.4 184.8L110.7 186.5L105.6 190.3L97.1 194.3L95 197.4L90 197.6L82.8 196.7L77.3 198.5L72.9 197.3L73.5 182.1L65.6 188L57 187.7L53.3 182.4L46.9 181.8L48.9 177.5L43.5 171.3L39.5 162.3L42.1 160.5L42 156.2L47.9 153.3L46.9 147.9L49.4 144.4L50.1 139.7L61.2 132.9L69.2 130.9L70.5 129.4L79.2 129.9L83.6 102.3L83.8 98L82.3 92.2L78 88.6L78 81.3L83.5 79.6L85.4 80.6L85.8 76.8L80.1 75.8L80 69.5L98.9 69.7L102.1 66.2L104.8 69.4L106.7 75.3L108.5 74.1L113.9 79.4L121.4 78.8L123.3 75.7L130.5 73.3L134.5 71.7L135.6 67.4L142.6 64.6L142 62.5L133.8 61.6L132.5 55.3L132.8 48.5L128.5 45.9L130.3 45L137.5 46.3L145.2 48.8L148 46.4L155 44.9L165.9 41.1L169.4 37.3L168.1 34.4L173.2 34L175.4 36.3L174.2 40.7L177.5 42.2L179.7 46.9L177 50.5L175.5 59L178 64.1L178.7 68.7L184.7 73.5L189.4 74L190.5 72L193.6 71.6L197.9 69.8L201.1 67.1L206.5 68L208.8 67.6L214.1 68.4L215 66.4L213.4 64.4L214.3 61.5L218.2 62.4L222.8 61.3L228.4 63.5L232.6 65.5L235.6 62.8L237.8 63.2L239.1 66.1L243.8 65.3L247.5 61.5L250.5 54.1L256.2 44.9L259.5 44.5L261.9 50L267.4 67.6L272.6 69.2L272.8 76.2L265.5 84.5L268.5 87.5L285.7 89.1L286 99.1L293.4 92.5L305.6 96.2L321.7 102.3L326.5 108.2L324.9 113.7L336.2 110.6L355.1 116L369.6 115.6L383.9 123.9L396.3 135.1L403.8 138L412.1 138.4L415.6 141.6L418.9 154.4L420.5 160.5L416.6 177.1L411.7 183.7L398 197.6L391.8 209L384.7 217.7L382.2 217.9L379.5 225.3L380.2 244.1L377.5 259.6L376.5 266.2L373.4 270.2L371.7 283.6L361.8 296.7L360.2 307.1L352.3 311.5L350.1 317.5L339.5 317.5L324.2 321.3L317.4 325.8L306.5 328.7L295.1 336.7L286.9 346.7L285.5 354.2L287.1 359.8L285.3 369.9L283.1 374.8L276.3 380.3L265.5 398L257 406L250.4 410.7L246 420.3L239.6 426L236.9 420.3L241.2 415.5L235.5 408.7L227.9 403.2L217.9 396.7L214.3 397L204.6 389.2L198.3 390.3Z"
-              stroke="#B5603D" stroke-opacity=".55" stroke-width="1.1" stroke-linejoin="round"/>
-
-        <!-- arcos da sede (Uberlândia) até as capitais -->
-        <g stroke="#B5603D" stroke-opacity=".34" stroke-width=".9">
-          <path d="M289 276.8Q257.4 179.2 175 118"/>
-          <path d="M289 276.8Q316 188.7 286.8 101.3"/>
-          <path d="M289 276.8Q360.7 215.5 383.5 124"/>
-          <path d="M289 276.8Q371.5 243 419.1 167.6"/>
-          <path d="M289 276.8Q346 262.1 383.9 217.1"/>
-          <path d="M289 276.8Q296 261.7 292.9 245.4"/>
-          <path d="M289 276.8Q256.4 248 213.1 243.5"/>
-          <path d="M289 276.8Q229.5 201.5 137.4 174.7"/>
-          <path d="M289 276.8Q289.6 302.6 305 323.3"/>
-          <path d="M289 276.8Q307.4 304.8 338.6 316.9"/>
-          <path d="M289 276.8Q273.7 308 279.4 342.2"/>
-          <path d="M289 276.8Q256.9 328.1 260.5 388.5"/>
-        </g>
-
-        <!-- sinais percorrendo os arcos -->
-        <g fill="#9C4F2E">
-          <circle r="1.7" opacity="0">
-            <animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" path="M289 276.8Q257.4 179.2 175 118"/>
-            <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="0s" repeatCount="indefinite"/>
-          </circle>
-          <circle r="1.7" opacity="0">
-            <animateMotion dur="3s" begin=".8s" repeatCount="indefinite" path="M289 276.8Q360.7 215.5 383.5 124"/>
-            <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.12;.85;1" dur="3s" begin=".8s" repeatCount="indefinite"/>
-          </circle>
-          <circle r="1.7" opacity="0">
-            <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M289 276.8Q371.5 243 419.1 167.6"/>
-            <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.12;.85;1" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
-          </circle>
-          <circle r="1.7" opacity="0">
-            <animateMotion dur="2.9s" begin=".4s" repeatCount="indefinite" path="M289 276.8Q256.9 328.1 260.5 388.5"/>
-            <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.12;.85;1" dur="2.9s" begin=".4s" repeatCount="indefinite"/>
-          </circle>
-          <circle r="1.7" opacity="0">
-            <animateMotion dur="3.6s" begin="2.2s" repeatCount="indefinite" path="M289 276.8Q229.5 201.5 137.4 174.7"/>
-            <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.12;.85;1" dur="3.6s" begin="2.2s" repeatCount="indefinite"/>
-          </circle>
-          <circle r="1.7" opacity="0">
-            <animateMotion dur="3.1s" begin="1.2s" repeatCount="indefinite" path="M289 276.8Q316 188.7 286.8 101.3"/>
-            <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.12;.85;1" dur="3.1s" begin="1.2s" repeatCount="indefinite"/>
-          </circle>
-        </g>
-
-        <!-- halos das capitais -->
-        <g fill="#B5603D" fill-opacity=".13">
-          <circle cx="175" cy="118" r="6"/>
-          <circle cx="286.8" cy="101.3" r="6"/>
-          <circle cx="383.5" cy="124" r="6"/>
-          <circle cx="419.1" cy="167.6" r="6"/>
-          <circle cx="383.9" cy="217.1" r="6"/>
-          <circle cx="292.9" cy="245.4" r="6"/>
-          <circle cx="213.1" cy="243.5" r="6"/>
-          <circle cx="137.4" cy="174.7" r="6"/>
-          <circle cx="305" cy="323.3" r="6"/>
-          <circle cx="338.6" cy="316.9" r="6"/>
-          <circle cx="279.4" cy="342.2" r="6"/>
-          <circle cx="260.5" cy="388.5" r="6"/>
-        </g>
-        <!-- nós das capitais -->
-        <g fill="url(#node)">
-          <circle cx="175" cy="118" r="2.5"/>
-          <circle cx="286.8" cy="101.3" r="2.5"/>
-          <circle cx="383.5" cy="124" r="2.5"/>
-          <circle cx="419.1" cy="167.6" r="2.5"/>
-          <circle cx="383.9" cy="217.1" r="2.5"/>
-          <circle cx="292.9" cy="245.4" r="2.5"/>
-          <circle cx="213.1" cy="243.5" r="2.5"/>
-          <circle cx="137.4" cy="174.7" r="2.5"/>
-          <circle cx="305" cy="323.3" r="2.5"/>
-          <circle cx="338.6" cy="316.9" r="2.5"/>
-          <circle cx="279.4" cy="342.2" r="2.5"/>
-          <circle cx="260.5" cy="388.5" r="2.5"/>
-        </g>
-
-        <!-- pings escalonados em capitais -->
-        <g stroke="#B5603D" fill="none" stroke-width="1">
-          <circle cx="383.5" cy="124" r="2.5">
-            <animate attributeName="r" values="2.5;13" dur="2.8s" begin=".9s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".75;0" dur="2.8s" begin=".9s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="260.5" cy="388.5" r="2.5">
-            <animate attributeName="r" values="2.5;13" dur="2.8s" begin="2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".75;0" dur="2.8s" begin="2s" repeatCount="indefinite"/>
-          </circle>
-        </g>
-
-        <!-- sede: Uberlândia/MG -->
-        <g transform="translate(289,276.8)">
-          <circle r="5.2" fill="url(#node)"/>
-          <circle r="5.2" fill="none" stroke="#B5603D" stroke-width="1.2">
-            <animate attributeName="r" values="5.2;24" dur="2.8s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".85;0" dur="2.8s" repeatCount="indefinite"/>
-          </circle>
-          <circle r="5.2" fill="none" stroke="#B5603D" stroke-width="1">
-            <animate attributeName="r" values="5.2;24" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".55;0" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
-          </circle>
-        </g>
-
-        <!-- norte da carta (escala e datum estão na legenda) -->
-        <g stroke="#B5603D" stroke-opacity=".8">
-          <line x1="433" y1="40" x2="433" y2="20" stroke-width="1"/>
-          <polygon points="433,14 428.5,23 437.5,23" fill="#B5603D" stroke="none" fill-opacity=".9"/>
-        </g>
-        <text x="433" y="54" text-anchor="middle" font-size="9" fill="#7A8494" fill-opacity=".9">N</text>
+  <div class="abertura-foto">
+    <img src="abertura.webp" alt="Vista aérea de uma propriedade em área rural, com o perímetro do terreno marcado" width="1100" height="810" fetchpriority="high">
+    <svg viewBox="0 0 1100 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="divisa" d="M484 150L622 112L934 488L700 776L610 610L560 476Z"/>
+      <path class="divisa-marcos" d="M478 144h12v12h-12zM616 106h12v12h-12zM928 482h12v12h-12zM694 770h12v12h-12zM604 604h12v12h-12zM554 470h12v12h-12z"/>
     </svg>
   </div>
 </section>
 
-<section class="fecho escuro" id="contato" aria-labelledby="t-contato">
-  <svg class="cta-profile" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true" font-family="'Space Mono',ui-monospace,monospace">
-    <defs>
-      <linearGradient id="prof" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#D2B27A" stop-opacity=".12"/>
-        <stop offset="100%" stop-color="#D2B27A" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="profLine" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#9C4F2E"/>
-        <stop offset="100%" stop-color="#D2B27A"/>
-      </linearGradient>
-    </defs>
-    <g stroke="#D2B27A" stroke-opacity=".08">
-      <line x1="120" y1="34" x2="120" y2="240"/>
-      <line x1="360" y1="34" x2="360" y2="240"/>
-      <line x1="600" y1="34" x2="600" y2="240"/>
-      <line x1="840" y1="34" x2="840" y2="240"/>
-      <line x1="1080" y1="34" x2="1080" y2="240"/>
-    </g>
-    <g stroke="#D2B27A" stroke-opacity=".09" stroke-dasharray="2 7">
-      <line x1="0" y1="92" x2="1200" y2="92"/>
-      <line x1="0" y1="162" x2="1200" y2="162"/>
-    </g>
-    <path d="M0 196C90 188 150 158 240 152C330 146 380 176 470 170C560 164 610 112 700 104C790 96 830 138 920 142C1010 146 1060 100 1140 92L1200 88V240H0Z" fill="url(#prof)"/>
-    <path d="M0 196C90 188 150 158 240 152C330 146 380 176 470 170C560 164 610 112 700 104C790 96 830 138 920 142C1010 146 1060 100 1140 92L1200 88" stroke="url(#profLine)" stroke-opacity=".65" stroke-width="1.6"/>
-    <!-- linhas de chamada dos pontos cotados -->
-    <g stroke="#D2B27A" stroke-opacity=".16" stroke-dasharray="3 5">
-      <line x1="240" y1="152" x2="240" y2="240"/>
-      <line x1="700" y1="104" x2="700" y2="240"/>
-      <line x1="1140" y1="92" x2="1140" y2="240"/>
-    </g>
-    <g fill="#D2B27A" fill-opacity=".15">
-      <circle cx="240" cy="152" r="7"/>
-      <circle cx="700" cy="104" r="7"/>
-      <circle cx="1140" cy="92" r="7"/>
-    </g>
-    <g fill="#D2B27A">
-      <circle cx="240" cy="152" r="2.6"/>
-      <circle cx="700" cy="104" r="2.6"/>
-      <circle cx="1140" cy="92" r="2.6"/>
-    </g>
-    <g fill="#D2B27A" fill-opacity=".9" font-size="10" font-weight="600">
-      <text x="240" y="137" text-anchor="middle">861,9</text>
-      <text x="700" y="89" text-anchor="middle">866,4</text>
-      <text x="1140" y="77" text-anchor="middle">869,7</text>
-    </g>
-    <g fill="#A3ACB7" fill-opacity=".45" font-size="9">
-      <text x="120" y="232" text-anchor="middle">E0</text>
-      <text x="360" y="232" text-anchor="middle">E12</text>
-      <text x="600" y="232" text-anchor="middle">E24</text>
-      <text x="840" y="232" text-anchor="middle">E36</text>
-      <text x="1080" y="232" text-anchor="middle">E48</text>
-    </g>
-  </svg>
-  <img class="fecho-marca" src="simbolo.svg" alt="" width="560" height="560" loading="lazy">
-  <div class="wrap surge">
-    <h2 id="t-contato">Tem uma área para medir ou regularizar?</h2>
-    <ol class="passos">
-      <li><b aria-hidden="true">01</b>Você descreve a área</li>
-      <li><b aria-hidden="true">02</b>Proposta com escopo e prazo</li>
-      <li><b aria-hidden="true">03</b>Equipe em campo</li>
-      <li><b aria-hidden="true">04</b>Entrega documentada</li>
-    </ol>
-    <div class="fecho-acoes">
-      <a class="btn btn-1" data-orcamento href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Solicitar orçamento</a>
-      <a class="btn btn-2" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>Conversar no WhatsApp</a>
+<section class="servicos" id="servicos" aria-labelledby="t-servicos">
+  <div class="carta" aria-hidden="true">
+    <div class="carta-folha">
+      <img src="curvas-de-nivel.svg" alt="" width="1440" height="720" loading="lazy" decoding="async">
+      <svg viewBox="0 0 1440 720" fill="none">
+        <text transform="translate(1368 566.7) rotate(-4.2)" dy="4">810</text>
+        <text transform="translate(688 547.2) rotate(-4.2)" dy="4">820</text>
+        <text transform="translate(1256 518.6) rotate(-8.8)" dy="4">830</text>
+        <text transform="translate(416 610.8) rotate(-3.9)" dy="4">830</text>
+        <text transform="translate(1368 41.2) rotate(32.3)" dy="4">840</text>
+        <text transform="translate(750.7 376) rotate(-8.5)" dy="4">840</text>
+        <text transform="translate(824 621.7) rotate(1.3)" dy="4">840</text>
+        <text transform="translate(832 39.4) rotate(-1.1)" dy="4">850</text>
+        <text transform="translate(1048 57.5) rotate(-4.5)" dy="4">860</text>
+        <text transform="translate(928 120.3) rotate(0.1)" dy="4">870</text>
+        <text transform="translate(344 199.4) rotate(28.3)" dy="4">870</text>
+        <text transform="translate(176.6 344) rotate(40)" dy="4">870</text>
+        <text transform="translate(1088 224) rotate(8.7)" dy="4">880</text>
+        <path class="corte" d="M655 640 1330 150"/>
+        <text class="corte-letra" x="632" y="664">A</text>
+        <text class="corte-letra" x="1354" y="146">B</text>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="servicos-titulo">
+      <h2 id="t-servicos">Serviços de topografia</h2>
+      <p>Com responsável técnico e TRT, o Termo de Responsabilidade Técnica.</p>
+    </div>
+    <ul class="lista">
+      <li class="servico">
+        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M7 41C3 24 16 8 34 7s33 9 32 27-9 30-28 31S12 58 7 41Z"/><path d="M14 40C11 27 20 14 35 13.5s25 8 24 21-9 23-23 24-19-6-22-18.5Z"/><path class="f" d="M21 38c-2-10 4-18 14-18.5s18 6 17 15-7 17-16 17.5-13-4-15-14Z"/><path class="t" d="M36 26v18M27 35h18"/></svg>
+        <div>
+          <h3>Levantamentos planialtimétricos</h3>
+          <p>Medição de relevo, curvas de nível e edificações para projeto, execução ou perícia.</p>
+          <a class="pedir" data-orcamento="Levantamentos planialtimétricos" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALevantamentos%20planialtim%C3%A9tricos%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Levantamentos planialtimétricos</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </li>
+      <li class="servico">
+        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="t" d="M12 20 40 9 63 28 54 58 19 61Z"/><path class="f" d="M12 20 54 58M40 9 19 61M63 28 19 61" stroke-dasharray="3 3"/><path class="v" d="M8.5 16.5h7v7h-7zM36.5 5.5h7v7h-7zM59.5 24.5h7v7h-7zM50.5 54.5h7v7h-7zM15.5 57.5h7v7h-7z"/><path class="c" d="M10.5 18.5h3v3h-3zM38.5 7.5h3v3h-3zM61.5 26.5h3v3h-3zM52.5 56.5h3v3h-3zM17.5 59.5h3v3h-3z"/></svg>
+        <div>
+          <h3>Georreferenciamento rural</h3>
+          <p>Demarcação de divisas e certificação de imóveis no SIGEF, junto ao INCRA.</p>
+          <a class="pedir" data-orcamento="Georreferenciamento rural" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AGeorreferenciamento%20rural%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Georreferenciamento rural</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </li>
+      <li class="servico">
+        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path d="M6 13 47 6l11 47-47 6Z" stroke-dasharray="5 3.5"/><path class="t" d="M14 15 64 20l-5 44-44-5Z"/><path class="v" d="M10.5 11.5h7v7h-7zM60.5 16.5h7v7h-7zM55.5 60.5h7v7h-7zM11.5 55.5h7v7h-7z"/><path class="c" d="M12.5 13.5h3v3h-3zM62.5 18.5h3v3h-3zM57.5 62.5h3v3h-3zM13.5 57.5h3v3h-3z"/></svg>
+        <div>
+          <h3>Retificação e regularização</h3>
+          <p>Correção de área, retificação de matrícula e regularização fundiária até o registro.</p>
+          <a class="pedir" data-orcamento="Retificação e regularização" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ARetifica%C3%A7%C3%A3o%20e%20regulariza%C3%A7%C3%A3o%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Retificação e regularização</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </li>
+      <li class="servico">
+        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path d="M6 8h60v23H6zM6 19.5h60M18 8v23M30 8v23M42 8v23M54 8v23"/><path class="f" d="M6 38h43a19 19 0 0 1 17 17" stroke-dasharray="7 3 2 3"/><path d="M6 45h38a15 15 0 0 1 15 15v5H6zM18 45v20M30 45v20M42 45v20"/><path class="c" d="M30.7 45.7h10.6v18.6H30.7z"/></svg>
+        <div>
+          <h3>Loteamento e parcelamento</h3>
+          <p>Projetos de loteamento e desmembramento do solo prontos para aprovação municipal.</p>
+          <a class="pedir" data-orcamento="Loteamento e parcelamento" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALoteamento%20e%20parcelamento%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Loteamento e parcelamento</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </li>
+      <li class="servico">
+        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M22 15v52M54 15v52M15 28h52M15 56h52" stroke-dasharray="9 3 2 3"/><circle cx="22" cy="9" r="5.5"/><circle cx="54" cy="9" r="5.5"/><circle cx="9" cy="28" r="5.5"/><circle cx="9" cy="56" r="5.5"/><path d="M26.5 24h23M26.5 32h23M26.5 52h23M26.5 60h23M18 32.5v19M26 32.5v19M50 32.5v19M58 32.5v19"/><path class="c" d="M17.5 23.5h9v9h-9zM49.5 23.5h9v9h-9zM17.5 51.5h9v9h-9zM49.5 51.5h9v9h-9z"/></svg>
+        <div>
+          <h3>Topografia de obras civis</h3>
+          <p>Locação de obra, controle de eixos e níveis, monitoramento de recalques e as-built.</p>
+          <a class="pedir" data-orcamento="Topografia de obras civis" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ATopografia%20de%20obras%20civis%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Topografia de obras civis</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </li>
+      <li class="servico">
+        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M5 31 21 15l19 9 27-13M7 47l18-13 19 6 23-12M9 63l20-10 19 5 19-13M5 31l2 16 2 16M21 15l4 19 4 19M40 24l4 16 4 18M67 11v34M5 31l20 3M7 47l22 6M21 15l23 25M25 34l23 24M40 24l27 4M44 40l23 5"/><path class="t" d="M5 31 21 15l19 9 27-13"/><path class="t" d="M9 63l20-10 19 5 19-13"/><path class="c" d="M19 13h4v4h-4zM38 22h4v4h-4zM23 32h4v4h-4zM42 38h4v4h-4z"/></svg>
+        <div>
+          <h3>Projetos em Civil 3D</h3>
+          <p>Modelagem de terreno, greides e volumes de corte e aterro, com pranchas técnicas.</p>
+          <a class="pedir" data-orcamento="Projetos em Civil 3D" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AProjetos%20em%20Civil%203D%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Projetos em Civil 3D</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="trabalho" id="trabalho" aria-labelledby="t-trabalho">
+  <div class="wrap">
+    <div>
+      <figure class="foto-1">
+        <picture>
+          <source media="(max-width: 820px)" srcset="campo-720.webp 720w, campo.webp 1100w" sizes="100vw" width="1100" height="953">
+          <img src="foto-campo.webp" alt="Profissional da G&amp;J Brasil operando a estação total em um terreno de terra vermelha" width="1200" height="1600" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Levantamento de terreno urbano com estação total.</figcaption>
+      </figure>
+    </div>
+    <div class="trabalho-texto">
+      <h2 id="t-trabalho">Como trabalhamos</h2>
+      <dl class="principios">
+        <div>
+          <dt>Medição conferida</dt>
+          <dd>Usamos GNSS RTK e estação total. Os dados são processados e conferidos antes de cada entrega.</dd>
+        </div>
+        <div>
+          <dt>Prazo escrito na proposta</dt>
+          <dd>As etapas e as datas são combinadas antes de começar, e você sabe o que recebe em cada uma.</dd>
+        </div>
+        <div>
+          <dt>Acompanhamento até a aprovação</dt>
+          <dd>Respondemos às exigências do INCRA, do cartório e da prefeitura até o documento sair aprovado.</dd>
+        </div>
+      </dl>
+      <figure class="foto-2">
+        <img src="obra.webp" alt="Estação total montada no tripé, com uma máquina perfuratriz ao fundo" width="900" height="560" loading="lazy" decoding="async">
+        <figcaption>Apoio topográfico em obra.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="atuacao" id="atuacao" aria-labelledby="t-atuacao">
+  <div class="wrap">
+    <div>
+      <h2 id="t-atuacao">Sede em Uberlândia, serviço em todo o Brasil</h2>
+      <p>A equipe se desloca para qualquer estado, da fazenda ao grande empreendimento.</p>
+      <p>Atendemos proprietários rurais, incorporadoras, construtoras, advogados, cartórios, prefeituras e outros órgãos públicos.</p>
+    </div>
+    <svg class="brasil" viewBox="0 0 460 452" fill="none" role="img" aria-label="Mapa do Brasil com a sede em Uberlândia e as distâncias em linha reta a cada 500 quilômetros">
+      <path class="terra-firme" d="M198.3 390.3L211.2 376.6L222.2 366.9L228.7 362.8L236.9 357.2L237.1 349.2L232.2 343.4L227.4 345.3L229.3 339.5L230.6 333.6L230.6 328.1L227.1 326.2L223.5 327.9L219.9 327.4L218.8 323.5L217.8 314.3L216 311.3L209.5 308.6L205.5 310.6L195.3 308.7L195.9 295L193 289.4L196.1 287.4L195.1 281.6L197.8 277.2L199.5 269.3L197.2 263.1L191.9 260.2L190.9 256.3L192.3 250.5L173.7 250.1L170 238.4L172.8 238.2L172.7 233.9L170.8 230.9L170.4 225.1L164.7 222.1L158.6 222.2L154.6 219.3L148 217.3L144.2 213.6L133.4 211.9L122.8 202.9L123.6 196.2L122.4 192.3L123.4 184.8L110.7 186.5L105.6 190.3L97.1 194.3L95 197.4L90 197.6L82.8 196.7L77.3 198.5L72.9 197.3L73.5 182.1L65.6 188L57 187.7L53.3 182.4L46.9 181.8L48.9 177.5L43.5 171.3L39.5 162.3L42.1 160.5L42 156.2L47.9 153.3L46.9 147.9L49.4 144.4L50.1 139.7L61.2 132.9L69.2 130.9L70.5 129.4L79.2 129.9L83.6 102.3L83.8 98L82.3 92.2L78 88.6L78 81.3L83.5 79.6L85.4 80.6L85.8 76.8L80.1 75.8L80 69.5L98.9 69.7L102.1 66.2L104.8 69.4L106.7 75.3L108.5 74.1L113.9 79.4L121.4 78.8L123.3 75.7L130.5 73.3L134.5 71.7L135.6 67.4L142.6 64.6L142 62.5L133.8 61.6L132.5 55.3L132.8 48.5L128.5 45.9L130.3 45L137.5 46.3L145.2 48.8L148 46.4L155 44.9L165.9 41.1L169.4 37.3L168.1 34.4L173.2 34L175.4 36.3L174.2 40.7L177.5 42.2L179.7 46.9L177 50.5L175.5 59L178 64.1L178.7 68.7L184.7 73.5L189.4 74L190.5 72L193.6 71.6L197.9 69.8L201.1 67.1L206.5 68L208.8 67.6L214.1 68.4L215 66.4L213.4 64.4L214.3 61.5L218.2 62.4L222.8 61.3L228.4 63.5L232.6 65.5L235.6 62.8L237.8 63.2L239.1 66.1L243.8 65.3L247.5 61.5L250.5 54.1L256.2 44.9L259.5 44.5L261.9 50L267.4 67.6L272.6 69.2L272.8 76.2L265.5 84.5L268.5 87.5L285.7 89.1L286 99.1L293.4 92.5L305.6 96.2L321.7 102.3L326.5 108.2L324.9 113.7L336.2 110.6L355.1 116L369.6 115.6L383.9 123.9L396.3 135.1L403.8 138L412.1 138.4L415.6 141.6L418.9 154.4L420.5 160.5L416.6 177.1L411.7 183.7L398 197.6L391.8 209L384.7 217.7L382.2 217.9L379.5 225.3L380.2 244.1L377.5 259.6L376.5 266.2L373.4 270.2L371.7 283.6L361.8 296.7L360.2 307.1L352.3 311.5L350.1 317.5L339.5 317.5L324.2 321.3L317.4 325.8L306.5 328.7L295.1 336.7L286.9 346.7L285.5 354.2L287.1 359.8L285.3 369.9L283.1 374.8L276.3 380.3L265.5 398L257 406L250.4 410.7L246 420.3L239.6 426L236.9 420.3L241.2 415.5L235.5 408.7L227.9 403.2L217.9 396.7L214.3 397L204.6 389.2L198.3 390.3Z"/>
+      <path class="fusos" d="M59 22V446M117.200 22V446M175.500 22V446M233.800 22V446M292 22V446M350.300 22V446M408.500 22V446"/>
+      <g class="fusos-n"><text x="34" y="15">Fuso UTM</text><text x="88" y="15">19</text><text x="146" y="15">20</text><text x="205" y="15">21</text><text x="263" y="15">22</text><text x="321" y="15">23</text><text x="379" y="15">24</text><text x="432" y="15">25</text></g>
+      <clipPath id="quadro"><path d="M0 22H460V446H0z"/></clipPath>
+      <path class="aneis" clip-path="url(#quadro)" d="M289.3 231.8L293.3 232L297.2 232.5L301 233.3L304.8 234.5L308.4 236L311.9 237.8L315.3 239.8L318.4 242.2L321.4 244.8L324.1 247.7L326.6 250.7L328.8 254L330.7 257.5L332.3 261.1L333.6 264.8L334.6 268.6L335.2 272.5L335.5 276.4L335.4 280.4L335 284.3L334.2 288.1L333.1 291.9L331.6 295.6L329.9 299.1L327.7 302.5L325.3 305.7L322.6 308.7L319.7 311.4L316.4 313.8L313 316L309.4 317.9L305.6 319.4L301.6 320.6L297.6 321.5L293.5 322L289.3 322.2L285.2 322L281.1 321.5L277 320.6L273.1 319.4L269.3 317.9L265.7 316L262.2 313.8L259 311.4L256 308.7L253.3 305.7L250.9 302.5L248.8 299.1L247 295.6L245.6 291.9L244.4 288.1L243.7 284.3L243.3 280.4L243.2 276.4L243.5 272.5L244.1 268.6L245.1 264.8L246.3 261.1L248 257.5L249.9 254L252.1 250.7L254.5 247.7L257.3 244.8L260.2 242.2L263.4 239.8L266.7 237.8L270.3 236L273.9 234.5L277.7 233.3L281.5 232.5L285.4 232ZM289.3 186.7L297 187L304.7 188L312.2 189.6L319.6 191.9L326.8 194.8L333.7 198.3L340.3 202.3L346.6 206.9L352.4 212.1L357.9 217.7L362.8 223.7L367.3 230.2L371.2 237L374.5 244.1L377.2 251.5L379.3 259.1L380.8 266.8L381.6 274.6L381.6 282.5L381 290.3L379.7 298L377.7 305.6L375 313.1L371.6 320.2L367.5 327L362.8 333.5L357.4 339.5L351.5 345.1L345 350.1L338 354.6L330.6 358.4L322.8 361.6L314.7 364.1L306.4 366L297.9 367L289.3 367.4L280.8 367L272.3 366L263.9 364.1L255.8 361.6L248 358.4L240.6 354.6L233.6 350.1L227.2 345.1L221.2 339.5L215.9 333.5L211.2 327L207.1 320.2L203.7 313.1L201 305.6L198.9 298L197.6 290.3L197 282.5L197.1 274.6L197.9 266.8L199.3 259.1L201.4 251.5L204.1 244.1L207.5 237L211.4 230.2L215.8 223.7L220.8 217.7L226.2 212.1L232.1 206.9L238.4 202.3L245 198.3L251.9 194.8L259.1 191.9L266.5 189.6L274 188L281.6 187ZM289.3 141.5L300.7 141.9L312 143.4L323.1 145.8L334 149.2L344.6 153.4L354.9 158.6L364.7 164.6L374 171.4L382.7 179L390.8 187.3L398.3 196.2L405 205.8L410.9 215.8L416 226.3L420.3 237.3L423.6 248.5L426.1 260L427.5 271.6L427.9 283.3L427.4 295L425.8 306.6L423.1 318.1L419.4 329.2L414.6 340.1L408.7 350.4L401.9 360.3L394 369.5L385.2 378L375.4 385.8L364.8 392.7L353.5 398.6L341.5 403.6L328.9 407.5L316 410.3L302.7 412L289.3 412.6L275.9 412L262.7 410.3L249.7 407.5L237.2 403.6L225.2 398.6L213.8 392.7L203.3 385.8L193.5 378L184.7 369.5L176.8 360.3L169.9 350.4L164.1 340.1L159.3 329.2L155.6 318.1L152.9 306.6L151.3 295L150.7 283.3L151.2 271.6L152.6 260L155 248.5L158.4 237.3L162.6 226.3L167.7 215.8L173.7 205.8L180.4 196.2L187.8 187.3L195.9 179L204.7 171.4L214 164.6L223.8 158.6L234 153.4L244.6 149.2L255.5 145.8L266.7 143.4L278 141.9ZM289.3 96.3L304.3 96.9L319.2 98.8L333.9 102L348.2 106.4L362.2 112L375.7 118.8L388.6 126.7L400.9 135.7L412.4 145.6L423.2 156.5L433.1 168.3L442 180.8L450 194L456.9 207.8L462.8 222.2L467.5 237L471 252.1L473.3 267.4L474.3 282.9L474 298.4L472.3 313.8L469.3 329.1L464.8 344L459 358.5L451.6 372.5L442.8 385.8L432.6 398.4L421 410L408 420.6L393.7 430.1L378.3 438.3L361.8 445.2L344.5 450.7L326.5 454.6L308 457L289.3 457.8L270.6 457L252.1 454.6L234.1 450.7L216.8 445.2L200.4 438.3L184.9 430.1L170.7 420.6L157.7 410L146 398.4L135.8 385.8L127 372.5L119.7 358.5L113.8 344L109.4 329.1L106.3 313.8L104.7 298.4L104.4 282.9L105.4 267.4L107.7 252.1L111.2 237L115.9 222.2L121.7 207.8L128.7 194L136.6 180.8L145.6 168.3L155.5 156.5L166.2 145.6L177.8 135.7L190 126.7L203 118.8L216.4 112L230.4 106.4L244.8 102L259.5 98.8L274.4 96.9ZM289.3 51.1L307.9 51.9L326.4 54.2L344.6 58.2L362.4 63.7L379.7 70.6L396.4 79L412.4 88.8L427.5 99.8L441.8 112.1L455.1 125.5L467.4 140L478.5 155.4L488.5 171.7L497.2 188.7L504.7 206.3L510.8 224.5L515.5 243.2L518.8 262.1L520.5 281.2L520.7 300.4L519.3 319.6L516.2 338.6L511.4 357.3L504.8 375.5L496.3 393.1L485.9 410L473.6 426L459.4 440.8L443.2 454.5L425.3 466.8L405.6 477.5L384.4 486.4L361.9 493.6L338.3 498.8L314 501.9L289.3 503L264.6 501.9L240.3 498.8L216.7 493.6L194.2 486.4L173 477.5L153.4 466.8L135.4 454.5L119.3 440.8L105.1 426L92.8 410L82.4 393.1L73.9 375.5L67.3 357.3L62.4 338.6L59.3 319.6L57.9 300.4L58.1 281.2L59.9 262.1L63.2 243.2L67.9 224.5L74 206.3L81.4 188.7L90.2 171.7L100.1 155.4L111.3 140L123.5 125.5L136.8 112.1L151.1 99.8L166.3 88.8L182.3 79L199 70.6L216.3 63.7L234.1 58.2L252.3 54.2L270.7 51.9Z"/>
+      <g class="aneis-n"><text x="243" y="280">500 km</text><text x="196" y="280">1.000 km</text><text x="149" y="280">1.500 km</text><text x="101" y="280">2.000 km</text></g>
+      <path class="capitais" d="M175.3 118.2h.01M287.3 101.5h.01M384 124.4h.01M419.4 167.8h.01M384.2 217.3h.01M293.2 245.6h.01M213.4 243.7h.01M305.3 323.6h.01M260.8 388.7h.01M99.5 187.2h.01M137.6 175h.01M168.9 58.5h.01M262.2 86.5h.01M288.8 189.3h.01M327.9 112.3h.01M342.5 138.1h.01M416.2 145.1h.01M419.8 158.5h.01M411.1 184h.01M398.1 196.9h.01M366.7 291.1h.01M338.9 317.1h.01M331.5 287.1h.01M279.7 342.5h.01M286.7 364.2h.01M227.7 292.6h.01M279.7 254.6h.01"/>
+      <g><text x="181" y="129">Manaus</text><text x="287" y="93" text-anchor="middle">Belém</text><text x="390" y="122">Fortaleza</text><text x="425" y="175">Recife</text><text x="391" y="221">Salvador</text><text x="299" y="243">Brasília</text><text x="213" y="236" text-anchor="middle">Cuiabá</text><text x="310" y="335">São Paulo</text><text x="268" y="396">Porto Alegre</text></g>
+   <path d="m289.3 268.5 8 14h-16z" fill="#9C4F2E" stroke="#fff" stroke-width="1.5"/><circle cx="289.3" cy="278" r="1.5" fill="#fff"/><text class="sede" x="301" y="283">Uberlândia</text>
+    </svg>
+  </div>
+</section>
+
+<section class="contato escuro" id="contato" aria-labelledby="t-contato">
+  <div class="wrap">
+    <div class="contato-topo">
+      <h2 id="t-contato">Tem uma área para medir ou regularizar?</h2>
+      <div class="acoes">
+        <a class="btn btn-1" data-orcamento href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Solicitar orçamento</a>
+        <a class="btn btn-2" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>Conversar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="perfil">
+      <!-- corte A–B da planta que aparece em Serviços -->
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path class="chao" d="M-840 94.5L-827.5 94.3L-815 93.7L-802.5 92.6L-790 91.4L-777.5 90.1L-765 88.9L-752.5 88.1L-740 87.7L-727.5 87.8L-715 88.3L-702.5 89.2L-690 90.5L-677.5 91.8L-665 93.2L-652.5 94.4L-640 95.4L-627.5 96L-615 96.3L-602.5 96.3L-590 96.2L-577.5 96L-565 95.8L-552.5 95.8L-540 96L-527.5 96.5L-515 97.3L-502.5 98.2L-490 99.2L-477.5 100.1L-465 100.7L-452.5 100.9L-440 100.7L-427.5 99.9L-415 98.7L-402.5 97L-390 95L-377.5 92.9L-365 90.9L-352.5 89L-340 87.6L-327.5 86.5L-315 85.9L-302.5 85.7L-290 85.8L-277.5 86L-265 86.2L-252.5 86.3L-240 86L-227.5 85.2L-215 84L-202.5 82.4L-190 80.4L-177.5 78.2L-165 76L-152.5 74.1L-140 72.5L-127.5 71.5L-115 71.2L-102.5 71.5L-90 72.5L-77.5 74.2L-65 76.2L-52.5 78.6L-40 81.2L-27.5 83.8L-15 86.3L-2.5 88.7L10 91L22.5 93.2L35 95.5L47.5 97.9L60 100.6L72.5 103.5L85 106.8L97.5 110.3L110 114.1L122.5 118L135 121.9L147.5 125.5L160 128.8L172.5 131.6L185 133.9L197.5 135.6L210 136.8L222.5 137.6L235 138.3L247.5 138.9L260 139.7L272.5 140.9L285 142.6L297.5 144.9L310 147.8L322.5 151.1L335 154.8L347.5 158.6L360 162.3L372.5 165.7L385 168.4L397.5 170.3L410 170.9L422.5 168.8L435 165L447.5 160.1L460 154.4L472.5 148.3L485 142L497.5 135.7L510 129.6L522.5 123.8L535 118.2L547.5 112.9L560 107.8L572.5 102.8L585 97.7L597.5 92.6L610 87.4L622.5 82.1L635 76.8L647.5 71.6L660 66.6L672.5 62L685 57.8L697.5 54.2L710 51L722.5 48.4L735 46.2L747.5 44.3L760 42.4L772.5 40.6L785 38.5L797.5 36.1L810 33.3L822.5 30.1L835 26.7L847.5 23.2L860 19.7L872.5 16.4L885 13.6L897.5 11.5L910 10L922.5 9.4L935 9.5L947.5 10.4L960 11.8L972.5 13.6L985 15.6L997.5 17.7L1010 19.7L1022.5 21.5L1035 23.1L1047.5 24.6L1060 26L1072.5 27.4L1085 29L1097.5 31L1110 33.3L1122.5 36.1L1135 39.4L1147.5 43.1L1160 47L1172.5 51.1L1185 55.3L1197.5 59.3L1210 63L1222.5 66.5L1235 69.6L1247.5 72.4L1260 75.1L1272.5 77.7L1285 80.3L1297.5 83.1L1310 86.2L1322.5 89.7L1335 93.5L1347.5 97.5L1360 101.7L1372.5 105.9L1385 109.9L1397.5 113.5L1410 116.6L1422.5 119.1L1435 120.8L1447.5 121.9L1460 122.5L1472.5 122.6L1485 122.5L1497.5 122.4L1510 122.5L1522.5 122.9L1535 123.7L1547.5 124.9L1560 126.6L1572.5 128.6L1585 130.8L1597.5 133L1610 135.1L1622.5 136.9L1635 138.4L1647.5 139.4L1660 140L1672.5 140.2L1685 140.2L1697.5 140.1L1710 140.1L1722.5 140.1L1735 140.4L1747.5 141L1760 141.9L1772.5 142.9L1785 144L1797.5 145L1810 145.9L1822.5 146.5L1835 146.8L1847.5 146.6L1860 146.2L1872.5 145.5L1885 144.7L1897.5 143.9L1910 143.4L1922.5 143.2L1935 143.5L1947.5 144.3L1960 145.5L1972.5 147.2L1985 149.1L1997.5 151L2010 152.9L2022.5 154.4L2035 155.5V201H-840Z"/>
+        <path class="greide" d="M-840 94.5L-827.5 94.3L-815 93.7L-802.5 92.6L-790 91.4L-777.5 90.1L-765 88.9L-752.5 88.1L-740 87.7L-727.5 87.8L-715 88.3L-702.5 89.2L-690 90.5L-677.5 91.8L-665 93.2L-652.5 94.4L-640 95.4L-627.5 96L-615 96.3L-602.5 96.3L-590 96.2L-577.5 96L-565 95.8L-552.5 95.8L-540 96L-527.5 96.5L-515 97.3L-502.5 98.2L-490 99.2L-477.5 100.1L-465 100.7L-452.5 100.9L-440 100.7L-427.5 99.9L-415 98.7L-402.5 97L-390 95L-377.5 92.9L-365 90.9L-352.5 89L-340 87.6L-327.5 86.5L-315 85.9L-302.5 85.7L-290 85.8L-277.5 86L-265 86.2L-252.5 86.3L-240 86L-227.5 85.2L-215 84L-202.5 82.4L-190 80.4L-177.5 78.2L-165 76L-152.5 74.1L-140 72.5L-127.5 71.5L-115 71.2L-102.5 71.5L-90 72.5L-77.5 74.2L-65 76.2L-52.5 78.6L-40 81.2L-27.5 83.8L-15 86.3L-2.5 88.7L10 91L22.5 93.2L35 95.5L47.5 97.9L60 100.6L72.5 103.5L85 106.8L97.5 110.3L110 114.1L122.5 118L135 121.9L147.5 125.5L160 128.8L172.5 131.6L185 133.9L197.5 135.6L210 136.8L222.5 137.6L235 138.3L247.5 138.9L260 139.7L272.5 140.9L285 142.6L297.5 144.9L310 147.8L322.5 151.1L335 154.8L347.5 158.6L360 162.3L372.5 165.7L385 168.4L397.5 170.3L410 170.9L422.5 168.8L435 165L447.5 160.1L460 154.4L472.5 148.3L485 142L497.5 135.7L510 129.6L522.5 123.8L535 118.2L547.5 112.9L560 107.8L572.5 102.8L585 97.7L597.5 92.6L610 87.4L622.5 82.1L635 76.8L647.5 71.6L660 66.6L672.5 62L685 57.8L697.5 54.2L710 51L722.5 48.4L735 46.2L747.5 44.3L760 42.4L772.5 40.6L785 38.5L797.5 36.1L810 33.3L822.5 30.1L835 26.7L847.5 23.2L860 19.7L872.5 16.4L885 13.6L897.5 11.5L910 10L922.5 9.4L935 9.5L947.5 10.4L960 11.8L972.5 13.6L985 15.6L997.5 17.7L1010 19.7L1022.5 21.5L1035 23.1L1047.5 24.6L1060 26L1072.5 27.4L1085 29L1097.5 31L1110 33.3L1122.5 36.1L1135 39.4L1147.5 43.1L1160 47L1172.5 51.1L1185 55.3L1197.5 59.3L1210 63L1222.5 66.5L1235 69.6L1247.5 72.4L1260 75.1L1272.5 77.7L1285 80.3L1297.5 83.1L1310 86.2L1322.5 89.7L1335 93.5L1347.5 97.5L1360 101.7L1372.5 105.9L1385 109.9L1397.5 113.5L1410 116.6L1422.5 119.1L1435 120.8L1447.5 121.9L1460 122.5L1472.5 122.6L1485 122.5L1497.5 122.4L1510 122.5L1522.5 122.9L1535 123.7L1547.5 124.9L1560 126.6L1572.5 128.6L1585 130.8L1597.5 133L1610 135.1L1622.5 136.9L1635 138.4L1647.5 139.4L1660 140L1672.5 140.2L1685 140.2L1697.5 140.1L1710 140.1L1722.5 140.1L1735 140.4L1747.5 141L1760 141.9L1772.5 142.9L1785 144L1797.5 145L1810 145.9L1822.5 146.5L1835 146.8L1847.5 146.6L1860 146.2L1872.5 145.5L1885 144.7L1897.5 143.9L1910 143.4L1922.5 143.2L1935 143.5L1947.5 144.3L1960 145.5L1972.5 147.2L1985 149.1L1997.5 151L2010 152.9L2022.5 154.4L2035 155.5"/>
+        <path class="estaca" d="M.5 89.1V200"/><path class="estaca" d="M300 145.5V200"/><path class="estaca" d="M600 91.6V200"/><path class="estaca" d="M900 11.1V200"/>
+      </svg>
+      <ol class="etapas">
+        <li><strong>Você descreve a área</strong><span>Local, tamanho e o que precisa resolver.</span></li>
+        <li><strong>Enviamos a proposta</strong><span>Com o que será feito, o valor e o prazo.</span></li>
+        <li><strong>A equipe vai a campo</strong><span>Na data combinada com você.</span></li>
+        <li><strong>Você recebe a documentação</strong><span>Conferida e pronta para uso.</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -831,35 +576,22 @@ section{scroll-margin-top:84px}
 
 <footer class="rodape escuro">
   <div class="wrap">
-    <div class="rodape-linha">
-      <div>
-        <img src="logo-negativo.svg" alt="G&amp;J Brasil Topografia" width="212" height="56" loading="lazy">
-        <p>Medimos. Documentamos. Regularizamos.</p>
-      </div>
-      <div>
-        <h2>Contato</h2>
-        <address>
-          <a href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>(34) 99732-3133</a>
-          <a href="mailto:gjbrasiltopografia@yahoo.com"><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg>gjbrasiltopografia@yahoo.com</a>
-          <a href="https://instagram.com/gjbrasiltopografia" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@gjbrasiltopografia</a>
-        </address>
-      </div>
-    </div>
-    <p class="rodape-fim">
-      <span>© <span id="ano">2026</span> G&amp;J Brasil Topografia LTDA</span>
-      <span>CNPJ 59.294.847/0001-79</span>
-      <span>Uberlândia/MG</span>
-    </p>
+    <address class="carimbo">
+      <div class="carimbo-marca"><img src="logo-negativo.svg" alt="G&amp;J Brasil Topografia" width="212" height="56" loading="lazy"></div>
+      <div><small>WhatsApp</small><a href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(34) 99732-3133</a></div>
+      <div><small>E-mail</small><a href="mailto:gjbrasiltopografia@yahoo.com">gjbrasiltopografia@yahoo.com</a></div>
+      <div><small>Sede</small>Uberlândia/MG</div>
+      <div><small>Instagram</small><a href="https://instagram.com/gjbrasiltopografia" target="_blank" rel="noopener">@gjbrasiltopografia</a></div>
+    </address>
+    <p class="rodape-fim">© <span id="ano">2026</span> G&amp;J Brasil Topografia LTDA, CNPJ 59.294.847/0001-79</p>
   </div>
 </footer>
 
-<!-- Botões fixos: barra no celular, círculo no computador -->
-<a class="barra escuro" data-orcamento href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">
-  <span class="barra-ico"><svg class="ico" aria-hidden="true"><use href="#i-lista"/></svg></span>
-  <span><b>Solicitar orçamento</b><small>ou conversar no WhatsApp</small></span>
-  <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg>
-</a>
-<a class="zap" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></a>
+<!-- Celular: aparece quando não há outro botão de contato na tela -->
+<div class="barra">
+  <a data-orcamento href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Solicitar orçamento</a>
+  <a href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></a>
+</div>
 
 <!-- Orçamento (celular) -->
 <dialog class="orc" id="orcamento" aria-labelledby="orc-t">
@@ -869,18 +601,18 @@ section{scroll-margin-top:84px}
     <button type="button" class="orc-fechar" aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
 
     <a class="orc-zap" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
-      <span class="orc-zap-ico"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span>
+      <svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>
       <span><b>Só conversar no WhatsApp</b><small>Abre a conversa, sem formulário</small></span>
       <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg>
     </a>
-    <p class="orc-ou">ou peça o orçamento em 4 respostas</p>
+    <p class="orc-ou">Ou responda quatro perguntas e receba o orçamento</p>
 
     <form novalidate>
       <div class="orc-regua" aria-hidden="true"><i></i></div>
       <p class="orc-conta" role="status">0 de 4 respondidas</p>
 
       <fieldset data-q="servico">
-        <legend><b aria-hidden="true">01</b>Qual serviço você precisa?</legend>
+        <legend>Qual serviço você precisa?</legend>
         <div class="op-grade">
           <label class="op"><input type="radio" name="servico" value="Levantamentos planialtimétricos"><span>Levantamentos planialtimétricos</span></label>
           <label class="op"><input type="radio" name="servico" value="Georreferenciamento rural"><span>Georreferenciamento rural</span></label>
@@ -897,7 +629,7 @@ section{scroll-margin-top:84px}
       </fieldset>
 
       <fieldset data-q="local">
-        <legend><b aria-hidden="true">02</b>Onde será o serviço?</legend>
+        <legend>Onde será o serviço?</legend>
         <div class="op-grade">
           <label class="op meio"><input type="radio" name="local" value="udi"><span>Uberlândia<small>MG</small></span></label>
           <label class="op meio"><input type="radio" name="local" value="outra"><span>Outra cidade<small>qualquer estado</small></span></label>
@@ -912,7 +644,7 @@ section{scroll-margin-top:84px}
       </fieldset>
 
       <fieldset data-q="area">
-        <legend><b aria-hidden="true">03</b>Tamanho aproximado da área</legend>
+        <legend>Tamanho aproximado da área</legend>
         <div class="area">
           <input class="campo" name="area" type="text" inputmode="decimal" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Área aproximada" placeholder="Ex.: 450">
           <div class="op-un" role="radiogroup" aria-label="Unidade da área">
@@ -925,7 +657,7 @@ section{scroll-margin-top:84px}
       </fieldset>
 
       <fieldset data-q="condicao">
-        <legend><b aria-hidden="true">04</b>Como está o local?</legend>
+        <legend>Como está o local?</legend>
         <div class="op-grade tres">
           <label class="op meio"><input type="radio" name="condicao" value="Limpo"><span>Limpo</span></label>
           <label class="op meio"><input type="radio" name="condicao" value="Com mato ou entulho"><span>Com mato ou entulho</span></label>
@@ -949,62 +681,13 @@ section{scroll-margin-top:84px}
 
   $('#ano').textContent = new Date().getFullYear();
 
-  /* ---- Conteúdo que surge ao rolar ---- */
-  const surge = $$('.surge');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(itens => itens.forEach(i => {
-      if (i.isIntersecting) { i.target.classList.add('visto'); io.unobserve(i.target); }
-    }), { threshold: .12 });
-    surge.forEach(el => io.observe(el));
-
-    /* Barra do celular: some quando já existe um botão de contato na tela */
-    const barra = $('.barra'), naTela = new Set();
-    const ioBarra = new IntersectionObserver(itens => {
-      itens.forEach(i => i.isIntersecting ? naTela.add(i.target) : naTela.delete(i.target));
-      barra.classList.toggle('visivel', !naTela.size);
-    });
-    ['#btn-inicio', '#contato', '.rodape'].forEach(s => ioBarra.observe($(s)));
-  } else {
-    surge.forEach(el => el.classList.add('visto'));
-    $('.barra').classList.add('visivel');
-  }
-
-  /* ---- Trena: progresso de leitura ---- */
-  const fita = $('.gauge i'), rolo = $('.gauge .spool');
-  let pedido = false;
-  const medir = () => {
-    const h = document.documentElement;
-    fita.style.width = h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100 + '%';
-    rolo.style.transform = `rotate(${h.scrollTop * .45}deg)`;
-    pedido = false;
-  };
-  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(medir); } }, { passive: true });
-  medir();
-
-  /* ---- Pulsos de luz sobre a malha de 58 px ---- */
-  if (poucoMovimento) {
-    $$('animate, animateMotion').forEach(a => a.remove());
-  } else {
-    const hero = $('.hero'), scan = $('.hero-scan'), M = 58;
-    let tamanho = '', espera;
-    const pulsos = () => {
-      const L = hero.offsetWidth, A = hero.offsetHeight;
-      if (tamanho === L + 'x' + A) return;
-      tamanho = L + 'x' + A;
-      const novos = [
-        ...[.52, .68, .83, .95].map(f => ['v', 'left', Math.round(Math.floor(L / M) * f) * M, A]),
-        ...[.22, .5, .78].map(f => ['h', 'top', Math.round(Math.floor(A / M) * f) * M, L])
-      ].map(([tipo, lado, pos, fim], i) => {
-        const p = document.createElement('i');
-        p.className = 'pulso ' + tipo;
-        p.style.cssText = `${lado}:${pos}px;--fim:${fim}px;animation-duration:${6.8 + i % 4 * 1.7}s;animation-delay:${i * 2.15}s`;
-        return p;
-      });
-      scan.replaceChildren(...novos);
-    };
-    pulsos();
-    addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(pulsos, 220); }, { passive: true });
-  }
+  /* ---- Barra do celular: some quando já existe um botão de contato na tela ---- */
+  const barra = $('.barra'), naTela = new Set();
+  const vigia = new IntersectionObserver(itens => {
+    itens.forEach(i => i.isIntersecting ? naTela.add(i.target) : naTela.delete(i.target));
+    barra.classList.toggle('visivel', !naTela.size);
+  });
+  ['#btn-inicio', '#contato', '.rodape'].forEach(s => vigia.observe($(s)));
 
   /* ---- Orçamento ----
      No celular os botões [data-orcamento] abrem a janela. No computador, ou se
