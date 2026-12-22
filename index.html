@@ -135,8 +135,9 @@ p { text-wrap: pretty; }
 .abertura-anos { max-width: 31em; margin-top: 40px; padding-top: 20px; border-top: 1px solid #374251; color: var(--cinza-claro); }
 .abertura-anos strong { font-weight: 600; color: #fff; }
 .abertura-foto { position: relative; min-height: 560px; }
-.abertura-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.abertura-foto img { object-fit: cover; object-position: 62% 50%; }
+.abertura-foto > *, .abertura-foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.abertura-foto img { object-fit: cover; object-position: 100% 50%; }
+.so-celular { display: none; }
 .divisa { stroke: #fff; stroke-width: 2.5; fill: rgb(255 255 255 / .07); }
 .divisa-marcos { fill: var(--noite); stroke: #fff; stroke-width: 2.5; }
 
@@ -151,11 +152,17 @@ p { text-wrap: pretty; }
 .servicos-titulo { position: relative; display: flex; flex-direction: column; justify-content: center; height: 500px; }
 .servicos-titulo h2 { max-width: 10em; }
 .servicos-titulo p { max-width: 25em; margin-top: 18px; color: var(--cinza); }
-.lista { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 88px); }
-.servico { position: relative; display: grid; grid-template-columns: 84px 1fr; column-gap: 28px; padding: 38px 0 36px; border-bottom: 1px solid var(--linha); }
-.servico > svg { width: 84px; height: 84px; }
+.lista { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(24px, 3vw, 40px); padding-top: 56px; }
+.servico { position: relative; display: flex; flex-direction: column; }
+.servico-foto { position: relative; margin-bottom: 20px; overflow: hidden; background: var(--gelo); }
+.servico-foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.servico:hover .servico-foto img { transform: scale(1.03); }
+.servico-foto svg { position: absolute; left: 0; bottom: 0; width: 84px; height: 84px; padding: 9px; background: #fff; } /* o desenho técnico faz as vezes de carimbo */
 .servico h3 { font-size: 1.34rem; }
-.servico p { margin: 9px 0 14px; color: var(--cinza); }
+.servico p { margin: 8px 0 12px; color: var(--cinza); }
+.servico .pedir { margin-top: auto; align-self: start; }
+.passar { display: none; }
+.ilustra { margin-top: 32px; font-size: .94rem; color: var(--cinza); }
 .pedir { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--terra); }
 .pedir::after { content: ""; position: absolute; inset: 0; } /* a linha toda é clicável */
 .pedir:focus-visible { outline: 0; }
@@ -186,6 +193,10 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
 .principios dd { color: var(--cinza); }
 
 /* Onde atuamos */
+.estrada { position: relative; height: clamp(320px, 36vw, 560px); overflow: hidden; }
+.estrada > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.eixo, .eixo-estacas { fill: none; stroke: #fff; stroke-width: 3; }
+.eixo { stroke-dasharray: 26 8 5 8; }
 .atuacao .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 5vw, 80px); padding-block: clamp(56px, 6vw, 88px); }
 .atuacao h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
 .atuacao p { max-width: 29em; margin-top: 18px; color: var(--cinza); }
@@ -286,18 +297,25 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
 }
 @media (max-width: 1080px) {
   .menu { display: none; }
-  .servico { grid-template-columns: 64px 1fr; column-gap: 20px; }
-  .servico > svg { width: 64px; height: 64px; }
+  /* em tela estreita a foto abre a página e o texto vem abaixo */
+  .abertura { grid-template-columns: minmax(0, 1fr); }
+  .abertura-foto { order: -1; min-height: 0; aspect-ratio: 1360 / 700; }
+  .so-celular { display: block; }
+  .so-largo { display: none; }
+
 }
 @media (max-width: 820px) {
-  .abertura, .trabalho .wrap, .atuacao .wrap { grid-template-columns: minmax(0, 1fr); }
-  .abertura-texto { padding: 44px var(--margem) 40px; }
-  .abertura-foto { min-height: 0; aspect-ratio: 11 / 8.1; }
-  .abertura-anos { margin-top: 30px; padding-top: 18px; }
-  .lista { grid-template-columns: minmax(0, 1fr); }
-  .trabalho .wrap { row-gap: 44px; }
-  .trabalho-texto { order: -1; }
+  .trabalho .wrap, .atuacao .wrap { grid-template-columns: minmax(0, 1fr); }
+
+  .abertura-texto { padding: 28px var(--margem) 36px; }
+  .abertura-anos { margin-top: 28px; padding-top: 18px; }
+
+  .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trabalho { padding-top: 0; }
+  .trabalho .wrap { row-gap: 36px; }
+  .foto-1 { margin-inline: calc(-1 * var(--margem)); }
   .foto-1 img { position: static; height: auto; }
+  .foto-1 figcaption { padding-inline: var(--margem); }
   .etapas { grid-template-columns: 1fr 1fr; }
   .etapas li { padding-bottom: 26px; }
   .etapas li:last-child, .etapas li:nth-child(3) { padding-bottom: 48px; }
@@ -313,19 +331,42 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
   .contatos a { justify-content: center; width: 46px; height: 46px; border: 0; }
   .contatos .ico { width: 24px; height: 24px; }
   .contatos span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .abertura h1 { font-size: min(2.7rem, 9vw); }
+  .abertura h1 { font-size: clamp(1.7rem, 8.1vw, 2.5rem); }
+  .abertura-sub { margin: 14px 0 20px; font-size: 1.05rem; line-height: 1.48; }
   .abertura .btn { width: 100%; }
-  .carta { position: relative; height: 210px; }
+  .btn { min-height: 56px; }
+  .carta { position: relative; height: 50vw; }
   .carta-folha { -webkit-mask-image: none; mask-image: none; }
   .carta text { font-size: 27px; stroke-width: 9; }
   .carta .corte-letra { font-size: 38px; }
   .carta .corte { stroke-width: 4; }
-  .servicos-titulo { height: auto; padding-block: 34px 10px; }
+  .servicos { padding-bottom: 52px; }
+  .servicos-titulo { height: auto; padding-block: 32px 0; }
   .servicos-titulo h2 { max-width: none; }
   .servicos-titulo p { margin-top: 12px; }
-  .servico { padding: 24px 0 22px; }
-  .servico h3 { font-size: 1.22rem; }
-  .servico p { margin: 6px 0 9px; }
+  /* os serviços passam para o lado; a ponta do próximo mostra que há mais */
+  .lista { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78vw, 330px); gap: 16px; margin: 24px calc(-1 * var(--margem)) 0; padding: 0 var(--margem) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); scrollbar-width: none; }
+  .lista::-webkit-scrollbar { display: none; }
+  .servico { scroll-snap-align: start; }
+  .servico-foto { margin-bottom: 16px; }
+  .servico-foto svg { width: 72px; height: 72px; padding: 8px; }
+  .servico h3 { font-size: 1.26rem; }
+  .servico p { margin: 6px 0 4px; }
+  .servico .pedir { min-height: 44px; }
+  .passar:not([hidden]) { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .passar-conta { margin-right: auto; color: var(--cinza); font-variant-numeric: tabular-nums; }
+  .passar button { display: grid; place-items: center; width: 52px; height: 48px; border: 1px solid var(--ardosia); border-radius: 3px; background: none; cursor: pointer; transition: opacity .15s; }
+  .passar button:first-of-type .ico { transform: scaleX(-1); }
+  .passar button[aria-disabled=true] { opacity: .3; }
+  .ilustra { margin-top: 18px; }
+  .trabalho { padding-bottom: 56px; }
+  .atuacao .wrap { padding-block: 40px 44px; gap: 28px; }
+  .atuacao p { margin-top: 14px; }
+  .estrada { height: 66vw; }
+  .eixo, .eixo-estacas { stroke-width: 6; }
+  .contato { padding-top: 52px; }
+  .contato-topo { gap: 24px; }
+  .perfil { margin-top: 32px; }
   .principios { margin-top: 22px; }
   .principios > div { padding: 18px 0; }
   .brasil text { font-size: 15px; stroke-width: 4; }
@@ -339,15 +380,18 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
   .etapas li, .etapas li:nth-child(3) { padding: 14px 0 14px 18px; }
   .etapas li:last-child { padding-bottom: 40px; }
   .perfil .estaca { display: none; }
-  .carimbo { grid-template-columns: minmax(0, 1fr); }
-  .carimbo > div:not(.carimbo-marca) { padding: 13px 18px; border-width: 0 0 1px; }
+  .carimbo { grid-template-columns: 1.25fr 1fr; }
+  .carimbo > div:not(.carimbo-marca) { grid-column: 1 / -1; padding: 13px 18px; border-width: 0 0 1px; }
+  .carimbo > div:nth-child(2) { grid-column: 1 !important; border-right-width: 1px !important; }
+  .carimbo > div:nth-child(4) { grid-area: 2 / 2 !important; }
   .carimbo > div:last-child { border-bottom: 0 !important; }
+  .carimbo a, .carimbo span { display: inline-block; padding-block: 6px; }
   .rodape { padding-block: 32px; }
 
-  .barra { position: fixed; inset: auto 0 0; z-index: 15; display: grid; grid-template-columns: 1fr 68px; padding-bottom: env(safe-area-inset-bottom); background: var(--noite); }
-  .barra a { display: grid; place-items: center; min-height: 58px; font-weight: 600; color: var(--noite); background: var(--latao); }
+  .barra { position: fixed; inset: auto 0 0; z-index: 15; display: grid; grid-template-columns: 1.3fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: var(--noite); }
+  .barra a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 58px; font-weight: 600; color: var(--noite); background: var(--latao); }
   .barra a + a { color: #fff; background: var(--zap); }
-  .barra .ico { width: 27px; height: 27px; }
+  .barra .ico { width: 23px; height: 23px; }
   .barra { transition: transform .25s, visibility .25s; }
   .barra:not(.visivel) { transform: translateY(100%); visibility: hidden; }
 }
@@ -363,7 +407,7 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.1-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.5.5 0 0 0 0-.5L8.9 6.5c-.2-.5-.4-.5-.6-.5h-.6a1 1 0 0 0-.8.4A3.2 3.2 0 0 0 5.8 8.7c0 1.4 1 2.7 1.2 2.9s2 3.1 4.9 4.3c2.5 1 2.6.7 3 .7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
   <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 10h17M12 4l6 6-6 6"/></symbol>
   <symbol id="i-x" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 3 14 14M17 3 3 17"/></symbol>
@@ -400,10 +444,17 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
     <p class="abertura-anos"><strong>Mais de 30 anos de experiência</strong> em campo e em escritório, com sede em Uberlândia/MG.</p>
   </div>
   <div class="abertura-foto">
-    <img src="abertura.webp" alt="Vista aérea de uma propriedade em área rural, com o perímetro do terreno marcado" width="1100" height="810" fetchpriority="high">
-    <svg viewBox="0 0 1100 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 1080px)" srcset="abertura-celular.webp" width="1360" height="700">
+      <img src="abertura.webp" alt="Vista aérea de uma propriedade em área rural, com o perímetro do terreno marcado" width="1100" height="810" fetchpriority="high">
+    </picture>
+    <!-- o mesmo perímetro para os dois cortes da foto -->
+    <svg class="so-celular" viewBox="-260 95 1360 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#perimetro"/></svg>
+    <svg class="so-largo" viewBox="0 0 1100 810" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <g id="perimetro">
       <path class="divisa" d="M484 150L622 112L934 488L700 776L610 610L560 476Z"/>
       <path class="divisa-marcos" d="M478 144h12v12h-12zM616 106h12v12h-12zM928 482h12v12h-12zM694 770h12v12h-12zM604 604h12v12h-12zM554 470h12v12h-12z"/>
+      </g>
     </svg>
   </div>
 </section>
@@ -437,56 +488,68 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
       <h2 id="t-servicos">Serviços de topografia</h2>
       <p>Com responsável técnico e TRT, o Termo de Responsabilidade Técnica.</p>
     </div>
-    <ul class="lista">
+    <ul class="lista" id="lista">
       <li class="servico">
-        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M7 41C3 24 16 8 34 7s33 9 32 27-9 30-28 31S12 58 7 41Z"/><path d="M14 40C11 27 20 14 35 13.5s25 8 24 21-9 23-23 24-19-6-22-18.5Z"/><path class="f" d="M21 38c-2-10 4-18 14-18.5s18 6 17 15-7 17-16 17.5-13-4-15-14Z"/><path class="t" d="M36 26v18M27 35h18"/></svg>
-        <div>
-          <h3>Levantamentos planialtimétricos</h3>
-          <p>Medição de relevo, curvas de nível e edificações para projeto, execução ou perícia.</p>
-          <a class="pedir" data-orcamento="Levantamentos planialtimétricos" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALevantamentos%20planialtim%C3%A9tricos%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Levantamentos planialtimétricos</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <div class="servico-foto">
+          <img src="servico-levantamento.webp" srcset="servico-levantamento-640.webp 640w, servico-levantamento.webp 960w" sizes="(max-width: 700px) 78vw, (max-width: 820px) 46vw, 380px" alt="Topógrafo anotando medidas ao lado da estação total, em campo aberto" width="960" height="960" loading="lazy" decoding="async">
+          <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M7 41C3 24 16 8 34 7s33 9 32 27-9 30-28 31S12 58 7 41Z"/><path d="M14 40C11 27 20 14 35 13.5s25 8 24 21-9 23-23 24-19-6-22-18.5Z"/><path class="f" d="M21 38c-2-10 4-18 14-18.5s18 6 17 15-7 17-16 17.5-13-4-15-14Z"/><path class="t" d="M36 26v18M27 35h18"/></svg>
         </div>
+        <h3>Levantamentos planialtimétricos</h3>
+        <p>Medição de relevo, curvas de nível e edificações para projeto, execução ou perícia.</p>
+        <a class="pedir" data-orcamento="Levantamentos planialtimétricos" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALevantamentos%20planialtim%C3%A9tricos%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Levantamentos planialtimétricos</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
       <li class="servico">
-        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="t" d="M12 20 40 9 63 28 54 58 19 61Z"/><path class="f" d="M12 20 54 58M40 9 19 61M63 28 19 61" stroke-dasharray="3 3"/><path class="v" d="M8.5 16.5h7v7h-7zM36.5 5.5h7v7h-7zM59.5 24.5h7v7h-7zM50.5 54.5h7v7h-7zM15.5 57.5h7v7h-7z"/><path class="c" d="M10.5 18.5h3v3h-3zM38.5 7.5h3v3h-3zM61.5 26.5h3v3h-3zM52.5 56.5h3v3h-3zM17.5 59.5h3v3h-3z"/></svg>
-        <div>
-          <h3>Georreferenciamento rural</h3>
-          <p>Demarcação de divisas e certificação de imóveis no SIGEF, junto ao INCRA.</p>
-          <a class="pedir" data-orcamento="Georreferenciamento rural" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AGeorreferenciamento%20rural%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Georreferenciamento rural</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <div class="servico-foto">
+          <img src="servico-georref.webp" srcset="servico-georref-640.webp 640w, servico-georref.webp 960w" sizes="(max-width: 700px) 78vw, (max-width: 820px) 46vw, 380px" alt="Profissional de capacete e colete operando um receptor GNSS no tripé, em área rural" width="960" height="960" loading="lazy" decoding="async">
+          <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="t" d="M12 20 40 9 63 28 54 58 19 61Z"/><path class="f" d="M12 20 54 58M40 9 19 61M63 28 19 61" stroke-dasharray="3 3"/><path class="v" d="M8.5 16.5h7v7h-7zM36.5 5.5h7v7h-7zM59.5 24.5h7v7h-7zM50.5 54.5h7v7h-7zM15.5 57.5h7v7h-7z"/><path class="c" d="M10.5 18.5h3v3h-3zM38.5 7.5h3v3h-3zM61.5 26.5h3v3h-3zM52.5 56.5h3v3h-3zM17.5 59.5h3v3h-3z"/></svg>
         </div>
+        <h3>Georreferenciamento rural</h3>
+        <p>Demarcação de divisas e certificação de imóveis no SIGEF, junto ao INCRA.</p>
+        <a class="pedir" data-orcamento="Georreferenciamento rural" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AGeorreferenciamento%20rural%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Georreferenciamento rural</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
       <li class="servico">
-        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path d="M6 13 47 6l11 47-47 6Z" stroke-dasharray="5 3.5"/><path class="t" d="M14 15 64 20l-5 44-44-5Z"/><path class="v" d="M10.5 11.5h7v7h-7zM60.5 16.5h7v7h-7zM55.5 60.5h7v7h-7zM11.5 55.5h7v7h-7z"/><path class="c" d="M12.5 13.5h3v3h-3zM62.5 18.5h3v3h-3zM57.5 62.5h3v3h-3zM13.5 57.5h3v3h-3z"/></svg>
-        <div>
-          <h3>Retificação e regularização</h3>
-          <p>Correção de área, retificação de matrícula e regularização fundiária até o registro.</p>
-          <a class="pedir" data-orcamento="Retificação e regularização" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ARetifica%C3%A7%C3%A3o%20e%20regulariza%C3%A7%C3%A3o%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Retificação e regularização</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <div class="servico-foto">
+          <img src="servico-regularizacao.webp" srcset="servico-regularizacao-640.webp 640w, servico-regularizacao.webp 960w" sizes="(max-width: 700px) 78vw, (max-width: 820px) 46vw, 380px" alt="Mãos conferindo uma planta impressa com tabela de dados" width="960" height="960" loading="lazy" decoding="async">
+          <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path d="M6 13 47 6l11 47-47 6Z" stroke-dasharray="5 3.5"/><path class="t" d="M14 15 64 20l-5 44-44-5Z"/><path class="v" d="M10.5 11.5h7v7h-7zM60.5 16.5h7v7h-7zM55.5 60.5h7v7h-7zM11.5 55.5h7v7h-7z"/><path class="c" d="M12.5 13.5h3v3h-3zM62.5 18.5h3v3h-3zM57.5 62.5h3v3h-3zM13.5 57.5h3v3h-3z"/></svg>
         </div>
+        <h3>Retificação e regularização</h3>
+        <p>Correção de área, retificação de matrícula e regularização fundiária até o registro.</p>
+        <a class="pedir" data-orcamento="Retificação e regularização" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ARetifica%C3%A7%C3%A3o%20e%20regulariza%C3%A7%C3%A3o%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Retificação e regularização</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
       <li class="servico">
-        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path d="M6 8h60v23H6zM6 19.5h60M18 8v23M30 8v23M42 8v23M54 8v23"/><path class="f" d="M6 38h43a19 19 0 0 1 17 17" stroke-dasharray="7 3 2 3"/><path d="M6 45h38a15 15 0 0 1 15 15v5H6zM18 45v20M30 45v20M42 45v20"/><path class="c" d="M30.7 45.7h10.6v18.6H30.7z"/></svg>
-        <div>
-          <h3>Loteamento e parcelamento</h3>
-          <p>Projetos de loteamento e desmembramento do solo prontos para aprovação municipal.</p>
-          <a class="pedir" data-orcamento="Loteamento e parcelamento" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALoteamento%20e%20parcelamento%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Loteamento e parcelamento</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <div class="servico-foto">
+          <img src="servico-loteamento.webp" srcset="servico-loteamento-640.webp 640w, servico-loteamento.webp 960w" sizes="(max-width: 700px) 78vw, (max-width: 820px) 46vw, 380px" alt="Vista aérea de um loteamento com ruas abertas e casas em construção" width="960" height="960" loading="lazy" decoding="async">
+          <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path d="M6 8h60v23H6zM6 19.5h60M18 8v23M30 8v23M42 8v23M54 8v23"/><path class="f" d="M6 38h43a19 19 0 0 1 17 17" stroke-dasharray="7 3 2 3"/><path d="M6 45h38a15 15 0 0 1 15 15v5H6zM18 45v20M30 45v20M42 45v20"/><path class="c" d="M30.7 45.7h10.6v18.6H30.7z"/></svg>
         </div>
+        <h3>Loteamento e parcelamento</h3>
+        <p>Projetos de loteamento e desmembramento do solo prontos para aprovação municipal.</p>
+        <a class="pedir" data-orcamento="Loteamento e parcelamento" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ALoteamento%20e%20parcelamento%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Loteamento e parcelamento</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
       <li class="servico">
-        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M22 15v52M54 15v52M15 28h52M15 56h52" stroke-dasharray="9 3 2 3"/><circle cx="22" cy="9" r="5.5"/><circle cx="54" cy="9" r="5.5"/><circle cx="9" cy="28" r="5.5"/><circle cx="9" cy="56" r="5.5"/><path d="M26.5 24h23M26.5 32h23M26.5 52h23M26.5 60h23M18 32.5v19M26 32.5v19M50 32.5v19M58 32.5v19"/><path class="c" d="M17.5 23.5h9v9h-9zM49.5 23.5h9v9h-9zM17.5 51.5h9v9h-9zM49.5 51.5h9v9h-9z"/></svg>
-        <div>
-          <h3>Topografia de obras civis</h3>
-          <p>Locação de obra, controle de eixos e níveis, monitoramento de recalques e as-built.</p>
-          <a class="pedir" data-orcamento="Topografia de obras civis" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ATopografia%20de%20obras%20civis%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Topografia de obras civis</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <div class="servico-foto">
+          <img src="servico-obra.webp" srcset="servico-obra-640.webp 640w, servico-obra.webp 960w" sizes="(max-width: 700px) 78vw, (max-width: 820px) 46vw, 380px" alt="Vista aérea da construção de um viaduto, com guindastes sobre terra vermelha" width="960" height="960" loading="lazy" decoding="async">
+          <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M22 15v52M54 15v52M15 28h52M15 56h52" stroke-dasharray="9 3 2 3"/><circle cx="22" cy="9" r="5.5"/><circle cx="54" cy="9" r="5.5"/><circle cx="9" cy="28" r="5.5"/><circle cx="9" cy="56" r="5.5"/><path d="M26.5 24h23M26.5 32h23M26.5 52h23M26.5 60h23M18 32.5v19M26 32.5v19M50 32.5v19M58 32.5v19"/><path class="c" d="M17.5 23.5h9v9h-9zM49.5 23.5h9v9h-9zM17.5 51.5h9v9h-9zM49.5 51.5h9v9h-9z"/></svg>
         </div>
+        <h3>Topografia de obras civis</h3>
+        <p>Locação de obra, controle de eixos e níveis, monitoramento de recalques e as-built.</p>
+        <a class="pedir" data-orcamento="Topografia de obras civis" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2ATopografia%20de%20obras%20civis%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Topografia de obras civis</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
       <li class="servico">
-        <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M5 31 21 15l19 9 27-13M7 47l18-13 19 6 23-12M9 63l20-10 19 5 19-13M5 31l2 16 2 16M21 15l4 19 4 19M40 24l4 16 4 18M67 11v34M5 31l20 3M7 47l22 6M21 15l23 25M25 34l23 24M40 24l27 4M44 40l23 5"/><path class="t" d="M5 31 21 15l19 9 27-13"/><path class="t" d="M9 63l20-10 19 5 19-13"/><path class="c" d="M19 13h4v4h-4zM38 22h4v4h-4zM23 32h4v4h-4zM42 38h4v4h-4z"/></svg>
-        <div>
-          <h3>Projetos em Civil 3D</h3>
-          <p>Modelagem de terreno, greides e volumes de corte e aterro, com pranchas técnicas.</p>
-          <a class="pedir" data-orcamento="Projetos em Civil 3D" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AProjetos%20em%20Civil%203D%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Projetos em Civil 3D</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <div class="servico-foto">
+          <img src="servico-civil3d.webp" srcset="servico-civil3d-640.webp 640w, servico-civil3d.webp 960w" sizes="(max-width: 700px) 78vw, (max-width: 820px) 46vw, 380px" alt="Mãos no teclado diante de telas com desenho técnico, com capacete e papéis na mesa" width="960" height="960" loading="lazy" decoding="async">
+          <svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path class="f" d="M5 31 21 15l19 9 27-13M7 47l18-13 19 6 23-12M9 63l20-10 19 5 19-13M5 31l2 16 2 16M21 15l4 19 4 19M40 24l4 16 4 18M67 11v34M5 31l20 3M7 47l22 6M21 15l23 25M25 34l23 24M40 24l27 4M44 40l23 5"/><path class="t" d="M5 31 21 15l19 9 27-13"/><path class="t" d="M9 63l20-10 19 5 19-13"/><path class="c" d="M19 13h4v4h-4zM38 22h4v4h-4zM23 32h4v4h-4zM42 38h4v4h-4z"/></svg>
         </div>
+        <h3>Projetos em Civil 3D</h3>
+        <p>Modelagem de terreno, greides e volumes de corte e aterro, com pranchas técnicas.</p>
+        <a class="pedir" data-orcamento="Projetos em Civil 3D" href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20or%C3%A7ar%3A%20%2AProjetos%20em%20Civil%203D%2A.%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Orçar este serviço<span class="vh">: Projetos em Civil 3D</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
     </ul>
+    <div class="passar" hidden>
+      <span class="passar-conta" aria-hidden="true">1 de 6</span>
+      <button type="button" aria-label="Serviço anterior" aria-controls="lista"><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      <button type="button" aria-label="Próximo serviço" aria-controls="lista"><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></button>
+    </div>
+    <p class="ilustra">Fotos ilustrativas dos serviços.</p>
   </div>
 </section>
 
@@ -526,6 +589,11 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
 </section>
 
 <section class="atuacao" id="atuacao" aria-labelledby="t-atuacao">
+  <div class="estrada">
+    <img src="estrada-rural.webp" srcset="estrada-rural-1200.webp 1200w, estrada-rural.webp 2000w" sizes="(max-width: 820px) 130vw, 100vw" alt="Estrada de terra cortando lavouras em uma região de fazendas" width="2000" height="1125" loading="lazy" decoding="async">
+    <!-- eixo da estrada, com as estacas -->
+    <svg viewBox="0 0 2000 1125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="eixo" d="M891 1125C895 1106 910 1046 920 1015C929 983 936 961 949 937C961 912 974 890 993 868C1011 845 1036 820 1060 801C1083 781 1108 768 1133 752C1157 735 1187 718 1207 701C1226 683 1242 664 1251 648C1259 631 1260 615 1259 601C1257 586 1252 572 1240 559C1228 545 1201 530 1187 519C1172 507 1158 501 1152 492C1145 482 1152 471 1147 461C1141 450 1128 438 1120 431C1111 423 1097 420 1096 415C1094 409 1097 403 1113 399C1128 394 1165 392 1187 389C1208 385 1231 379 1240 377"/><path class="eixo-estacas" d="M956 1026L883 1003M979 952L918 921M1016 887L969 848M1077 821L1042 780M1146 772L1119 731M1221 717L1192 684M1267 656L1234 639M1275 598L1242 603M1250 549L1229 568M1194 509L1179 528M1160 485L1143 498"/></svg>
+  </div>
   <div class="wrap">
     <div>
       <h2 id="t-atuacao">Sede em Uberlândia, serviço em todo o Brasil</h2>
@@ -580,17 +648,18 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
       <div class="carimbo-marca"><img src="logo-negativo.svg" alt="G&amp;J Brasil Topografia" width="212" height="56" loading="lazy"></div>
       <div><small>WhatsApp</small><a href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(34) 99732-3133</a></div>
       <div><small>E-mail</small><a href="mailto:gjbrasiltopografia@yahoo.com">gjbrasiltopografia@yahoo.com</a></div>
-      <div><small>Sede</small>Uberlândia/MG</div>
+      <div><small>Sede</small><span>Uberlândia/MG</span></div>
       <div><small>Instagram</small><a href="https://instagram.com/gjbrasiltopografia" target="_blank" rel="noopener">@gjbrasiltopografia</a></div>
     </address>
     <p class="rodape-fim">© <span id="ano">2026</span> G&amp;J Brasil Topografia LTDA, CNPJ 59.294.847/0001-79</p>
+    <p class="rodape-fim">Fotos de serviços e da estrada: Pexels e Unsplash.</p>
   </div>
 </footer>
 
 <!-- Celular: aparece quando não há outro botão de contato na tela -->
 <div class="barra">
   <a data-orcamento href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20e%20quero%20um%20or%C3%A7amento.%0AServi%C3%A7o%3A%0ACidade%2FUF%3A%0A%C3%81rea%20aproximada%3A" target="_blank" rel="noopener">Solicitar orçamento</a>
-  <a href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></a>
+  <a href="https://wa.me/5534997323133?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20G%26J%20Brasil%20Topografia%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a>
 </div>
 
 <!-- Orçamento (celular) -->
@@ -688,6 +757,26 @@ figure figcaption { margin-top: 10px; font-size: .94rem; color: var(--cinza); }
     barra.classList.toggle('visivel', !naTela.size);
   });
   ['#btn-inicio', '#contato', '.rodape'].forEach(s => vigia.observe($(s)));
+
+
+  /* ---- Serviços no celular: contador e setas para passar os cartões ---- */
+  const lista = $('#lista'), passar = $('.passar'), cartoes = [...lista.children];
+  const [antes, depois] = $$('button', passar), conta = $('.passar-conta');
+  const passo = () => cartoes[1].offsetLeft - cartoes[0].offsetLeft;
+  const atual = () => lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4 ? cartoes.length - 1 : Math.round(lista.scrollLeft / passo());
+  const marcar = () => {
+    const n = atual();
+    conta.textContent = `${n + 1} de ${cartoes.length}`;
+    antes.setAttribute('aria-disabled', n === 0);
+    depois.setAttribute('aria-disabled', n === cartoes.length - 1);
+  };
+  const ir = d => lista.scrollTo({ left: Math.max(0, atual() + d) * passo(), behavior: poucoMovimento ? 'auto' : 'smooth' });
+  passar.hidden = false;
+  antes.addEventListener('click', () => ir(-1));
+  depois.addEventListener('click', () => ir(1));
+  lista.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+  addEventListener('resize', marcar);
+  marcar();
 
   /* ---- Orçamento ----
      No celular os botões [data-orcamento] abrem a janela. No computador, ou se
