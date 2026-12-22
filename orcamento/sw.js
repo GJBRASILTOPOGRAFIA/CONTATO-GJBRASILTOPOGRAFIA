@@ -1,6 +1,6 @@
 // Uso sem internet: tenta a rede primeiro (versão nova); sem sinal, abre a última guardada.
-const CACHE = 'gj-orcamento-2';
-const BASE = ['./', 'logo-negativo.svg', 'favicon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'gj-orcamento-3';
+const BASE = ['./', 'logo-negativo.svg', 'favicon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(x => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('gj-orcamento-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 
